@@ -1,0 +1,801 @@
+{
+  "acceso": {
+    "word": "acceso",
+    "definition": "Es la posibilidad de entrar, usar o conectarse a algo, como Internet o una plataforma.",
+    "variations": [
+      "acceso",
+      "accesos"
+    ],
+    "emoji": "🔓🌐",
+    "id": "gl078"
+  },
+  "aceptar": {
+    "word": "aceptar",
+    "definition": "Dar permiso o decir que sí a una opción, por ejemplo al apretar un botón en una página o aplicación.",
+    "variations": [
+      "aceptar",
+      "acepto",
+      "ACEPTAR"
+    ],
+    "emoji": "✅🖱️",
+    "id": "gl079"
+  },
+  "acuarelas": {
+    "word": "acuarelas",
+    "definition": "Son pinturas hechas con agua que se usan para dibujar o pintar.",
+    "variations": [
+      "acuarela",
+      "acuarelas"
+    ],
+    "emoji": "🎨🖌️",
+    "id": "gl001"
+  },
+  "algoritmos": {
+    "word": "algoritmos",
+    "definition": "Conjunto de instrucciones que usan las plataformas para decidir qué mostrar, ordenar o recomendar.",
+    "variations": [
+      "algoritmo",
+      "algoritmos"
+    ],
+    "emoji": "🤖⚙️",
+    "id": "gl080"
+  },
+  "antepasado": {
+    "word": "antepasado",
+    "definition": "Persona de la familia o de la humanidad que vivió mucho tiempo antes que nosotros.",
+    "variations": [
+      "antepasado",
+      "antepasada",
+      "antepasados",
+      "antepasadas"
+    ],
+    "emoji": "👵👴⏳",
+    "id": "gl005"
+  },
+  "aparatos tecnológicos": {
+    "word": "aparatos tecnológicos",
+    "definition": "Son objetos hechos con tecnología, como celulares, computadoras o tabletas.",
+    "variations": [
+      "aparato tecnológico",
+      "aparatos tecnológicos"
+    ],
+    "emoji": "📱💻🖥️",
+    "id": "gl081"
+  },
+  "aplicación": {
+    "word": "aplicación",
+    "definition": "Programa que se usa en un celular, tablet o computadora para hacer tareas específicas.",
+    "variations": [
+      "aplicación",
+      "aplicaciones",
+      "app",
+      "apps"
+    ],
+    "emoji": "📲🧩",
+    "id": "gl006"
+  },
+  "búsqueda del tesoro": {
+    "word": "búsqueda del tesoro",
+    "definition": "Es un juego en el que hay que encontrar un objeto o una pista escondida.",
+    "variations": [
+      "búsqueda del tesoro",
+      "búsquedas del tesoro"
+    ],
+    "emoji": "🗺️ treasure🎁",
+    "id": "gl007"
+  },
+  "búsquedas": {
+    "word": "búsquedas",
+    "definition": "Acción de buscar información en Internet.",
+    "variations": [
+      "búsqueda",
+      "búsquedas",
+      "buscar"
+    ],
+    "emoji": "🔎🌐",
+    "id": "gl082"
+  },
+  "celular": {
+    "word": "celular",
+    "definition": "Es un teléfono móvil que sirve para llamar, mandar mensajes, sacar fotos y usar aplicaciones.",
+    "variations": [
+      "celular",
+      "celulares"
+    ],
+    "emoji": "📱",
+    "id": "gl009"
+  },
+  "ciberbullying": {
+    "word": "ciberbullying",
+    "definition": "Maltrato, burlas o acoso que ocurren por Internet o por medios digitales.",
+    "variations": [
+      "ciberacoso",
+      "ciberbullying"
+    ],
+    "emoji": "🚫💻😟",
+    "id": "gl010"
+  },
+  "ciudadanía digital": {
+    "word": "ciudadanía digital",
+    "definition": "Es la manera de participar, comunicarse y comportarse de forma responsable y respetuosa en Internet.",
+    "variations": [
+      "ciudadanía digital"
+    ],
+    "emoji": "🌐🤝",
+    "id": "gl011"
+  },
+  "ciudadano": {
+    "word": "ciudadano",
+    "definition": "Persona que forma parte de una comunidad o de un país y tiene derechos y deberes.",
+    "variations": [
+      "ciudadano",
+      "ciudadana",
+      "ciudadanos",
+      "ciudadanas",
+      "ciudadanía"
+    ],
+    "emoji": "🧑🏙️",
+    "id": "gl012"
+  },
+  "compartir": {
+    "word": "compartir",
+    "definition": "Mostrar o enviar información, fotos, videos o ideas a otras personas.",
+    "variations": [
+      "compartir",
+      "comparto",
+      "comparten"
+    ],
+    "emoji": "📤🤳",
+    "id": "gl014"
+  },
+  "computación": {
+    "word": "computación",
+    "definition": "Uso de computadoras para procesar información y realizar distintas tareas.",
+    "variations": [
+      "computación"
+    ],
+    "emoji": "💻⌨️",
+    "id": "gl015"
+  },
+  "conexión": {
+    "word": "conexión",
+    "definition": "Es el enlace que permite que un aparato use Internet o se comunique con otro.",
+    "variations": [
+      "conexión",
+      "conexiones"
+    ],
+    "emoji": "📶🌐",
+    "id": "gl083"
+  },
+  "confianza": {
+    "word": "confianza",
+    "definition": "Seguridad o tranquilidad para hablar con alguien y pedir ayuda cuando hace falta.",
+    "variations": [
+      "confianza",
+      "confiar"
+    ],
+    "emoji": "🤝💬",
+    "id": "gl084"
+  },
+  "convivencia": {
+    "word": "convivencia",
+    "definition": "Forma de vivir con otras personas con respeto, acuerdos y cuidado mutuo.",
+    "variations": [
+      "convivencia",
+      "convivencias"
+    ],
+    "emoji": "🤝🏠",
+    "id": "gl019"
+  },
+  "datos": {
+    "word": "datos",
+    "definition": "Información sobre una persona o una actividad, por ejemplo nombre, fotos, ubicación o gustos.",
+    "variations": [
+      "dato",
+      "datos"
+    ],
+    "emoji": "📊🧾",
+    "id": "gl085"
+  },
+  "deber": {
+    "word": "deber",
+    "definition": "Responsabilidad u obligación que una persona tiene que cumplir.",
+    "variations": [
+      "deber",
+      "deberes"
+    ],
+    "emoji": "📌✅",
+    "id": "gl021"
+  },
+  "derecho": {
+    "word": "derecho",
+    "definition": "Algo que toda persona puede y debe tener, como libertad, cuidado o educación.",
+    "variations": [
+      "derecho",
+      "derechos"
+    ],
+    "emoji": "⚖️🙌",
+    "id": "gl022"
+  },
+  "derechos": {
+    "word": "derechos",
+    "definition": "Son cosas que las personas pueden y deben recibir o hacer porque les corresponden.",
+    "variations": [
+      "derecho",
+      "derechos"
+    ],
+    "emoji": "⚖️🧑‍🤝‍🧑",
+    "id": "gl023"
+  },
+  "desconectarme": {
+    "word": "desconectarme",
+    "definition": "Dejar de usar Internet o un dispositivo por un tiempo.",
+    "variations": [
+      "desconectarme",
+      "desconectarse",
+      "desconectar"
+    ],
+    "emoji": "🔌😌",
+    "id": "gl086"
+  },
+  "digital": {
+    "word": "digital",
+    "definition": "Relacionado con aparatos y sistemas tecnológicos, como celulares, computadoras e internet.",
+    "variations": [
+      "digital",
+      "digitales"
+    ],
+    "emoji": "💻📱",
+    "id": "gl087"
+  },
+  "dispositivo": {
+    "word": "dispositivo",
+    "definition": "Aparato tecnológico, como un celular, una tablet o una computadora.",
+    "variations": [
+      "dispositivo",
+      "dispositivos"
+    ],
+    "emoji": "📱💻",
+    "id": "gl088"
+  },
+  "entorno digital": {
+    "word": "entorno digital",
+    "definition": "Conjunto de espacios y herramientas de internet donde las personas se comunican, aprenden, juegan o comparten cosas.",
+    "variations": [
+      "entorno digital",
+      "entornos digitales"
+    ],
+    "emoji": "🌐📱",
+    "id": "gl026"
+  },
+  "entorno físico": {
+    "word": "entorno físico",
+    "definition": "Es el mundo real que nos rodea, donde están las personas, los objetos y los lugares que podemos ver y tocar.",
+    "variations": [
+      "entorno físico",
+      "entornos físicos"
+    ],
+    "emoji": "🌳🏫",
+    "id": "gl027"
+  },
+  "equilibrio": {
+    "word": "equilibrio",
+    "definition": "Relación sana entre distintas actividades, por ejemplo entre el tiempo con pantallas y el tiempo al aire libre.",
+    "variations": [
+      "equilibrio",
+      "equilibrada",
+      "equilibrado"
+    ],
+    "emoji": "⚖️⏳",
+    "id": "gl089"
+  },
+  "esclavo": {
+    "word": "esclavo",
+    "definition": "Persona obligada a trabajar y vivir sin libertad, como propiedad de otra persona.",
+    "variations": [
+      "esclavo",
+      "esclava",
+      "esclavos",
+      "esclavas",
+      "esclavitud"
+    ],
+    "emoji": "⛓️😞",
+    "id": "gl028"
+  },
+  "espacio público": {
+    "word": "espacio público",
+    "definition": "Lugar que comparten muchas personas y donde hay que cuidarse y respetar a los demás.",
+    "variations": [
+      "espacio público",
+      "espacios públicos"
+    ],
+    "emoji": "🏞️👥",
+    "id": "gl029"
+  },
+  "evolución": {
+    "word": "evolución",
+    "definition": "Proceso de cambio y transformación a lo largo del tiempo.",
+    "variations": [
+      "evolución",
+      "evoluciones",
+      "evolucionar"
+    ],
+    "emoji": "📈⏳",
+    "id": "gl030"
+  },
+  "fotos": {
+    "word": "fotos",
+    "definition": "Son imágenes que se sacan con una cámara o un celular para guardar recuerdos o mostrar algo.",
+    "variations": [
+      "foto",
+      "fotos",
+      "fotografía",
+      "fotografías"
+    ],
+    "emoji": "📷🖼️",
+    "id": "gl090"
+  },
+  "GPS": {
+    "word": "GPS",
+    "definition": "Es una tecnología que ayuda a saber dónde estamos y cómo llegar a un lugar.",
+    "variations": [
+      "GPS"
+    ],
+    "emoji": "🗺️📍",
+    "id": "gl031"
+  },
+  "gregario": {
+    "word": "gregario",
+    "definition": "Que necesita o prefiere vivir, reunirse o estar con otras personas.",
+    "variations": [
+      "gregario",
+      "gregaria",
+      "gregarios",
+      "gregarias"
+    ],
+    "emoji": "👥🤝",
+    "id": "gl032"
+  },
+  "imprenta": {
+    "word": "imprenta",
+    "definition": "Invento que permitió imprimir textos y libros en muchas copias.",
+    "variations": [
+      "imprenta",
+      "imprentas"
+    ],
+    "emoji": "🖨️📚",
+    "id": "gl033"
+  },
+  "información": {
+    "word": "información",
+    "definition": "Datos, ideas o conocimientos que se pueden buscar, guardar, compartir y usar.",
+    "variations": [
+      "información"
+    ],
+    "emoji": "📄🔎",
+    "id": "gl034"
+  },
+  "información falsa": {
+    "word": "información falsa",
+    "definition": "Contenido que dice cosas que no son verdaderas o que puede confundir.",
+    "variations": [
+      "información falsa",
+      "falsa",
+      "falso"
+    ],
+    "emoji": "❌📰",
+    "id": "gl035"
+  },
+  "informática": {
+    "word": "informática",
+    "definition": "Área que estudia y usa las computadoras, los programas y el manejo de la información.",
+    "variations": [
+      "informática"
+    ],
+    "emoji": "🖥️📊",
+    "id": "gl037"
+  },
+  "inteligencia artificial": {
+    "word": "inteligencia artificial",
+    "definition": "Tecnología que permite a las máquinas realizar tareas que parecen hechas por una persona, como responder o recomendar cosas.",
+    "variations": [
+      "IA",
+      "inteligencia artificial"
+    ],
+    "emoji": "🤖🧠",
+    "id": "gl038"
+  },
+  "interactuar": {
+    "word": "interactuar",
+    "definition": "Relacionarse o comunicarse con otras personas, dispositivos o contenidos.",
+    "variations": [
+      "interactuar",
+      "interactúa",
+      "interacción",
+      "interacciones"
+    ],
+    "emoji": "💬🤖",
+    "id": "gl039"
+  },
+  "Internet": {
+    "word": "Internet",
+    "definition": "Red mundial que conecta computadoras, celulares y otros dispositivos para buscar información, comunicarse y compartir cosas.",
+    "variations": [
+      "internet"
+    ],
+    "emoji": "🌐💻",
+    "id": "gl041"
+  },
+  "kiosko": {
+    "word": "kiosko",
+    "definition": "Es un pequeño comercio donde se venden golosinas, bebidas, revistas y otras cosas.",
+    "variations": [
+      "kiosko",
+      "kioskos"
+    ],
+    "emoji": "🏪🍬",
+    "id": "gl043"
+  },
+  "ley": {
+    "word": "ley",
+    "definition": "Regla oficial que organiza la vida en sociedad y que todas las personas deben respetar.",
+    "variations": [
+      "ley",
+      "leyes"
+    ],
+    "emoji": "📜⚖️",
+    "id": "gl044"
+  },
+  "manipular": {
+    "word": "manipular",
+    "definition": "Influir o cambiar algo de manera poco clara para lograr un resultado deseado.",
+    "variations": [
+      "manipular",
+      "manipulan",
+      "manipulación"
+    ],
+    "emoji": "🕹️⚠️",
+    "id": "gl091"
+  },
+  "mensajes": {
+    "word": "mensajes",
+    "definition": "Son textos, audios o imágenes que una persona envía a otra para comunicarse.",
+    "variations": [
+      "mensaje",
+      "mensajes"
+    ],
+    "emoji": "💬📩",
+    "id": "gl092"
+  },
+  "morisquetas": {
+    "word": "morisquetas",
+    "definition": "Son gestos graciosos o caras raras que una persona hace con la cara.",
+    "variations": [
+      "morisqueta",
+      "morisquetas"
+    ],
+    "emoji": "😜🤪",
+    "id": "gl093"
+  },
+  "navegar": {
+    "word": "navegar",
+    "definition": "En Internet, es pasar de una página o contenido a otro para buscar, mirar o leer información.",
+    "variations": [
+      "navegar",
+      "navega",
+      "navegan",
+      "navegación"
+    ],
+    "emoji": "🌐🧭",
+    "id": "gl094"
+  },
+  "nómade": {
+    "word": "nómade",
+    "definition": "Persona o grupo que no vive siempre en un mismo lugar y se traslada de un sitio a otro.",
+    "variations": [
+      "nómade",
+      "nómades"
+    ],
+    "emoji": "🚶🏕️",
+    "id": "gl050"
+  },
+  "noticias": {
+    "word": "noticias",
+    "definition": "Son informaciones sobre cosas que pasan en un lugar o en el mundo.",
+    "variations": [
+      "noticia",
+      "noticias"
+    ],
+    "emoji": "📰📣",
+    "id": "gl095"
+  },
+  "nube": {
+    "word": "nube",
+    "definition": "Forma de llamar a los servicios de Internet donde se guardan archivos e información en línea.",
+    "variations": [
+      "la nube",
+      "en la nube"
+    ],
+    "emoji": "☁️💾",
+    "id": "gl051"
+  },
+  "obligaciones": {
+    "word": "obligaciones",
+    "definition": "Son responsabilidades o acciones que una persona debe cumplir.",
+    "variations": [
+      "obligación",
+      "obligaciones"
+    ],
+    "emoji": "📋✅",
+    "id": "gl052"
+  },
+  "online": {
+    "word": "online",
+    "definition": "Significa estar conectado a Internet o hacer algo por Internet.",
+    "variations": [
+      "online"
+    ],
+    "emoji": "🟢🌐",
+    "id": "gl054"
+  },
+  "pantalla": {
+    "word": "pantalla",
+    "definition": "Parte del celular, la tableta o la computadora donde vemos imágenes, textos y videos.",
+    "variations": [
+      "pantalla",
+      "pantallas"
+    ],
+    "emoji": "📱🖥️",
+    "id": "gl055"
+  },
+  "plataforma": {
+    "word": "plataforma",
+    "definition": "Espacio o servicio digital que permite hacer actividades como aprender, mirar videos o comunicarse.",
+    "variations": [
+      "plataforma",
+      "plataformas"
+    ],
+    "emoji": "🖥️📡",
+    "id": "gl056"
+  },
+  "podcast": {
+    "word": "podcast",
+    "definition": "Es un audio grabado sobre un tema que se puede escuchar cuando uno quiere.",
+    "variations": [
+      "podcast",
+      "podcasts"
+    ],
+    "emoji": "🎙️🎧",
+    "id": "gl058"
+  },
+  "propiedad privada": {
+    "word": "propiedad privada",
+    "definition": "Bien, tierra o cosa que tiene dueño y pertenece a una persona o a un grupo.",
+    "variations": [
+      "propiedad privada",
+      "propiedades privadas"
+    ],
+    "emoji": "🏡🔐",
+    "id": "gl060"
+  },
+  "publicidad": {
+    "word": "publicidad",
+    "definition": "Son anuncios que buscan mostrar o vender productos, servicios o ideas.",
+    "variations": [
+      "publicidad",
+      "publicidades"
+    ],
+    "emoji": "📢🛍️",
+    "id": "gl061"
+  },
+  "recetas": {
+    "word": "recetas",
+    "definition": "Son instrucciones que explican cómo preparar una comida o una bebida.",
+    "variations": [
+      "receta",
+      "recetas"
+    ],
+    "emoji": "🍪🧁",
+    "id": "gl096"
+  },
+  "redes": {
+    "word": "redes",
+    "definition": "Espacios de Internet donde las personas se comunican, publican contenidos y comparten información.",
+    "variations": [
+      "red",
+      "redes",
+      "redes sociales"
+    ],
+    "emoji": "📱🌍",
+    "id": "gl063"
+  },
+  "redes sociales": {
+    "word": "redes sociales",
+    "definition": "Son espacios de Internet donde las personas se comunican y comparten fotos, mensajes o videos.",
+    "variations": [
+      "red social",
+      "redes sociales"
+    ],
+    "emoji": "📲🌐",
+    "id": "gl064"
+  },
+  "revolución": {
+    "word": "revolución",
+    "definition": "Cambio muy grande e importante en la forma de vivir, gobernar o pensar de una sociedad.",
+    "variations": [
+      "revolución",
+      "revoluciones"
+    ],
+    "emoji": "💥🔄",
+    "id": "gl097"
+  },
+  "ringtone": {
+    "word": "ringtone",
+    "definition": "Es el sonido que hace un celular cuando entra una llamada o un mensaje.",
+    "variations": [
+      "ringtone",
+      "ringtones"
+    ],
+    "emoji": "🔔📱",
+    "id": "gl067"
+  },
+  "Roblox": {
+    "word": "Roblox",
+    "definition": "Es una plataforma digital donde las personas pueden jugar y crear juegos.",
+    "variations": [
+      "Roblox"
+    ],
+    "emoji": "🎮🕹️",
+    "id": "gl068"
+  },
+  "sedentario": {
+    "word": "sedentario",
+    "definition": "Persona o grupo que vive de forma fija en un lugar.",
+    "variations": [
+      "sedentario",
+      "sedentaria",
+      "sedentarios",
+      "sedentarias"
+    ],
+    "emoji": "🏠📍",
+    "id": "gl069"
+  },
+  "series": {
+    "word": "series",
+    "definition": "Son historias contadas en varios capítulos para ver en televisión o en Internet.",
+    "variations": [
+      "serie",
+      "series"
+    ],
+    "emoji": "📺🎬",
+    "id": "gl098"
+  },
+  "sociedad": {
+    "word": "sociedad",
+    "definition": "Conjunto de personas que viven juntas y se organizan con reglas para convivir.",
+    "variations": [
+      "sociedad",
+      "sociedades"
+    ],
+    "emoji": "🏘️👫",
+    "id": "gl071"
+  },
+  "súbdito": {
+    "word": "súbdito",
+    "definition": "Persona que estaba bajo la autoridad de un rey o de un gobierno sin tener los mismos derechos que un ciudadano.",
+    "variations": [
+      "súbdito",
+      "súbdita",
+      "súbditos",
+      "súbditas"
+    ],
+    "emoji": "👑🙇",
+    "id": "gl072"
+  },
+  "tarjeta": {
+    "word": "tarjeta",
+    "definition": "En este texto, es un mensaje o invitación que se envía para un cumpleaños u otra celebración.",
+    "variations": [
+      "tarjeta",
+      "tarjetas"
+    ],
+    "emoji": "💌🎉",
+    "id": "gl099"
+  },
+  "tecnología": {
+    "word": "tecnología",
+    "definition": "Conjunto de herramientas, conocimientos e inventos que las personas crean para resolver problemas o hacer tareas.",
+    "variations": [
+      "tecnología",
+      "tecnologías",
+      "tecnológico",
+      "tecnológica",
+      "tecnológicos",
+      "tecnológicas"
+    ],
+    "emoji": "⚙️💡🛠️",
+    "id": "gl073"
+  },
+  "tecnología digital": {
+    "word": "tecnología digital",
+    "definition": "Es el conjunto de herramientas y aparatos electrónicos que usan información digital, como celulares y computadoras.",
+    "variations": [
+      "tecnología digital",
+      "tecnologías digitales"
+    ],
+    "emoji": "💻📱",
+    "id": "gl074"
+  },
+  "tecnologías": {
+    "word": "tecnologías",
+    "definition": "Herramientas, máquinas y sistemas creados para facilitar tareas y resolver problemas.",
+    "variations": [
+      "tecnología",
+      "tecnologías"
+    ],
+    "emoji": "💡📱",
+    "id": "gl100"
+  },
+  "tutoriales": {
+    "word": "tutoriales",
+    "definition": "Son explicaciones paso a paso para aprender a hacer algo.",
+    "variations": [
+      "tutorial",
+      "tutoriales"
+    ],
+    "emoji": "🧠▶️",
+    "id": "gl101"
+  },
+  "videos": {
+    "word": "videos",
+    "definition": "Son grabaciones de imágenes en movimiento que se pueden mirar en una pantalla.",
+    "variations": [
+      "video",
+      "videos",
+      "vídeo",
+      "vídeos"
+    ],
+    "emoji": "🎥▶️",
+    "id": "gl102"
+  },
+  "virtual": {
+    "word": "virtual",
+    "definition": "Que sucede o existe por medio de internet o de una pantalla, no en un lugar físico.",
+    "variations": [
+      "virtual",
+      "virtuales"
+    ],
+    "emoji": "🖥️✨",
+    "id": "gl103"
+  },
+  "web": {
+    "word": "web",
+    "definition": "Espacio de internet donde se crean y comparten páginas, ideas y conocimientos.",
+    "variations": [
+      "web",
+      "la web"
+    ],
+    "emoji": "🌍🕸️",
+    "id": "gl076"
+  },
+  "youtubers": {
+    "word": "youtubers",
+    "definition": "Son personas que crean y comparten videos en YouTube.",
+    "variations": [
+      "youtuber",
+      "youtubers"
+    ],
+    "emoji": "📹⭐",
+    "id": "gl104"
+  },
+  "zombi digital": {
+    "word": "zombi digital",
+    "definition": "Persona que usa pantallas o dispositivos sin prestar atención a lo que pasa a su alrededor.",
+    "variations": [
+      "zombi digital",
+      "zombis digitales"
+    ],
+    "emoji": "🧟📱",
+    "id": "gl105"
+  }
+}
