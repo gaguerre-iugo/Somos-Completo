@@ -2829,3 +2829,23 @@ body.reflow-book.eva-shortcuts-open {
     font-size: .7rem !important;
   }
 }
+
+/* EVA kit: contenido en Atkinson (reemplazo de las tipografías del libro) */
+body.reflow-book #content,
+body.reflow-book #content p,
+body.reflow-book #content span,
+body.reflow-book #content h1,
+body.reflow-book #content h2,
+body.reflow-book #content h3,
+body.reflow-book #content h4,
+body.reflow-book #content h5,
+body.reflow-book #content h6,
+body.reflow-book #content li,
+body.reflow-book #content label,
+body.reflow-book #content button,
+body.reflow-book #content textarea,
+body.reflow-book #content select,
+body.reflow-book #content input:not([type="checkbox"]):not([type="radio"]),
+body.reflow-book #content div {
+  font-family: 'Atkinson Hyperlegible', 'Noto Color Emoji', sans-serif !important;
+}
