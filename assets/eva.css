@@ -2821,3 +2821,11 @@ body.reflow-book.eva-shortcuts-open {
 
 /* EVA kit: dock reserve */
 :root{--dock-height:72px !important}
+
+/* EVA kit: en 360 px las etiquetas de Anterior/Siguiente deben seguir en .7rem
+   aunque la regla global de botones las fije a 16 px. */
+@media (max-width: 32rem) {
+  body.reflow-book #reflow-pagination .reflow-toolbar-primary .reflow-toolbar-label {
+    font-size: .7rem !important;
+  }
+}

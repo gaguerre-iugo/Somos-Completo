@@ -669,9 +669,10 @@
       var mini = document.getElementById("reflow-progress-minimal");
       var tl = prefijo + "pág. " + actual + (total ? " de " + total : "");
       var tc = prefijo + actual + (total ? "/" + total : "");
+      var tm = actual + (total ? "/" + total : "");
       if (largo && largo.textContent !== tl) largo.textContent = tl;
       if (corto && corto.textContent !== tc) corto.textContent = tc;
-      if (mini && mini.textContent !== tc) mini.textContent = tc;
+      if (mini && mini.textContent !== tm) mini.textContent = tm;
       status.setAttribute("aria-label", (cap ? "Capítulo " + cap + ", " : "") + "Página " + actual + (total ? " de " + total : ""));
       var prev = document.getElementById("reflow-previous");
       var next = document.getElementById("reflow-next");
