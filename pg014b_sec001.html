@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Somos ciudadanos digitales</title>
+    <meta name="title-id" content="pg014b_sec001" />
+    <!-- Despite the name, this is the page's 1-based position in the reading
+         order, not a section id and not the printed page number. It drives the
+         "N of M" dock counter and is re-emitted on every package, so it tracks
+         the current order. Identity lives in title-id above. -->
+    <meta name="page-section-id" content="19" />
+    <link href="./content/tailwind_output.css" rel="stylesheet">
+    <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./assets/fonts.css" rel="stylesheet">
+    <link href="./assets/eva-tokens.css" rel="stylesheet">
+    <link href="./assets/eva.css?v=1" rel="stylesheet">
+</head>
+
+<body class="min-h-screen">
+    <main class="w-full">
+      <h1 class="sr-only" id="page-heading">Tecnologías digitales</h1>
+
+      <style>
+        #pg014b_activity {
+          --pg-rose: #d2787a;
+          --pg-rose-dark: #b85f61;
+          --pg-rose-soft: #faeceb;
+          --pg-cream: #fdf8f0;
+          --pg-cream-deep: #f7ecdf;
+          --pg-ink: #2f2f2f;
+          --pg-line: #e8d9cc;
+          --pg-sage: #c9d3c2;
+          --pg-green: #4f7a5a;
+          --pg-green-soft: #eef6ef;
+          max-width: 1120px;
+          margin: 0 auto;
+          padding: 28px 18px 150px;
+          color: var(--pg-ink);
+          font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        }
+        #pg014b_activity * { box-sizing: border-box; }
+        #pg014b_activity .pg-header {
+          text-align: center;
+          margin-bottom: 22px;
+        }
+        #pg014b_activity .pg-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 8px;
+          padding: 6px 14px;
+          border-radius: 999px;
+          background: var(--pg-rose-soft);
+          color: var(--pg-rose-dark);
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+        }
+        #pg014b_activity .pg-title {
+          margin: 0;
+          font-family: 'Caveat', cursive;
+          font-size: clamp(38px, 6vw, 58px);
+          line-height: 1.05;
+          color: var(--pg-rose-dark);
+          font-weight: 700;
+        }
+        #pg014b_activity .pg-instructions {
+          max-width: 860px;
+          margin: 0 auto 26px;
+          padding: 18px 22px;
+          border: 1px solid var(--pg-line);
+          border-left: 8px solid var(--pg-rose);
+          border-radius: 18px;
+          background: var(--pg-cream);
+          box-shadow: 0 8px 24px rgba(90, 60, 50, .06);
+        }
+        #pg014b_activity .pg-instructions p {
+          margin: 0;
+          font-family: 'Merriweather', serif;
+          font-size: clamp(16px, 2.1vw, 19px);
+          line-height: 1.55;
+        }
+        #pg014b_activity .pg-instructions p + p { margin-top: 8px; }
+        #pg014b_activity .pg-instructions strong { color: var(--pg-rose-dark); }
+        #pg014b_activity .pg-section-label {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          margin: 0 0 10px;
+          font-size: 13px;
+          font-weight: 800;
+          letter-spacing: .09em;
+          text-transform: uppercase;
+          color: #8a7a6e;
+        }
+        #pg014b_activity .pg-section-label::after {
+          content: "";
+          flex: 1;
+          height: 1px;
+          background: var(--pg-line);
+        }
+        #pg014b_activity .pg-devices {
+          display: grid;
+          grid-template-columns: repeat(7, minmax(0, 1fr));
+          gap: 10px;
+          margin-bottom: 30px;
+        }
+        @media (max-width: 860px) {
+          #pg014b_activity .pg-devices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (max-width: 520px) {
+          #pg014b_activity .pg-devices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        #pg014b_activity .pg-device {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 4px;
+          min-height: 128px;
+          padding: 10px 6px 9px;
+          border: 2px solid #ecdfd4;
+          border-radius: 16px;
+          background: #ffffff;
+          box-shadow: 0 3px 0 rgba(86, 60, 50, .06);
+          cursor: grab;
+          touch-action: none;
+          user-select: none;
+          -webkit-user-select: none;
+          transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease, background-color .16s ease;
+        }
+        #pg014b_activity .pg-device:hover { border-color: #dfc9b9; transform: translateY(-2px); }
+        #pg014b_activity .pg-device:focus-visible {
+          outline: 3px solid var(--pg-rose);
+          outline-offset: 3px;
+        }
+        #pg014b_activity .pg-device.is-selected {
+          border-color: var(--pg-rose);
+          background: #fff7f6;
+          box-shadow: 0 0 0 2px rgba(210, 120, 122, .22), 0 8px 18px rgba(120, 70, 65, .10);
+          transform: translateY(-3px);
+        }
+        #pg014b_activity .pg-device.is-dragging { opacity: .35; }
+        #pg014b_activity .pg-device img {
+          width: 82px;
+          height: 82px;
+          object-fit: contain;
+          pointer-events: none;
+          -webkit-user-drag: none;
+        }
+        #pg014b_activity .pg-device-name {
+          font-size: 12.5px;
+          font-weight: 700;
+          line-height: 1.2;
+          text-align: center;
+          color: var(--pg-ink);
+        }
+        #pg014b_activity .pg-device-hint {
+          font-size: 10px;
+          line-height: 1.1;
+          color: #a08f83;
+        }
+        #pg014b_activity .pg-categories {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 12px;
+        }
+        @media (max-width: 780px) {
+          #pg014b_activity .pg-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 460px) {
+          #pg014b_activity .pg-categories { grid-template-columns: minmax(0, 1fr); }
+        }
+        #pg014b_activity .pg-category {
+          display: flex;
+          flex-direction: column;
+          min-height: 132px;
+          padding: 10px;
+          border: 2px dashed #ddc9bb;
+          border-radius: 18px;
+          background: #fffdfa;
+          transition: border-color .16s ease, background-color .16s ease, transform .16s ease, box-shadow .16s ease;
+        }
+        #pg014b_activity .pg-category.is-hover {
+          border-color: var(--pg-rose);
+          background: #fff5f4;
+          transform: translateY(-1px);
+          box-shadow: 0 10px 22px rgba(120, 70, 65, .10);
+        }
+        #pg014b_activity .pg-category.is-receiving { animation: pg-pulse .45s ease; }
+        @keyframes pg-pulse {
+          0% { transform: scale(1); }
+          45% { transform: scale(1.025); }
+          100% { transform: scale(1); }
+        }
+        #pg014b_activity .pg-cat-head {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          width: 100%;
+          padding: 2px 2px 6px;
+          border: 0;
+          background: transparent;
+          color: var(--pg-ink);
+          font-family: inherit;
+          font-size: 15.5px;
+          font-weight: 800;
+          line-height: 1.2;
+          text-align: left;
+          cursor: pointer;
+        }
+        #pg014b_activity .pg-cat-head:focus-visible {
+          outline: 3px solid var(--pg-rose);
+          outline-offset: 2px;
+          border-radius: 10px;
+        }
+        #pg014b_activity .pg-cat-icon {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0 0 34px;
+          width: 34px;
+          height: 34px;
+          border-radius: 11px;
+          background: var(--pg-rose-soft);
+          color: var(--pg-rose-dark);
+          font-size: 15px;
+        }
+        #pg014b_activity .pg-cat-head .pg-plus {
+          margin-left: auto;
+          color: #b9a79b;
+          font-size: 13px;
+        }
+        #pg014b_activity .pg-chips {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          gap: 6px;
+          min-height: 30px;
+          margin-top: 4px;
+          padding: 7px;
+          border-radius: 12px;
+          background: #fbf6f0;
+        }
+        #pg014b_activity .pg-empty {
+          color: #b09f93;
+          font-size: 11.5px;
+          font-style: italic;
+          line-height: 1.3;
+          padding: 2px 3px;
+        }
+        #pg014b_activity .pg-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          max-width: 100%;
+          padding: 2px 3px 2px 2px;
+          border: 1px solid #e4d2c4;
+          border-radius: 999px;
+          background: #fff;
+          box-shadow: 0 1px 0 rgba(0,0,0,.04);
+        }
+        #pg014b_activity .pg-chip img {
+          width: 25px;
+          height: 25px;
+          object-fit: contain;
+          border-radius: 50%;
+          background: #fdf8f0;
+        }
+        #pg014b_activity .pg-chip span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          font-size: 11.5px;
+          font-weight: 700;
+        }
+        #pg014b_activity .pg-chip-remove {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 19px;
+          height: 19px;
+          padding: 0;
+          border: 0;
+          border-radius: 50%;
+          background: #f4e7df;
+          color: #8b6f62;
+          font-size: 12px;
+          line-height: 1;
+          cursor: pointer;
+        }
+        #pg014b_activity .pg-chip-remove:hover { background: var(--pg-rose); color: #fff; }
+        #pg014b_activity .pg-chip-remove:focus-visible { outline: 2px solid var(--pg-rose); outline-offset: 1px; }
+        #pg014b_activity .pg-status-row {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-top: 18px;
+          padding: 10px 14px;
+          border-radius: 14px;
+          background: #f8f1e9;
+        }
+        #pg014b_activity .pg-counter {
+          font-size: 13.5px;
+          font-weight: 800;
+          color: var(--pg-rose-dark);
+          white-space: nowrap;
+        }
+        #pg014b_activity .pg-progress {
+          flex: 1;
+          height: 8px;
+          min-width: 100px;
+          overflow: hidden;
+          border-radius: 999px;
+          background: #eadfd4;
+        }
+        #pg014b_activity .pg-progress > span {
+          display: block;
+          width: 0%;
+          height: 100%;
+          border-radius: inherit;
+          background: linear-gradient(90deg, #e8a9aa, var(--pg-rose));
+          transition: width .25s ease;
+        }
+        #pg014b_activity .pg-status {
+          margin: 0;
+          color: #5f534b;
+          font-size: 13px;
+          line-height: 1.35;
+        }
+        #pg014b_activity .pg-tools {
+          display: flex;
+          justify-content: flex-end;
+          margin-top: 18px;
+        }
+        #pg014b_activity .pg-reset {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 9px 15px;
+          border: 2px solid #e0cfc2;
+          border-radius: 999px;
+          background: #fff;
+          color: #7a665a;
+          font-family: inherit;
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+        }
+        #pg014b_activity .pg-reset:hover { border-color: var(--pg-rose); color: var(--pg-rose-dark); }
+        #pg014b_activity .pg-reset:focus-visible { outline: 3px solid var(--pg-rose); outline-offset: 2px; }
+        #pg014b_activity .pg-done {
+          margin-top: 26px;
+          padding: 22px;
+          border: 2px solid #bcd6c0;
+          border-radius: 22px;
+          background: var(--pg-green-soft);
+          box-shadow: 0 12px 30px rgba(60, 100, 70, .08);
+        }
+        #pg014b_activity .pg-done:focus { outline: 3px solid var(--pg-green); outline-offset: 3px; }
+        #pg014b_activity .pg-done[hidden] { display: none; }
+        #pg014b_activity .pg-done-head {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          margin-bottom: 12px;
+        }
+        #pg014b_activity .pg-done-icon {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0 0 46px;
+          width: 46px;
+          height: 46px;
+          border-radius: 50%;
+          background: #d9ecdc;
+          color: var(--pg-green);
+          font-size: 20px;
+        }
+        #pg014b_activity .pg-done h3 {
+          margin: 0;
+          font-family: 'Caveat', cursive;
+          font-size: 32px;
+          line-height: 1.1;
+          color: #355c3d;
+        }
+        #pg014b_activity .pg-done p {
+          margin: 0;
+          font-family: 'Merriweather', serif;
+          font-size: 16px;
+          line-height: 1.55;
+        }
+        #pg014b_activity .pg-done .pg-question {
+          margin-top: 10px;
+          font-weight: 700;
+          color: #2f4f36;
+        }
+        #pg014b_activity .pg-write-label {
+          display: block;
+          margin: 18px 0 7px;
+          font-family: 'Merriweather', serif;
+          font-size: 15px;
+          font-weight: 700;
+          color: #355c3d;
+        }
+        #pg014b_activity .pg-answer {
+          display: block;
+          width: 100%;
+          min-height: 130px;
+          padding: 13px 15px;
+          border: 2px solid #b9d3bd;
+          border-radius: 14px;
+          background: #fff;
+          color: #2f2f2f;
+          font-family: 'Merriweather', serif;
+          font-size: 16px;
+          line-height: 1.55;
+          resize: vertical;
+        }
+        #pg014b_activity .pg-answer:focus {
+          outline: 3px solid rgba(79, 122, 90, .35);
+          border-color: var(--pg-green);
+        }
+        #pg014b_activity .device-ghost {
+          position: fixed;
+          z-index: 9999;
+          width: 118px;
+          pointer-events: none;
+          opacity: .96;
+          transform: rotate(-3deg) scale(1.04);
+          box-shadow: 0 20px 40px rgba(60, 40, 35, .22);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #pg014b_activity .pg-category.is-receiving { animation: none; }
+          #pg014b_activity .pg-progress > span { transition: none; }
+        }
+        /* Botón flotante de la actividad (lo renderiza el runtime) */
+        #nav-container > div.fixed.bottom-18 {
+          left: auto !important;
+          right: max(12px, env(safe-area-inset-right, 0px)) !important;
+          margin: 0 !important;
+          width: auto !important;
+        }
+        #nav-container button.bg-blue-600 {
+          background-color: var(--pg-rose, #d2787a) !important;
+          border-radius: 999px !important;
+          box-shadow: 0 4px 0 #b85f61 !important;
+        }
+        #nav-container button.bg-blue-600:hover {
+          background-color: #b85f61 !important;
+        }
+        #nav-container button.bg-blue-600:focus-visible {
+          outline: 3px solid #8f4a4c !important;
+          outline-offset: 3px !important;
+        }
+      </style>
+
+      <div id="content" class="container content mx-auto w-full min-h-screen opacity-0">
+        <section
+          id="pg014b_activity"
+          data-section-id="pg014b_sec001"
+          data-section-type="activity_custom_drag_categories"
+          aria-labelledby="pg014b_title_label"
+        >
+          <header class="pg-header">
+            <span class="pg-eyebrow"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Actividad</span>
+            <h2 class="pg-title" id="pg014b_title_label" data-id="pg014b_title">Tecnologías digitales</h2>
+          </header>
+
+          <div class="pg-instructions">
+            <p data-id="pg014b_ins1">¿Para qué se pueden utilizar las siguientes tecnologías digitales?</p>
+            <p data-id="pg014b_ins2"><strong>Arrastra cada dispositivo hacia una o varias categorías:</strong></p>
+          </div>
+
+          <p class="pg-section-label">Dispositivos</p>
+          <div class="pg-devices" role="group" aria-label="Dispositivos para arrastrar">
+            <button type="button" class="pg-device" data-device="celular" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im001.svg" alt="Ilustración de un celular." data-id="pg014b_im001" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev001">Celular</span>
+              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
+            </button>
+            <button type="button" class="pg-device" data-device="computadora" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im002.svg" alt="Ilustración de una computadora portátil." data-id="pg014b_im002" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev002">Computadora</span>
+              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
+            </button>
+            <button type="button" class="pg-device" data-device="tablet" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im003.svg" alt="Ilustración de una tablet con lápiz digital." data-id="pg014b_im003" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev003">Tablet</span>
+              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
+            </button>
+            <button type="button" class="pg-device" data-device="consola" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im004.svg" alt="Ilustración de un control de videojuegos." data-id="pg014b_im004" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev004">Consola</span>
+              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
+            </button>
+            <button type="button" class="pg-device" data-device="televisor" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im005.svg" alt="Ilustración de un televisor inteligente." data-id="pg014b_im005" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev005">Televisor inteligente</span>
+              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
+            </button>
+            <button type="button" class="pg-device" data-device="reloj" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im006.svg" alt="Ilustración de un reloj inteligente." data-id="pg014b_im006" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev006">Reloj inteligente</span>
+              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
+            </button>
+            <button type="button" class="pg-device" data-device="parlante" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im007.svg" alt="Ilustración de un parlante inteligente." data-id="pg014b_im007" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev007">Parlante inteligente</span>
+              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
+            </button>
+          </div>
+          <p id="pg014b_help" class="sr-only">Arrastrá el dispositivo con el mouse o el dedo, o seleccionalo y después elegí una categoría. Podés ubicarlo en más de una categoría.</p>
+
+          <p class="pg-section-label">Categorías</p>
+          <div class="pg-categories" role="group" aria-label="Categorías de uso">
+            <div class="pg-category" data-category="comunicar">
+              <button type="button" class="pg-cat-head">
+                <span class="pg-cat-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                <span data-id="pg014b_cat1">Comunicarme</span>
+                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="pg-chips" data-chips="comunicar"><span class="pg-empty">Soltá un dispositivo acá</span></div>
+            </div>
+            <div class="pg-category" data-category="jugar">
+              <button type="button" class="pg-cat-head">
+                <span class="pg-cat-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></span>
+                <span data-id="pg014b_cat2">Jugar</span>
+                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="pg-chips" data-chips="jugar"><span class="pg-empty">Soltá un dispositivo acá</span></div>
+            </div>
+            <div class="pg-category" data-category="aprender">
+              <button type="button" class="pg-cat-head">
+                <span class="pg-cat-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>
+                <span data-id="pg014b_cat3">Aprender e investigar</span>
+                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="pg-chips" data-chips="aprender"><span class="pg-empty">Soltá un dispositivo acá</span></div>
+            </div>
+            <div class="pg-category" data-category="crear">
+              <button type="button" class="pg-cat-head">
+                <span class="pg-cat-icon"><i class="fas fa-palette" aria-hidden="true"></i></span>
+                <span data-id="pg014b_cat4">Crear</span>
+                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="pg-chips" data-chips="crear"><span class="pg-empty">Soltá un dispositivo acá</span></div>
+            </div>
+            <div class="pg-category" data-category="mirar">
+              <button type="button" class="pg-cat-head">
+                <span class="pg-cat-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
+                <span data-id="pg014b_cat5">Mirar y escuchar</span>
+                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="pg-chips" data-chips="mirar"><span class="pg-empty">Soltá un dispositivo acá</span></div>
+            </div>
+            <div class="pg-category" data-category="buscar">
+              <button type="button" class="pg-cat-head">
+                <span class="pg-cat-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+                <span data-id="pg014b_cat6">Buscar información</span>
+                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
+              </button>
+              <div class="pg-chips" data-chips="buscar"><span class="pg-empty">Soltá un dispositivo acá</span></div>
+            </div>
+          </div>
+
+          <div class="pg-status-row">
+            <span class="pg-counter" id="pg014b_counter">0 de 7 dispositivos ubicados</span>
+            <div class="pg-progress" aria-hidden="true"><span id="pg014b_bar"></span></div>
+            <p class="pg-status" id="pg014b_status" role="status" aria-live="polite">Elegí un dispositivo y lleválo a una categoría.</p>
+          </div>
+
+          <div class="pg-done" id="pg014b_done" hidden tabindex="-1">
+            <div class="pg-done-head">
+              <span class="pg-done-icon"><i class="fas fa-check" aria-hidden="true"></i></span>
+              <div>
+                <h3 data-id="pg014b_done1">¡Muy bien! Las tecnologías digitales pueden tener muchos usos diferentes.</h3>
+              </div>
+            </div>
+            <p class="pg-question" data-id="pg014b_done2">¿Un mismo dispositivo puede servir para varias cosas?</p>
+            <label class="pg-write-label" for="pg014b_answer" id="pg014b_done3_label" data-id="pg014b_done3">Elegí uno de los dispositivos y explica qué diferentes usos puede tener.</label>
+            <textarea id="pg014b_answer" class="pg-answer" rows="5" maxlength="1200" placeholder="Escribí acá tu respuesta…"></textarea>
+          </div>
+
+          <div class="pg-tools">
+            <button type="button" class="pg-reset" id="pg014b_reset">
+              <i class="fas fa-rotate-left" aria-hidden="true"></i>
+              <span data-id="pg014b_reset">Empezar de nuevo</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <script>
+        (function () {
+          var section = document.getElementById('pg014b_activity');
+          if (!section || section.dataset.pg014bReady === '1') return;
+          section.dataset.pg014bReady = '1';
+
+          var DEVICE_IDS = ['celular', 'computadora', 'tablet', 'consola', 'televisor', 'reloj', 'parlante'];
+          var CATEGORY_IDS = ['comunicar', 'jugar', 'aprender', 'crear', 'mirar', 'buscar'];
+          var STORAGE_KEY = 'somos_pg014b_state_v1';
+          var deviceCards = Array.prototype.slice.call(section.querySelectorAll('[data-device]'));
+          var categories = Array.prototype.slice.call(section.querySelectorAll('[data-category]'));
+          var counter = document.getElementById('pg014b_counter');
+          var bar = document.getElementById('pg014b_bar');
+          var status = document.getElementById('pg014b_status');
+          var done = document.getElementById('pg014b_done');
+          var answer = document.getElementById('pg014b_answer');
+          var reset = document.getElementById('pg014b_reset');
+          var assignments = {};
+          var selected = null;
+          var drag = null;
+          var suppressClick = false;
+          var revealed = false;
+
+          function labelFor(id) {
+            var card = section.querySelector('[data-device="' + id + '"] .pg-device-name');
+            return card ? card.textContent.trim() : id;
+          }
+          function categoryLabel(id) {
+            var el = section.querySelector('[data-category="' + id + '"] [data-id]');
+            return el ? el.textContent.trim() : id;
+          }
+          function imageFor(id) {
+            var img = section.querySelector('[data-device="' + id + '"] img');
+            return img ? img.getAttribute('src') : '';
+          }
+          function emptyState() {
+            var o = {};
+            DEVICE_IDS.forEach(function (id) { o[id] = []; });
+            return o;
+          }
+          function normalize(raw) {
+            var out = emptyState();
+            if (!raw || typeof raw !== 'object') return out;
+            DEVICE_IDS.forEach(function (id) {
+              if (!Array.isArray(raw[id])) return;
+              var seen = {};
+              raw[id].forEach(function (cat) {
+                if (CATEGORY_IDS.indexOf(cat) >= 0 && !seen[cat]) {
+                  seen[cat] = true;
+                  out[id].push(cat);
+                }
+              });
+            });
+            return out;
+          }
+          function load() {
+            try {
+              var raw = localStorage.getItem(STORAGE_KEY);
+              if (!raw) { assignments = emptyState(); return; }
+              var saved = JSON.parse(raw);
+              assignments = normalize(saved.assignments);
+              if (typeof saved.text === 'string') answer.value = saved.text;
+              revealed = !!saved.revealed;
+            } catch (err) { assignments = emptyState(); }
+          }
+          function save() {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                assignments: assignments,
+                text: answer.value,
+                revealed: revealed
+              }));
+            } catch (err) { /* sin almacenamiento, seguimos igual */ }
+          }
+          function countAssigned() {
+            return DEVICE_IDS.filter(function (id) { return assignments[id].length > 0; }).length;
+          }
+          function setStatus(text) {
+            if (status) status.textContent = text;
+          }
+          function renderDevice(card) {
+            var id = card.getAttribute('data-device');
+            var isSelected = selected === id;
+            card.classList.toggle('is-selected', isSelected);
+            card.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          }
+          function renderChips(cat) {
+            var zone = section.querySelector('[data-chips="' + cat + '"]');
+            if (!zone) return;
+            while (zone.firstChild) zone.removeChild(zone.firstChild);
+            var any = false;
+            DEVICE_IDS.forEach(function (id) {
+              if (assignments[id].indexOf(cat) < 0) return;
+              any = true;
+              var chip = document.createElement('span');
+              chip.className = 'pg-chip';
+              var img = document.createElement('img');
+              img.src = imageFor(id);
+              img.alt = '';
+              img.setAttribute('aria-hidden', 'true');
+              var name = document.createElement('span');
+              name.textContent = labelFor(id);
+              var remove = document.createElement('button');
+              remove.type = 'button';
+              remove.className = 'pg-chip-remove';
+              remove.setAttribute('aria-label', 'Quitar ' + labelFor(id) + ' de ' + categoryLabel(cat));
+              remove.innerHTML = '&times;';
+              remove.addEventListener('click', function (ev) {
+                ev.stopPropagation();
+                removeAssignment(id, cat);
+              });
+              chip.appendChild(img);
+              chip.appendChild(name);
+              chip.appendChild(remove);
+              zone.appendChild(chip);
+            });
+            if (!any) {
+              var empty = document.createElement('span');
+              empty.className = 'pg-empty';
+              empty.textContent = 'Soltá un dispositivo acá';
+              zone.appendChild(empty);
+            }
+          }
+          function renderProgress() {
+            var n = countAssigned();
+            if (counter) counter.textContent = n + ' de 7 dispositivos ubicados';
+            if (bar) bar.style.width = Math.round((n / DEVICE_IDS.length) * 100) + '%';
+            return n;
+          }
+          function renderAll() {
+            deviceCards.forEach(renderDevice);
+            CATEGORY_IDS.forEach(renderChips);
+            renderProgress();
+          }
+          function revealDone(focusIt) {
+            if (!done) return;
+            revealed = true;
+            done.hidden = false;
+            done.classList.add('is-open');
+            if (focusIt) {
+              try { done.focus({ preventScroll: false }); } catch (err) { done.focus(); }
+            }
+            save();
+          }
+          function checkComplete() {
+            if (countAssigned() === DEVICE_IDS.length) {
+              if (!revealed) {
+                revealDone(true);
+                setStatus('¡Completaste la actividad! Escribí tu respuesta y después avanzá a la página siguiente.');
+              }
+              return true;
+            }
+            return false;
+          }
+          function addAssignment(deviceId, catId) {
+            if (assignments[deviceId].indexOf(catId) >= 0) {
+              setStatus(labelFor(deviceId) + ' ya está en ' + categoryLabel(catId) + '.');
+              return;
+            }
+            assignments[deviceId].push(catId);
+            renderChips(catId);
+            renderProgress();
+            var zone = section.querySelector('[data-category="' + catId + '"]');
+            if (zone) {
+              zone.classList.remove('is-receiving');
+              void zone.offsetWidth;
+              zone.classList.add('is-receiving');
+              window.setTimeout(function () { zone.classList.remove('is-receiving'); }, 500);
+            }
+            setStatus(labelFor(deviceId) + ' agregado a ' + categoryLabel(catId) + '. Podés ubicarlo en otra categoría.');
+            save();
+            checkComplete();
+          }
+          function removeAssignment(deviceId, catId) {
+            var idx = assignments[deviceId].indexOf(catId);
+            if (idx < 0) return;
+            assignments[deviceId].splice(idx, 1);
+            renderChips(catId);
+            renderProgress();
+            setStatus(labelFor(deviceId) + ' quitado de ' + categoryLabel(catId) + '.');
+            save();
+          }
+          function toggleSelected(deviceId) {
+            selected = (selected === deviceId) ? null : deviceId;
+            deviceCards.forEach(renderDevice);
+            if (selected) {
+              setStatus(labelFor(selected) + ' seleccionado. Elegí una categoría.');
+            } else {
+              setStatus('Selección quitada. Elegí otro dispositivo.');
+            }
+          }
+          function categoryAt(x, y) {
+            var el = document.elementFromPoint(x, y);
+            return el ? el.closest('[data-category]') : null;
+          }
+          function clearHover() {
+            categories.forEach(function (c) { c.classList.remove('is-hover'); });
+          }
+          function makeGhost(card) {
+            var rect = card.getBoundingClientRect();
+            var ghost = card.cloneNode(true);
+            ghost.removeAttribute('data-device');
+            ghost.removeAttribute('aria-pressed');
+            ghost.removeAttribute('aria-describedby');
+            ghost.removeAttribute('tabindex');
+            ghost.setAttribute('aria-hidden', 'true');
+            ghost.classList.add('device-ghost');
+            ghost.classList.remove('is-selected', 'is-dragging');
+            ghost.style.left = rect.left + 'px';
+            ghost.style.top = rect.top + 'px';
+            ghost.style.width = rect.width + 'px';
+            ghost.style.height = rect.height + 'px';
+            document.body.appendChild(ghost);
+            return { el: ghost, offsetX: rect.width / 2, offsetY: rect.height / 2 };
+          }
+          function onPointerDown(ev) {
+            if (ev.button !== undefined && ev.button !== 0) return;
+            var card = ev.currentTarget;
+            if (drag) return;
+            drag = {
+              card: card,
+              id: card.getAttribute('data-device'),
+              startX: ev.clientX,
+              startY: ev.clientY,
+              moved: false,
+              ghost: null
+            };
+            try { card.setPointerCapture(ev.pointerId); } catch (err) { /* opcional */ }
+            window.addEventListener('pointermove', onPointerMove, { passive: false });
+            window.addEventListener('pointerup', onPointerUp);
+            window.addEventListener('pointercancel', onPointerCancel);
+          }
+          function onPointerMove(ev) {
+            if (!drag) return;
+            var dx = ev.clientX - drag.startX;
+            var dy = ev.clientY - drag.startY;
+            if (!drag.moved && Math.sqrt(dx * dx + dy * dy) < 7) return;
+            if (!drag.moved) {
+              drag.moved = true;
+              drag.ghost = makeGhost(drag.card);
+              drag.card.classList.add('is-dragging');
+            }
+            ev.preventDefault();
+            var g = drag.ghost;
+            if (g) {
+              g.el.style.left = (ev.clientX - g.offsetX) + 'px';
+              g.el.style.top = (ev.clientY - g.offsetY) + 'px';
+            }
+            clearHover();
+            var cat = categoryAt(ev.clientX, ev.clientY);
+            if (cat) cat.classList.add('is-hover');
+          }
+          function finishDrag() {
+            if (!drag) return;
+            if (drag.ghost) drag.ghost.el.remove();
+            drag.card.classList.remove('is-dragging');
+            clearHover();
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', onPointerUp);
+            window.removeEventListener('pointercancel', onPointerCancel);
+            drag = null;
+          }
+          function onPointerUp(ev) {
+            if (!drag) return;
+            var moved = drag.moved;
+            var id = drag.id;
+            finishDrag();
+            if (moved) {
+              suppressClick = true;
+              window.setTimeout(function () { suppressClick = false; }, 250);
+              var cat = categoryAt(ev.clientX, ev.clientY);
+              if (cat) {
+                addAssignment(id, cat.getAttribute('data-category'));
+              } else {
+                setStatus('Soltá el dispositivo sobre una categoría.');
+              }
+            }
+          }
+          function onPointerCancel() {
+            if (!drag) return;
+            finishDrag();
+          }
+          deviceCards.forEach(function (card) {
+            card.addEventListener('pointerdown', onPointerDown);
+            card.addEventListener('click', function (ev) {
+              if (suppressClick) { suppressClick = false; ev.preventDefault(); return; }
+              var wasKeyboard = ev.detail === 0;
+              toggleSelected(card.getAttribute('data-device'));
+              if (wasKeyboard && selected) {
+                var first = section.querySelector('.pg-cat-head');
+                if (first) first.focus();
+              }
+            });
+          });
+          categories.forEach(function (cat) {
+            cat.addEventListener('click', function (ev) {
+              if (suppressClick) { suppressClick = false; return; }
+              if (ev.target.closest('.pg-chip-remove')) return;
+              if (!selected) {
+                setStatus('Primero elegí un dispositivo y después tocá una categoría.');
+                return;
+              }
+              addAssignment(selected, cat.getAttribute('data-category'));
+            });
+          });
+          answer.addEventListener('input', save);
+          reset.addEventListener('click', function () { resetActivity(); });
+          window.addEventListener('pagehide', save);
+
+          function resetActivity() {
+            assignments = emptyState();
+            selected = null;
+            revealed = false;
+            answer.value = '';
+            done.hidden = true;
+            done.classList.remove('is-open');
+            renderAll();
+            setStatus('Actividad reiniciada. Elegí un dispositivo y lleválo a una categoría.');
+            save();
+            var first = section.querySelector('[data-device]');
+            if (first) first.focus();
+          }
+          function validate() {
+            if (countAssigned() < DEVICE_IDS.length) {
+              var missing = DEVICE_IDS.length - countAssigned();
+              setStatus('Todavía falta ubicar ' + missing + (missing === 1 ? ' dispositivo.' : ' dispositivos.') + ' Recordá que cada uno debe estar en al menos una categoría.');
+              return false;
+            }
+            if (done.hidden) revealDone(false);
+            setStatus('¡Actividad completa! Escribí tu respuesta y avanzá cuando quieras.');
+            return true;
+          }
+
+          load();
+          renderAll();
+          if (revealed && countAssigned() === DEVICE_IDS.length) revealDone(false);
+
+          function register() {
+            if (typeof window.adtRegisterCustomActivity === 'function' && section.isConnected) {
+              window.adtRegisterCustomActivity(section, { validate: validate, reset: resetActivity });
+              return true;
+            }
+            return false;
+          }
+          if (!register()) {
+            var tries = 0;
+            var timer = window.setInterval(function () {
+              tries += 1;
+              if (register() || tries > 120) window.clearInterval(timer);
+            }, 100);
+          }
+        })();
+      </script>
+    </main>
+
+    <script type="text/javascript">
+        window.activityAnswerTextIds = JSON.parse('{}');
+    </script>
+    <div class="relative z-50" id="interface-container"></div>
+    <div class="relative z-50" id="nav-container"></div>
+    <script src="./assets/offline-preloader.js"></script>
+    <script>
+      /* La lista de páginas se lee del servidor para incluir las páginas
+         agregadas después de la exportación; si no hay red, usa el caché
+         offline del preloader. */
+      (function () {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        var preFetch = window.fetch;
+        if (typeof preFetch !== 'function') return;
+        window.fetch = function (url, opts) {
+          var raw = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : url;
+          if (typeof raw !== 'string') return preFetch.apply(this, arguments);
+          var bypass = null;
+          if (raw.indexOf('content/pages.json') !== -1) {
+            bypass = raw.replace('content/pages.json', 'content/./pages.json');
+          } else if (/\.html($|[?#])/.test(raw)) {
+            bypass = raw.replace(/([^\/?#]+\.html)(?=($|[?#]))/, '__adt_bypass/../$1');
+          }
+          if (!bypass || bypass === raw) return preFetch.apply(this, arguments);
+          return preFetch.call(this, bypass, opts).then(function (res) {
+            return (res && res.ok) ? res : preFetch.call(window, url, opts);
+          }).catch(function () {
+            return preFetch.call(window, url, opts);
+          });
+        };
+      })();
+    </script>
+    <script src="./assets/scorm.js"></script>
+    <script src="./assets/base.bundle.local.js?v=2"></script>
+    <script src="./assets/eva-ui.js?v=1" defer></script>
+</body>
+
+</html>

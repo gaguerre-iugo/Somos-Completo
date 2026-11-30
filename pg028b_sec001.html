@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Somos ciudadanos digitales</title>
+    <meta name="title-id" content="pg028b_sec001" />
+    <!-- Despite the name, this is the page's 1-based position in the reading
+         order, not a section id and not the printed page number. It drives the
+         "N of M" dock counter and is re-emitted on every package, so it tracks
+         the current order. Identity lives in title-id above. -->
+    <meta name="page-section-id" content="29" />
+    <link href="./content/tailwind_output.css" rel="stylesheet">
+    <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./assets/fonts.css" rel="stylesheet">
+    <link href="./assets/eva-tokens.css" rel="stylesheet">
+    <link href="./assets/eva.css?v=1" rel="stylesheet">
+    <style>
+    /* Tipografías originales del libro (subconjuntos latinos) */
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'KGTenThousandReasonsAlt';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/KGTenThousandReasonsAlt-fixed.ttf') format('truetype')}
+      html { width: 100%; height: 100%; }
+      #content { visibility: hidden; }
+    </style>
+    <noscript><style>#content { visibility: visible !important; }</style></noscript>
+</head>
+<body style="margin:0;overflow:hidden;width:100%;height:100%">
+    <main>
+      <h1 class="sr-only" id="page-heading">¡Ahora te toca a vos!</h1>
+
+<div id="content" data-fl-reference-width="720" style="position:relative;width:720px;height:595px;margin:0 auto;overflow:hidden">
+<style>
+      #pg028b_activity{position:absolute;inset:0;overflow:hidden;background:#fdf8f0;color:#3f3a36;font-family:'Quicksand',system-ui,sans-serif;--coral:#c97072;--coral-dark:#b85f61;--green:#4f7a5a;--muted:#7d6e63;--line:#e8d9cc;--cream:#fffaf3}
+      #pg028b_activity *{box-sizing:border-box}
+      #pg028b_activity .pg028b-title{position:absolute;left:30px;top:14px;margin:0;font:700 28px/30px 'Quicksand',serif;color:#b85f61;letter-spacing:-.2px}
+      #pg028b_activity .pg028b-consigna{position:absolute;left:30px;top:47px;width:660px;height:38px;margin:0;font:14px/18px 'ArchitectsDaughter',cursive;color:#3f3a36}
+      #pg028b_activity .pg028b-help{position:absolute;left:30px;top:88px;width:660px;margin:0;font:10.5px/12px 'Quicksand',serif;color:#8a7a6e}
+      #pg028b_activity .pg028b-paper{position:absolute;left:30px;top:110px;width:660px;height:244px;border:1px solid var(--line);border-radius:16px;background:#fffdf9;box-shadow:0 10px 24px rgba(90,60,50,.08);overflow:visible}
+      #pg028b_activity .pg028b-tape{position:absolute;left:36px;top:-8px;width:86px;height:16px;background:rgba(210,120,122,.78);border-radius:2px;transform:rotate(-2deg);z-index:2}
+      #pg028b_activity .pg028b-zone{position:absolute;top:10px;width:312px;height:222px}
+      #pg028b_activity .pg028b-zone[data-zone="puedo"]{left:12px}
+      #pg028b_activity .pg028b-zone[data-zone="no"]{left:336px}
+      #pg028b_activity .pg028b-zone-head{display:block;width:100%;height:46px;margin:0;padding:0 0 0 8px;border:0;border-left:4px solid var(--green);border-radius:6px;background:transparent;text-align:left;cursor:pointer;transition:background .15s ease}
+      #pg028b_activity .pg028b-zone[data-zone="no"] .pg028b-zone-head{border-left-color:var(--coral)}
+      #pg028b_activity .pg028b-zone-head:hover{background:#fff7f2}
+      #pg028b_activity .pg028b-zone-title{display:block;font:700 19px/20px 'Quicksand',serif;letter-spacing:.2px;color:var(--green)}
+      #pg028b_activity .pg028b-zone[data-zone="no"] .pg028b-zone-title{color:var(--coral-dark)}
+      #pg028b_activity .pg028b-zone-sub{display:block;margin-top:1px;font:9.5px/11px 'Quicksand',serif;color:var(--muted)}
+      #pg028b_activity .pg028b-zone-list{position:absolute;left:0;top:48px;width:100%;height:174px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:37px;align-content:start;gap:4px;padding:5px;border:2px dashed #ddcbbc;border-radius:12px;background:var(--cream);overflow:hidden;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+      #pg028b_activity .pg028b-zone-list.is-target{border-color:#d9b3a8;background:#fff7f4}
+      #pg028b_activity .pg028b-zone-list.is-over{border-color:var(--coral);background:#fff4ef;box-shadow:inset 0 0 0 2px rgba(201,112,114,.15)}
+      #pg028b_activity .pg028b-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;height:auto;padding:0 12px;text-align:center;font:10px/12px 'ArchitectsDaughter',cursive;color:#a08b7d}
+      #pg028b_activity .pg028b-divider{position:absolute;left:360px;top:12px;height:230px;border-left:1px dashed var(--line)}
+      #pg028b_activity .pg028b-tray-label{position:absolute;left:30px;top:360px;width:660px;height:14px;margin:0;display:flex;align-items:center;gap:8px;font:700 10px/14px 'Quicksand',serif;letter-spacing:.12em;color:#8a7a6e}
+      #pg028b_activity .pg028b-counter{margin-left:auto;font:600 9.5px/14px 'Quicksand',serif;letter-spacing:0;color:var(--muted)}
+      #pg028b_activity .pg028b-bar{width:64px;height:5px;border-radius:999px;background:#eadfd6;overflow:hidden}
+      #pg028b_activity .pg028b-bar > span{display:block;width:0;height:100%;border-radius:inherit;background:var(--coral);transition:width .2s ease}
+      #pg028b_activity .pg028b-tray{position:absolute;left:30px;top:374px;width:660px;height:128px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;border-radius:12px}
+      #pg028b_activity .pg028b-card{position:relative;width:155px;height:60px;display:flex;align-items:center;gap:7px;padding:4px 6px;border:2px solid #ecdfd4;border-radius:12px;background:#fff;box-shadow:0 2px 0 rgba(86,60,50,.05);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;text-align:left;font:9.5px/11px 'ArchitectsDaughter',cursive;color:#3f3a36;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .15s ease}
+      #pg028b_activity .pg028b-card:hover{border-color:#dfc9b9;transform:translateY(-1px)}
+      #pg028b_activity .pg028b-card:focus-visible,#pg028b_activity .pg028b-zone-head:focus-visible,#pg028b_activity .pg028b-btn:focus-visible,#pg028b_activity .pg028b-tray:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+      #pg028b_activity .pg028b-card img{width:40px;height:40px;object-fit:contain;flex:0 0 auto;pointer-events:none}
+      #pg028b_activity .pg028b-card-text{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+      #pg028b_activity .pg028b-card.is-selected{border-color:var(--coral);background:#fff7f6;box-shadow:0 0 0 3px rgba(201,112,114,.18);transform:translateY(-1px)}
+      #pg028b_activity .pg028b-card.is-dragging{opacity:.35}
+      #pg028b_activity .pg028b-card.is-placed{width:100%;height:37px;gap:5px;padding:3px 4px;border-width:1.5px;border-radius:8px;box-shadow:none}
+      #pg028b_activity .pg028b-card.is-placed img{width:24px;height:24px}
+      #pg028b_activity .pg028b-card.is-placed .pg028b-card-text{font-size:9px;line-height:10.5px;-webkit-line-clamp:2}
+      #pg028b_activity .pg028b-card.is-correct{border-color:var(--green);background:#eef6ef}
+      #pg028b_activity .pg028b-card.is-wrong{border-color:#c0504d;background:#fdeeee}
+      #pg028b_activity .pg028b-mark{flex:0 0 auto;width:12px;text-align:center;font:700 11px/1 'Quicksand',serif}
+      #pg028b_activity .pg028b-mark.ok{color:var(--green)}
+      #pg028b_activity .pg028b-mark.bad{color:#c0504d}
+      #pg028b_activity .pg028b-ghost{position:fixed;z-index:9999;margin:0;pointer-events:none;background:#fff;border-radius:12px;box-shadow:0 12px 28px rgba(60,40,30,.28);transform:rotate(-2deg);opacity:.97}
+      #pg028b_activity .pg028b-tools{position:absolute;left:30px;top:548px;width:660px;height:34px}
+      #pg028b_activity .pg028b-status{position:absolute;left:0;top:0;width:270px;height:34px;margin:0;font:9.5px/11.5px 'Quicksand',serif;color:#6b5d52;max-height:34px;overflow:hidden}
+      #pg028b_activity .pg028b-btn{position:absolute;top:2px;height:30px;padding:0 11px;border-radius:999px;font:700 10px/28px 'Quicksand',serif;white-space:nowrap;cursor:pointer;transition:box-shadow .15s ease,background .15s ease,opacity .15s ease}
+      #pg028b_activity .pg028b-btn.check{border:1px solid var(--coral-dark);background:var(--coral-dark);color:#fff}
+      #pg028b_activity .pg028b-btn.check.is-ready{box-shadow:0 0 0 3px rgba(184,95,97,.18)}
+      #pg028b_activity .pg028b-btn.ghost{border:1px solid #d8c7b9;background:#fff;color:#6b5d52}
+      #pg028b_activity .pg028b-btn:disabled{opacity:.45;cursor:not-allowed}
+      #pg028b_activity .pg028b-tray.is-over{background:#fff4ef}
+      #pg028b_activity .pg028b-tray-empty{width:100%;height:128px;display:none;align-items:center;justify-content:center;text-align:center;font:13px/16px 'ArchitectsDaughter',cursive;color:#a08b7d}
+      #pg028b_activity #pg028b_totray{left:390px;width:90px}
+      #pg028b_activity #pg028b_reset{left:486px;width:74px}
+      #pg028b_activity #pg028b_check{left:566px;width:94px}
+    </style>
+      <section id="pg028b_activity" data-section-id="pg028b_sec001" data-section-type="activity_custom_drag_categories" aria-labelledby="pg028b_title_label" aria-describedby="pg028b_consigna_label pg028b_help_label" style="position:absolute;inset:0">
+        <h2 class="pg028b-title" id="pg028b_title_label" data-id="pg028b_title">¡Ahora te toca a vos!</h2>
+        <p class="pg028b-consigna" id="pg028b_consigna_label" data-id="pg028b_consigna">Arrastrá cada imagen al lugar que corresponda: ¿qué cosas podemos hacer con la tecnología y cuáles no?</p>
+        <p class="pg028b-help" id="pg028b_help_label" data-id="pg028b_help">También podés tocar una imagen y después el sector. Con el teclado: elegí una imagen y presioná el sector.</p>
+
+        <div class="pg028b-paper">
+          <div class="pg028b-tape" aria-hidden="true"></div>
+
+          <div class="pg028b-zone" data-zone="puedo">
+            <button type="button" class="pg028b-zone-head" data-zone-head="puedo" aria-describedby="pg028b_help_label">
+              <span class="pg028b-zone-title" data-id="pg028b_puedo">PUEDO</span>
+              <span class="pg028b-zone-sub" data-id="pg028b_puedo_sub">Acciones que podemos realizar utilizando tecnologías digitales.</span>
+            </button>
+            <div class="pg028b-zone-list" data-list="puedo" role="group" aria-label="Imágenes ubicadas en PUEDO">
+              <span class="pg028b-empty" data-id="pg028b_empty_puedo">Arrastrá una imagen acá</span>
+            </div>
+          </div>
+
+          <div class="pg028b-divider" aria-hidden="true"></div>
+
+          <div class="pg028b-zone" data-zone="no">
+            <button type="button" class="pg028b-zone-head" data-zone-head="no" aria-describedby="pg028b_help_label">
+              <span class="pg028b-zone-title" data-id="pg028b_nopuedo">NO PUEDO</span>
+              <span class="pg028b-zone-sub" data-id="pg028b_nopuedo_sub">Acciones que no podemos realizar utilizando tecnologías digitales.</span>
+            </button>
+            <div class="pg028b-zone-list" data-list="no" role="group" aria-label="Imágenes ubicadas en NO PUEDO">
+              <span class="pg028b-empty" data-id="pg028b_empty_no">Arrastrá una imagen acá</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="pg028b-tray-label"><span data-id="pg028b_tray_label">IMÁGENES</span><span class="pg028b-counter" id="pg028b_counter" data-id="pg028b_counter">0 de 8 ubicadas</span><span class="pg028b-bar" aria-hidden="true"><span id="pg028b_bar"></span></span></p>
+        <div id="pg028b_tray" class="pg028b-tray" data-zone="tray" role="group" aria-label="Imágenes para ubicar">
+        <button type="button" class="pg028b-card" data-card="games" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
+          <img src="images/pg022_im001.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im001">
+          <span class="pg028b-card-text" data-id="pg028b_t01">Jugar a muuuuchos jueguitos</span>
+        </button>
+        <button type="button" class="pg028b-card" data-card="rope" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
+          <img src="images/pg023_im001.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im002">
+          <span class="pg028b-card-text" data-id="pg028b_t02">Saltar a la cuerda</span>
+        </button>
+        <button type="button" class="pg028b-card" data-card="emoji" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
+          <img src="images/pg022_im005.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im003">
+          <span class="pg028b-card-text" data-id="pg028b_t03">Mandar emojis y besos a la abuela</span>
+        </button>
+        <button type="button" class="pg028b-card" data-card="flowers" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
+          <img src="images/pg023_im008.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im004">
+          <span class="pg028b-card-text" data-id="pg028b_t04">Oler flores</span>
+        </button>
+        <button type="button" class="pg028b-card" data-card="tickets" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
+          <img src="images/pg022_im006.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im005">
+          <span class="pg028b-card-text" data-id="pg028b_t05">Comprar entradas para el cine</span>
+        </button>
+        <button type="button" class="pg028b-card" data-card="watering" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
+          <img src="images/pg023_im002.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im006">
+          <span class="pg028b-card-text" data-id="pg028b_t06">Regar las plantas</span>
+        </button>
+        <button type="button" class="pg028b-card" data-card="videos" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
+          <img src="images/pg022_im002.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im007">
+          <span class="pg028b-card-text" data-id="pg028b_t07">Crear videos de cosas que me gustan</span>
+        </button>
+        <button type="button" class="pg028b-card" data-card="icecream" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
+          <img src="images/pg023_im005.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im008">
+          <span class="pg028b-card-text" data-id="pg028b_t08">Tomar helados</span>
+        </button>
+          <span class="pg028b-tray-empty" id="pg028b_tray_empty" data-id="pg028b_tray_empty" style="display:none">Todas las imágenes están ubicadas.</span>
+        </div>
+
+        <div class="pg028b-tools">
+          <p class="pg028b-status" id="pg028b_status" data-id="pg028b_status" role="status" aria-live="polite">Ubicá las 8 imágenes para poder comprobar.</p>
+          <button type="button" class="pg028b-btn ghost" id="pg028b_totray" disabled title="Volver a la bandeja" aria-label="Volver a la bandeja"><span data-id="pg028b_totray">A la bandeja</span></button>
+          <button type="button" class="pg028b-btn ghost" id="pg028b_reset"><span data-id="pg028b_reset">Reiniciar</span></button>
+          <button type="button" class="pg028b-btn check" id="pg028b_check"><span data-id="pg028b_check">Comprobar</span></button>
+        </div>
+      <script>
+(function () {
+  var section = document.getElementById('pg028b_activity');
+  if (!section || section.dataset.pg028bReady === '1') return;
+  section.dataset.pg028bReady = '1';
+
+  var cards = Array.prototype.slice.call(section.querySelectorAll('[data-card]'));
+  var tray = document.getElementById('pg028b_tray');
+  var lists = {
+    puedo: section.querySelector('[data-list="puedo"]'),
+    no: section.querySelector('[data-list="no"]')
+  };
+  var heads = {
+    puedo: section.querySelector('[data-zone-head="puedo"]'),
+    no: section.querySelector('[data-zone-head="no"]')
+  };
+  var status = document.getElementById('pg028b_status');
+  var counter = document.getElementById('pg028b_counter');
+  var bar = document.getElementById('pg028b_bar');
+  var checkBtn = document.getElementById('pg028b_check');
+  var resetBtn = document.getElementById('pg028b_reset');
+  var trayBtn = document.getElementById('pg028b_totray');
+  var STORAGE = 'somos_pg028b_state_v1';
+  var byId = {};
+  cards.forEach(function (c) { byId[c.getAttribute('data-card')] = c; });
+  var orderIds = cards.map(function (c) { return c.getAttribute('data-card'); });
+  var selected = null;
+  var drag = null;
+  var suppressClick = false;
+  var checked = false;
+
+  function textOf(card) {
+    var el = card.querySelector('.pg028b-card-text');
+    return el ? el.textContent.trim() : '';
+  }
+  function zoneLabel(z) {
+    return z === 'puedo' ? 'PUEDO' : (z === 'no' ? 'NO PUEDO' : 'la bandeja');
+  }
+  function placementOf(card) {
+    if (tray.contains(card)) return 'tray';
+    if (lists.puedo.contains(card)) return 'puedo';
+    if (lists.no.contains(card)) return 'no';
+    return 'tray';
+  }
+  function countPlaced() {
+    return cards.filter(function (c) { return placementOf(c) !== 'tray'; }).length;
+  }
+  function setStatus(t) {
+    if (status) status.textContent = t;
+  }
+  function addMark(card, ch, cls) {
+    var s = document.createElement('span');
+    s.className = 'pg028b-mark ' + cls;
+    s.setAttribute('aria-hidden', 'true');
+    s.textContent = ch;
+    card.appendChild(s);
+  }
+  function clearFeedback() {
+    checked = false;
+    cards.forEach(function (c) {
+      c.classList.remove('is-correct', 'is-wrong');
+      c.removeAttribute('aria-invalid');
+      Array.prototype.slice.call(c.querySelectorAll('.pg028b-mark')).forEach(function (m) { m.remove(); });
+    });
+  }
+  function renderEmpty() {
+    Object.keys(lists).forEach(function (z) {
+      var empty = lists[z].querySelector('.pg028b-empty');
+      var has = lists[z].querySelectorAll('[data-card]').length > 0;
+      if (empty) empty.hidden = has;
+    });
+    var te = document.getElementById('pg028b_tray_empty');
+    if (te) te.style.display = tray.querySelectorAll('[data-card]').length ? 'none' : 'flex';
+  }
+  function updateCounter() {
+    var n = countPlaced();
+    if (counter) counter.textContent = n + ' de ' + cards.length + ' ubicadas';
+    if (bar) bar.style.width = Math.round((n / cards.length) * 100) + '%';
+    if (checkBtn) checkBtn.classList.toggle('is-ready', n === cards.length);
+    return n;
+  }
+  function renderSelection() {
+    cards.forEach(function (c) {
+      var on = c === selected;
+      c.classList.toggle('is-selected', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Object.keys(lists).forEach(function (z) { lists[z].classList.toggle('is-target', !!selected); });
+    if (trayBtn) trayBtn.disabled = !(selected && placementOf(selected) !== 'tray');
+  }
+  function save() {
+    try {
+      var place = {};
+      cards.forEach(function (c) { place[c.getAttribute('data-card')] = placementOf(c); });
+      localStorage.setItem(STORAGE, JSON.stringify({ order: orderIds, place: place, checked: checked }));
+    } catch (e) {}
+  }
+  function shuffleOrder() {
+    for (var i = orderIds.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = orderIds[i]; orderIds[i] = orderIds[j]; orderIds[j] = t;
+    }
+  }
+  function applyOrder() {
+    orderIds.forEach(function (id) {
+      var c = byId[id];
+      if (!c) return;
+      tray.appendChild(c);
+      c.classList.remove('is-placed');
+    });
+  }
+  function placeCard(card, zone) {
+    if (!card) return;
+    if (placementOf(card) === zone) {
+      selected = null;
+      renderSelection();
+      return;
+    }
+    clearFeedback();
+    if (zone === 'tray') {
+      tray.appendChild(card);
+      card.classList.remove('is-placed');
+    } else {
+      lists[zone].appendChild(card);
+      card.classList.add('is-placed');
+    }
+    selected = null;
+    renderSelection();
+    renderEmpty();
+    updateCounter();
+    setStatus('«' + textOf(card) + '» quedó en ' + zoneLabel(zone) + '. ' + countPlaced() + ' de ' + cards.length + ' ubicadas.');
+    save();
+  }
+  function toggleSelect(card) {
+    selected = selected === card ? null : card;
+    renderSelection();
+    if (selected) {
+      setStatus('Seleccionaste «' + textOf(card) + '». Elegí PUEDO, NO PUEDO o la bandeja.');
+    } else {
+      setStatus('Selección cancelada.');
+    }
+  }
+  function check() {
+    var n = updateCounter();
+    if (n < cards.length) {
+      setStatus('Todavía falta ubicar ' + (cards.length - n) + (cards.length - n === 1 ? ' imagen.' : ' imágenes.'));
+      return false;
+    }
+    clearFeedback();
+    var ok = 0, bad = 0;
+    cards.forEach(function (c) {
+      if (placementOf(c) === c.getAttribute('data-answer')) {
+        c.classList.add('is-correct');
+        addMark(c, '✓', 'ok');
+        ok++;
+      } else {
+        c.classList.add('is-wrong');
+        c.setAttribute('aria-invalid', 'true');
+        addMark(c, '!', 'bad');
+        bad++;
+      }
+    });
+    checked = true;
+    save();
+    if (bad === 0) {
+      setStatus('¡Muy bien! Ubicaste las ' + cards.length + ' imágenes correctamente.');
+    } else {
+      setStatus('Hay ' + ok + ' correctas y ' + bad + ' para revisar. Mové las tarjetas con borde rojo y volvé a comprobar.');
+    }
+    return bad === 0;
+  }
+  function validate() {
+    var n = countPlaced();
+    if (n < cards.length) {
+      setStatus('Todavía falta ubicar ' + (cards.length - n) + (cards.length - n === 1 ? ' imagen.' : ' imágenes.'));
+      return false;
+    }
+    var allCorrect = cards.every(function (c) { return placementOf(c) === c.getAttribute('data-answer'); });
+    if (!checked) check();
+    return allCorrect;
+  }
+  function resetActivity() {
+    clearFeedback();
+    selected = null;
+    shuffleOrder();
+    applyOrder();
+    renderSelection();
+    renderEmpty();
+    updateCounter();
+    setStatus('Actividad reiniciada. Arrastrá las imágenes a PUEDO o NO PUEDO.');
+    save();
+    var first = byId[orderIds[0]];
+    if (first) first.focus();
+  }
+
+  function zoneAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    if (!el || !el.closest) return null;
+    var z = el.closest('[data-zone]');
+    if (!z || !section.contains(z)) return null;
+    return z.getAttribute('data-zone');
+  }
+  function clearHover() {
+    Object.keys(lists).forEach(function (z) { lists[z].classList.remove('is-over'); });
+    tray.classList.remove('is-over');
+  }
+  function hoverZone(z) {
+    clearHover();
+    if (z === 'puedo' || z === 'no') lists[z].classList.add('is-over');
+    if (z === 'tray') tray.classList.add('is-over');
+  }
+  function makeGhost(card, startX, startY) {
+    var r = card.getBoundingClientRect();
+    var clone = card.cloneNode(true);
+    clone.classList.remove('is-selected', 'is-dragging');
+    clone.classList.add('pg028b-ghost');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.removeAttribute('aria-pressed');
+    Array.prototype.slice.call(clone.querySelectorAll('[data-id]')).forEach(function (el) { el.removeAttribute('data-id'); });
+    clone.removeAttribute('data-id');
+    clone.style.width = r.width + 'px';
+    clone.style.height = r.height + 'px';
+    clone.style.left = r.left + 'px';
+    clone.style.top = r.top + 'px';
+    document.body.appendChild(clone);
+    return { el: clone, offsetX: startX - r.left, offsetY: startY - r.top };
+  }
+  function onPointerDown(ev) {
+    if (ev.button !== undefined && ev.button !== 0) return;
+    if (drag) return;
+    var card = ev.currentTarget;
+    drag = { card: card, startX: ev.clientX, startY: ev.clientY, moved: false, ghost: null };
+    try { card.setPointerCapture(ev.pointerId); } catch (e) {}
+    window.addEventListener('pointermove', onPointerMove, { passive: false });
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+  }
+  function onPointerMove(ev) {
+    if (!drag) return;
+    var dx = ev.clientX - drag.startX, dy = ev.clientY - drag.startY;
+    if (!drag.moved && Math.sqrt(dx * dx + dy * dy) < 7) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      drag.ghost = makeGhost(drag.card, drag.startX, drag.startY);
+      drag.card.classList.add('is-dragging');
+    }
+    ev.preventDefault();
+    var g = drag.ghost;
+    if (g) {
+      g.el.style.left = (ev.clientX - g.offsetX) + 'px';
+      g.el.style.top = (ev.clientY - g.offsetY) + 'px';
+    }
+    hoverZone(zoneAt(ev.clientX, ev.clientY));
+  }
+  function onPointerUp(ev) {
+    if (!drag) return;
+    var d = drag;
+    drag = null;
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerUp);
+    if (d.ghost) d.ghost.el.remove();
+    d.card.classList.remove('is-dragging');
+    clearHover();
+    if (!d.moved) return;
+    suppressClick = true;
+    setTimeout(function () { suppressClick = false; }, 350);
+    var z = zoneAt(ev.clientX, ev.clientY);
+    if (z === 'puedo' || z === 'no' || z === 'tray') {
+      placeCard(d.card, z);
+    } else {
+      setStatus('Soltá la imagen en PUEDO, NO PUEDO o la bandeja.');
+    }
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener('pointerdown', onPointerDown);
+    card.addEventListener('click', function (ev) {
+      if (suppressClick) { suppressClick = false; ev.preventDefault(); return; }
+      var wasKeyboard = ev.detail === 0;
+      toggleSelect(card);
+      if (wasKeyboard && selected) heads.puedo.focus();
+    });
+  });
+  Object.keys(heads).forEach(function (z) {
+    heads[z].addEventListener('click', function () {
+      if (suppressClick) { suppressClick = false; return; }
+      if (!selected) { setStatus('Primero elegí una imagen y después el sector.'); return; }
+      placeCard(selected, z);
+    });
+    lists[z].addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-card]')) return;
+      if (suppressClick) { suppressClick = false; return; }
+      if (!selected) { setStatus('Primero elegí una imagen y después el sector.'); return; }
+      placeCard(selected, z);
+    });
+  });
+  tray.addEventListener('click', function (ev) {
+    if (ev.target.closest('[data-card]')) return;
+    if (suppressClick) { suppressClick = false; return; }
+    if (!selected) return;
+    if (placementOf(selected) !== 'tray') {
+      var c = selected;
+      placeCard(c, 'tray');
+      c.focus();
+    }
+  });
+  trayBtn.addEventListener('click', function () {
+    if (!selected || placementOf(selected) === 'tray') return;
+    var c = selected;
+    placeCard(c, 'tray');
+    c.focus();
+  });
+  resetBtn.addEventListener('click', resetActivity);
+  checkBtn.addEventListener('click', check);
+  section.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && selected) {
+      selected = null;
+      renderSelection();
+      setStatus('Selección cancelada.');
+    }
+  });
+
+  function load() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE) || 'null'); } catch (e) {}
+    var validOrder = saved && Array.isArray(saved.order) && saved.order.length === cards.length && saved.order.every(function (id) { return !!byId[id]; });
+    if (validOrder) orderIds = saved.order.slice();
+    else shuffleOrder();
+    applyOrder();
+    if (saved && saved.place && typeof saved.place === 'object') {
+      cards.forEach(function (c) {
+        var z = saved.place[c.getAttribute('data-card')];
+        if (z === 'puedo' || z === 'no') {
+          lists[z].appendChild(c);
+          c.classList.add('is-placed');
+        }
+      });
+    }
+    renderEmpty();
+    renderSelection();
+    updateCounter();
+    if (saved && saved.checked && countPlaced() === cards.length) check();
+    else save();
+  }
+
+  function register() {
+    if (typeof window.adtRegisterCustomActivity === 'function' && section.isConnected) {
+      window.adtRegisterCustomActivity(section, { validate: validate, reset: resetActivity });
+      return true;
+    }
+    return false;
+  }
+
+  load();
+  if (!register()) {
+    var tries = 0;
+    var timer = window.setInterval(function () {
+      tries += 1;
+      if (register() || tries > 120 || !section.isConnected) window.clearInterval(timer);
+    }, 100);
+  }
+})();
+</script>
+</section>
+</div></main>
+    <script>
+      (function () {
+        var c = document.getElementById("content");
+        if (!c) return;
+        var W = parseFloat(c.style.width) || c.offsetWidth || 1;
+        var H = parseFloat(c.style.height) || c.offsetHeight || 1;
+        var ref = parseFloat(c.getAttribute("data-fl-reference-width"));
+        var refW = ref > 0 ? ref : W;
+        var FALLBACK = 96;
+        function dock() {
+          var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dock-height"));
+          return v > 0 ? v : FALLBACK;
+        }
+        function fit() {
+          var DOCK = dock();
+          var byW = window.innerWidth / W;
+          var byH = (window.innerHeight - DOCK) / H;
+          var s = Math.min(2.4, byW, byH > 0 ? byH : byW);
+          var pageH = H * s;
+          var available = window.innerHeight - DOCK;
+          var top = Math.max(0, (available - pageH) / 2);
+          c.style.position = "absolute";
+          c.style.left = "50%";
+          c.style.top = top + "px";
+          c.style.margin = "0";
+          c.style.transformOrigin = "top center";
+          c.style.transform = "translateX(-50%) scale(" + s + ")";
+          c.style.visibility = "visible";
+          document.body.style.overflowY = "hidden";
+          document.body.style.overflowX = "hidden";
+          document.body.style.height = "100%";
+        }
+        // Re-executed on every in-place page swap, so drop the previous
+        // page's listeners (they close over a detached #content) first.
+        if (window.__adtFlFitDispose) window.__adtFlFitDispose();
+        fit();
+        window.addEventListener("resize", fit);
+        window.addEventListener("load", fit);
+        window.addEventListener("adt:dock-resize", fit);
+        window.__adtFlFitDispose = function () {
+          window.removeEventListener("resize", fit);
+          window.removeEventListener("load", fit);
+          window.removeEventListener("adt:dock-resize", fit);
+        };
+      })();
+    </script>
+
+    <script type="text/javascript">
+        window.activityAnswerTextIds = JSON.parse('{}');
+    </script>
+    <div class="relative z-50" id="interface-container"></div>
+    <div class="relative z-50" id="nav-container"></div>
+    <script src="./assets/offline-preloader.js"></script>
+    <script>
+      /* La lista de páginas se lee del servidor para incluir las páginas
+         agregadas después de la exportación; si no hay red, usa el caché
+         offline del preloader. */
+      (function () {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        var preFetch = window.fetch;
+        if (typeof preFetch !== 'function') return;
+        window.fetch = function (url, opts) {
+          var raw = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : url;
+          if (typeof raw !== 'string') return preFetch.apply(this, arguments);
+          var bypass = null;
+          if (raw.indexOf('content/pages.json') !== -1) {
+            bypass = raw.replace('content/pages.json', 'content/./pages.json');
+          } else if (/\.html($|[?#])/.test(raw)) {
+            bypass = raw.replace(/([^\/?#]+\.html)(?=($|[?#]))/, '__adt_bypass/../$1');
+          }
+          if (!bypass || bypass === raw) return preFetch.apply(this, arguments);
+          return preFetch.call(this, bypass, opts).then(function (res) {
+            return (res && res.ok) ? res : preFetch.call(window, url, opts);
+          }).catch(function () {
+            return preFetch.call(window, url, opts);
+          });
+        };
+      })();
+    </script>
+    <script src="./assets/scorm.js"></script>
+    <script src="./assets/base.bundle.local.js?v=2"></script>
+    <script src="./assets/eva-ui.js?v=1" defer></script>
+</body>
+
+</html>

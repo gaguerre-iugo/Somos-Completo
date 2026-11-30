@@ -1,0 +1,240 @@
+/* Reflowable, viewport-paginated reading mode matched to chapter 5. */
+:root {
+--reflow-font-scale: 1;
+  --reflow-controls-height: 0rem;
+  /* Punto 25: el reproductor de voz flota; la reserva es sólo la barra. */
+  --reflow-toolbar-reserve: 4rem;
+  --reflow-text-measure: 42rem;
+  /* Escala tipográfica del contenido (tabla v45). La usa eva-quiz.css: sin
+     estos valores, `calc(var(--reflow-body-size) * 1)` es inválido y el texto
+     de las actividades hereda el tamaño de la interfaz. */
+  --reflow-body-size: 1.125rem;          /* 18 px */
+  --reflow-chapter-title-size: 1.75rem;  /* 28 px */
+  --reflow-subheading-size: 1.125rem;    /* 18 px */
+  --reflow-caption-size: 1rem;           /* 16 px */
+  --reflow-panel-reserve: 18.75rem;
+  --reflow-gutter: 1.25rem;
+  --reflow-block-padding: clamp(1.5rem, 4vh, 3rem);
+  --reflow-page-height: calc(
+    100svh - max(
+      var(--nav-height, 80px),
+      calc(var(--reflow-toolbar-reserve) + .5rem)
+    ) - var(--reflow-controls-height)
+  );
+
+  /* Jerarquía tipográfica de la interfaz (punto 24 de la revisión UX), con los
+     nombres del sistema de EVA. Cuatro niveles:
+
+       N1 · título de panel      eva-text-body-bold-lg      20 px / 700
+       N2 · título de grupo      eva-text-body-bold-md      17 px / 700
+       N3 · etiqueta de control  eva-text-body-regular-md   17 px / 400
+       N4 · ayuda o descripción  eva-text-body-regular-sm   15 px / 400
+
+     La negrita se usa sólo en N1, N2 y la acción principal de la barra. Los
+     tamaños están en variables para que un ajuste de la tabla sea un renglón.
+     El color de cada nivel (grey-900, institucional-600, grey-600) llega con el
+     tema claro del punto 18: sobre la barra oscura actual no se leería. */
+  --eva-text-body-bold-lg: 1.25rem;      /* 20 px */
+  --eva-text-body-bold-md: 1.0625rem;    /* 17 px */
+  --eva-text-body-regular-md: 1.0625rem; /* 17 px */
+  --eva-text-body-regular-sm: .9375rem;  /* 15 px */
+
+  /* Punto 24 · La interfaz crece con «Tamaño de letra» hasta «Grande» (1,2) y
+     después se mantiene, para que la barra no se coma la página. */
+  --ui-scale: min(var(--reflow-font-scale, 1), 1.2);
+
+  --ui-n1-size: calc(var(--eva-text-body-bold-lg) * var(--ui-scale));
+  --ui-n2-size: calc(var(--eva-text-body-bold-md) * var(--ui-scale));
+  --ui-n3-size: calc(var(--eva-text-body-regular-md) * var(--ui-scale));
+  --ui-n4-size: calc(var(--eva-text-body-regular-sm) * var(--ui-scale));
+  --ui-button: calc(1rem * var(--ui-scale));  /* eva-text-button · 16 px */
+  --ui-n1-color: var(--eva-color-grey-900);
+  --ui-n2-color: var(--eva-color-institucional-600);
+  --ui-n3-color: var(--eva-color-grey-900);
+  --ui-n4-color: var(--eva-color-grey-600);
+
+  /* Punto 24 · Nombres por nivel. */
+  --ui-title: var(--ui-n1-size);
+  --ui-group: var(--ui-n2-size);
+  --ui-label: var(--ui-n3-size);
+  --ui-help: var(--ui-n4-size);
+  --ui-title-color: var(--ui-n1-color);
+  --ui-group-color: var(--ui-n2-color);
+  --ui-label-color: var(--ui-n3-color);
+  --ui-help-color: var(--ui-n4-color);
+
+  /* Colores semánticos de la interfaz (punto 18). La barra, los paneles y el
+     pop-up usan sólo estas variables, que apuntan a los tokens de EVA. */
+  --ui-bg: var(--eva-color-white);
+  --ui-border: var(--eva-color-grey-100);
+  --ui-text: var(--eva-color-grey-900);
+  --ui-text-muted: var(--eva-color-grey-600);
+  --ui-primary: var(--eva-color-institucional-600);
+  --ui-primary-hover: var(--eva-color-institucional-700);
+  --ui-primary-pressed: var(--eva-color-institucional-800);
+  --ui-selected-bg: var(--eva-color-institucional-100);
+  --ui-focus: var(--eva-color-institucional-600);
+
+  /* Alias con los nombres anteriores: el resto del CSS ya los usa. */
+  --ui-surface: var(--ui-bg);
+  --ui-surface-sunken: var(--eva-color-grey-100);
+  --ui-surface-hover: var(--eva-color-grey-100);
+  --ui-surface-selected: var(--ui-selected-bg);
+  --ui-border-strong: var(--eva-color-grey-500);
+  --ui-text-selected: var(--eva-color-institucional-700);
+  --ui-accent: var(--ui-primary);
+  --ui-accent-hover: var(--ui-primary-hover);
+  --ui-accent-pressed: var(--ui-primary-pressed);
+  --ui-accent-soft: var(--ui-selected-bg);
+  --ui-on-accent: var(--eva-color-white);
+  --ui-disabled-surface: var(--eva-color-grey-100);
+  --ui-disabled-text: var(--eva-color-grey-600);
+  --ui-shadow: 0 -.25rem 1rem rgb(21 23 26 / 12%);
+  --ui-shadow-raised: 0 .25rem 1rem rgb(21 23 26 / 12%);
+  --ui-weight-bold: 700;
+  --ui-weight-regular: 400;
+  --ui-icon-size: 1.5rem;     /* 24 px */
+  --ui-letter-spacing-title: .01em;
+  --ui-letter-spacing-label: .04em;
+
+  /* Escala del set de íconos de EVA: el export trae cada ícono en estos
+     tamaños con nombre propio. `md` (24 px) es el de la interfaz y `0-99`
+     (100 px) el que se usa para trazar el SVG. */
+  --eva-icon-size-xs: 12px;
+  --eva-icon-size-sm: 16px;
+  --eva-icon-size-xmd: 18px;
+  --eva-icon-size-md: 24px;
+  --eva-icon-size-lg: 32px;
+  --eva-icon-size-xl: 48px;
+  --eva-icon-size-xxl: 64px;
+  --eva-icon-size-0-99: 100px;
+
+  /* Tokens de EVA (tabla del punto 18). La escala institucional es la misma que
+     ya tenía el ADT; los grises son los de EVA. Estos tokens aplican al chrome
+     del lector y a las actividades, nunca a la obra ni al contenido editorial. */
+  --eva-color-white: #ffffff;
+  --eva-color-grey-50: #fcfcfc;
+  --eva-color-grey-100: #e1e3e6;
+  --eva-color-grey-200: #c4c7cc;
+  --eva-color-grey-300: #a6aab3;
+  --eva-color-grey-400: #898e99;
+  --eva-color-grey-500: #6b7280;
+  --eva-color-grey-600: #565b66;
+  --eva-color-grey-700: #40444d;
+  --eva-color-grey-800: #2b2e33;
+  --eva-color-grey-900: #15171a;
+  --eva-color-institucional-100: #ccecea;
+  --eva-color-institucional-200: #99d9d5;
+  --eva-color-institucional-300: #66c6c0;
+  --eva-color-institucional-400: #00a096;
+  --eva-color-institucional-500: #008078;
+  --eva-color-institucional-600: #00635d;
+  --eva-color-institucional-700: #00504b;
+  --eva-color-institucional-800: #00403c;
+  --eva-color-institucional-900: #00302d;
+
+  /* Alias heredados: los nombres del ADT apuntan a los tokens de EVA. Los grises
+     oscuros del ADT quedan fuera de la interfaz. */
+  --ceibal-institutional-100: var(--eva-color-institucional-100);
+  --ceibal-institutional-200: var(--eva-color-institucional-200);
+  --ceibal-institutional-300: var(--eva-color-institucional-300);
+  --ceibal-institutional-400: var(--eva-color-institucional-400);
+  --ceibal-institutional-500: var(--eva-color-institucional-500);
+  --ceibal-institutional-600: var(--eva-color-institucional-600);
+  --ceibal-institutional-700: var(--eva-color-institucional-700);
+  --ceibal-institutional-800: var(--eva-color-institucional-800);
+  --ceibal-institutional-900: var(--eva-color-institucional-900);
+  --ceibal-quiz-page: var(--eva-color-institucional-400);
+  --ceibal-gray-50: #f8f9fa;
+  --ceibal-gray-100: var(--eva-color-grey-100);
+  --ceibal-gray-200: var(--eva-color-grey-100);
+  --ceibal-gray-300: #d1d5db;
+  --ceibal-gray-400: #a9afbb;
+  --ceibal-gray-500: var(--eva-color-grey-500);
+  --ceibal-gray-600: var(--eva-color-grey-500);
+  --ceibal-gray-700: var(--eva-color-grey-600);
+  --ceibal-gray-800: var(--eva-color-grey-100);
+  --ceibal-gray-900: var(--eva-color-grey-900);
+  --ceibal-success-surface: #edf8f1;
+  --ceibal-success-text: #275e2e;
+  --ceibal-error-surface: #fbefef;
+  --ceibal-error-text: #68160f;
+  --ceibal-space-1: .25rem;
+  --ceibal-space-2: .5rem;
+  --ceibal-space-3: .75rem;
+  --ceibal-space-4: 1rem;
+  --ceibal-space-5: 1.25rem;
+  --ceibal-space-6: 1.5rem;
+  --ceibal-space-8: 2rem;
+  --ceibal-space-16: 4rem;
+  --ceibal-space-24: 6rem;
+  --ceibal-space-40: 10rem;
+  --ceibal-radius-sm: .5rem;
+  --ceibal-radius-md: .75rem;
+  --ceibal-radius-lg: 1rem;
+  --ceibal-shadow-card: 0 .25rem .75rem rgb(18 24 38 / 8%);
+  --ceibal-shadow-button: 1px 1px 4px rgb(0 0 0 / 10%);
+  --ceibal-shadow-focus: 0 2px 4px var(--ceibal-institutional-500);
+  --ceibal-border-default: 1px;
+  --ceibal-border-focus: 3px;
+  --ceibal-focus-on-light: var(--ceibal-institutional-600);
+  --ceibal-focus-on-dark: var(--ceibal-institutional-400);
+}
+
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  :root {
+    --reflow-body-size: calc(.75rem + .78125vw);
+    --reflow-chapter-title-size: calc(.25rem + 3.125vw);
+    --reflow-subheading-size: calc(.375rem + 1.5625vw);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --reflow-body-size: 1.25rem;          /* 20 px */
+    --reflow-chapter-title-size: 2.25rem; /* 36 px */
+    --reflow-subheading-size: 1.375rem;   /* 22 px */
+  }
+}
+
+@media (max-width: 47.999rem) {
+/* On phones the reading column height is derived from the viewport, which mobile
+   browsers report in two flavours: the LARGE viewport (`dvh`/`lvh`, toolbars
+   collapsed) and the SMALL one (`svh`, toolbars on screen). While the address bar
+   and bottom toolbar are visible the actually visible area is the small viewport,
+   so a `dvh`-sized column is taller than what fits and its last line(s) are hidden
+   behind the browser chrome. Worse: `dvh` CHANGES while the page is open (Chrome
+   Android retracts the address bar as you scroll), so the column height changes,
+   the whole book re-paginates and the text under the reader jumps.
+   Pin the column to the always-visible `svh` instead: it never exceeds the visible
+   area and never changes while the page is open. When the toolbars collapse the
+   only cost is a little extra blank space at the bottom of the page, which is
+   preferable to losing a line of text or re-flowing the book. */
+:root {
+--reflow-page-height: calc(
+      100svh - max(
+        var(--nav-height, 80px),
+        calc(var(--reflow-toolbar-reserve) + .5rem)
+      ) - var(--reflow-controls-height) - 1rem
+    );
+}
+
+}
+
+@media (min-width: 72rem) {
+/* From laptop width upward, the book owns one stable central viewport and
+   permanently reserves the exact width of both reader panels. Font scaling
+   therefore changes only line wrapping and page count, never the width of
+   the text/image box; an open panel cannot cover the book. */
+:root {
+--reflow-gutter: var(--reflow-panel-reserve);
+}
+
+}
+
+@media (max-width: 47.999rem) {
+:root {
+--reflow-gutter: 1.25rem;
+}
+
+}

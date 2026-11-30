@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title desc">
+  <title id="title">Computadora</title>
+  <desc id="desc">Ilustración de una computadora portátil abierta.</desc>
+  <g stroke="#2f2f2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="31" y="38" width="138" height="86" rx="9" fill="#e7b3ae"/>
+    <rect x="40" y="47" width="120" height="66" rx="4" fill="#3f3f3f" stroke-width="2"/>
+    <rect x="48" y="55" width="70" height="9" rx="3" fill="#f7efe2" stroke="none"/>
+    <path d="M48 73h50M48 84h66M48 95h42" stroke="#f7efe2" stroke-width="3" fill="none"/>
+    <path d="M22 124h156l-13 20H35z" fill="#d7d2c8"/>
+    <path d="M70 132h60" stroke-width="2.4"/>
+    <path d="M100 118v6" stroke-width="2"/>
+    <circle cx="157" cy="57" r="3" fill="#d2787a" stroke="none"/>
+    <path d="M60 145v8M140 145v8" stroke-width="2.4"/>
+  </g>
+</svg>

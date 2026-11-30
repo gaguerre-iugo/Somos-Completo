@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=595, height=595" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Somos ciudadanos digitales</title>
     <meta name="title-id" content="pg005_sec001" />
     <!-- Despite the name, this is the page's 1-based position in the reading
@@ -14,7 +14,17 @@
     <link href="./content/tailwind_output.css" rel="stylesheet">
     <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
     <link href="./assets/fonts.css" rel="stylesheet">
+    <link href="./assets/eva-tokens.css" rel="stylesheet">
+    <link href="./assets/eva.css?v=1" rel="stylesheet">
     <style>
+    /* Tipografías originales del libro (subconjuntos latinos) */
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'KGTenThousandReasonsAlt';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/KGTenThousandReasonsAlt-fixed.ttf') format('truetype')}
       html { width: 100%; height: 100%; }
       #content { visibility: hidden; }
     </style>
@@ -24,18 +34,18 @@
 <body style="margin:0;overflow:hidden;width:100%;height:100%">
     <main>
       <h1 class="sr-only" id="page-heading">Somos ciudadanos digitales</h1>
-      <div id="content" data-section-id="pg005_sec001" data-fl-reference-width="1191" style="position:relative;width:595px;height:595px;margin:0 auto;overflow:hidden">
-  <img src="images/pg005_im001.jpg" alt="Ni&#xf1;a de pelo corto, de pie con las manos en la cintura, vestida con mameluco rosado y championes." data-id="pg005_im001" style="position:absolute;top:389px;left:112px;width:69px;height:168px">
-  <img src="images/pg005_im002.png" alt="Grupo de abejas volando juntas, formando un enjambre." data-id="pg005_im002" style="position:absolute;top:43px;left:46px;width:135px;height:97px">
-  <img src="images/pg005_im004.png" alt="" data-id="pg005_im004" style="position:absolute;top:332px;left:33px;width:95px;height:65px" role="presentation" aria-hidden="true">
-  <p data-id="pg005_p000" data-segments="[{&quot;text&quot;:&quot;Igual que nuestros &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;ANTEPASADOS&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#d2787a&quot;,&quot;font-weight&quot;:&quot;bold&quot;}},{&quot;text&quot;:&quot; nos seguimos &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;REUNIENDO&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#d2787a&quot;,&quot;font-weight&quot;:&quot;bold&quot;}},{&quot;text&quot;:&quot;.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#d2787a&quot;}}]" data-adt-fit="1" style="position:absolute;top:161px;left:105px;line-height:13.224068641662598px;width:385px;height:19px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#000000">Igual que nuestros </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#d2787a;font-weight:bold">ANTEPASADOS</span><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#000000"> nos seguimos </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#d2787a;font-weight:bold">REUNIENDO</span><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#d2787a">.</span></p>
-  <p data-id="pg005_p001" data-segments="[{&quot;text&quot;:&quot;En sus or&#xed;genes los seres humanos se refugiaban &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;en cavernas y se mudaban de un lugar a otro: eran &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;n&#xf3;mades. Luego crearon chozas, ranchos, igl&#xfa;s, casas, &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;y se volvieron sedentarios.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:37px;left:214px;line-height:13px;width:330px;height:64px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">En sus or&#xed;genes los seres humanos se refugiaban </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">en cavernas y se mudaban de un lugar a otro: eran </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">n&#xf3;mades. Luego crearon chozas, ranchos, igl&#xfa;s, casas, </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">y se volvieron sedentarios.</span></p>
-  <p data-id="pg005_p005" data-segments="[{&quot;text&quot;:&quot;Con el paso del tiempo, algunas personas fueron &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;apropi&#xe1;ndose de las tierras. As&#xed; empezaron a existir &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;los due&#xf1;os y la propiedad privada.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:440px;left:214px;line-height:13px;width:314px;height:62px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">Con el paso del tiempo, algunas personas fueron </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">apropi&#xe1;ndose de las tierras. As&#xed; empezaron a existir </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">los due&#xf1;os y la propiedad privada.</span></p>
-  <p data-id="pg005_p008" data-segments="[{&quot;text&quot;:&quot;El planeta qued&#xf3; dividido en pa&#xed;ses con presidentes &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;y gobiernos.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:502px;left:214px;line-height:13px;width:314px;height:33px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">El planeta qued&#xf3; dividido en pa&#xed;ses con presidentes </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">y gobiernos.</span></p>
-  <p data-id="pg005_p010" data-segments="[{&quot;text&quot;:&quot;Mi abuelo &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;se llama&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:343px;left:55px;line-height:11px;width:53px;height:27px"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">Mi abuelo </span><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">se llama</span></p>
-  <p data-id="pg005_p012" data-segments="[{&quot;text&quot;:&quot;Gregorio.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:370px;left:55px;line-height:11px;width:53px;height:15px"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">Gregorio.</span></p>
-  <p data-id="pg005_p013" data-segments="[{&quot;text&quot;:&quot;SOMOS GREGARIOS&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:236px;left:34px;line-height:13px;width:121px;height:18px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">SOMOS GREGARIOS</span></p>
-  <img src="images/pg005_im003.jpg" alt="Tres personas comparten un momento al aire libre: una ni&#xf1;a acaricia a un perro d&#xe1;lmata, otra est&#xe1; sentada en un banco junto a una mochila y una tercera descansa en una reposera con un celular; una pelota de f&#xfa;tbol est&#xe1; apoyada al lado." data-id="pg005_im003" style="position:absolute;top:200px;left:189px;width:310px;height:227px">
+      <div id="content" data-section-id="pg005_sec001" data-fl-reference-width="1191" style="position:relative;width:720px;height:595px;margin:0 auto;overflow:hidden">
+  <img src="images/pg005_im001.jpg" alt="Ni&#xf1;a de pelo corto, de pie con las manos en la cintura, vestida con mameluco rosado y championes." data-id="pg005_im001" style="position:absolute;top:389px;left:162.4px;width:69px;height:168px">
+  <img src="images/pg005_im002.png" alt="Grupo de abejas volando juntas, formando un enjambre." data-id="pg005_im002" style="position:absolute;top:43px;left:93.8px;width:135px;height:97px">
+  <img src="images/pg005_im004.png" alt="" data-id="pg005_im004" style="position:absolute;top:332px;left:78.1px;width:95px;height:65px" role="presentation" aria-hidden="true">
+  <p data-id="pg005_p000" data-segments="[{&quot;text&quot;:&quot;Igual que nuestros &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;ANTEPASADOS&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#d2787a&quot;,&quot;font-weight&quot;:&quot;bold&quot;}},{&quot;text&quot;:&quot; nos seguimos &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;REUNIENDO&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#d2787a&quot;,&quot;font-weight&quot;:&quot;bold&quot;}},{&quot;text&quot;:&quot;.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13.224068641662598px&quot;,&quot;color&quot;:&quot;#d2787a&quot;}}]" data-adt-fit="1" style="position:absolute;top:161px;left:171.2px;line-height:13.224068641662598px;width:385px;height:19px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#000000">Igual que nuestros </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#d2787a;font-weight:bold">ANTEPASADOS</span><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#000000"> nos seguimos </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#d2787a;font-weight:bold">REUNIENDO</span><span style="font-family:Quicksand,Merriweather,serif;font-size:13.224068641662598px;color:#d2787a">.</span></p>
+  <p data-id="pg005_p001" data-segments="[{&quot;text&quot;:&quot;En sus or&#xed;genes los seres humanos se refugiaban &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;en cavernas y se mudaban de un lugar a otro: eran &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;n&#xf3;mades. Luego crearon chozas, ranchos, igl&#xfa;s, casas, &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;y se volvieron sedentarios.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:37px;left:261.8px;line-height:13px;width:330px;height:64px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">En sus or&#xed;genes los seres humanos se refugiaban </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">en cavernas y se mudaban de un lugar a otro: eran </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">n&#xf3;mades. Luego crearon chozas, ranchos, igl&#xfa;s, casas, </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">y se volvieron sedentarios.</span></p>
+  <p data-id="pg005_p005" data-segments="[{&quot;text&quot;:&quot;Con el paso del tiempo, algunas personas fueron &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;apropi&#xe1;ndose de las tierras. As&#xed; empezaron a existir &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;los due&#xf1;os y la propiedad privada.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:440px;left:280.2px;line-height:13px;width:314px;height:62px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">Con el paso del tiempo, algunas personas fueron </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">apropi&#xe1;ndose de las tierras. As&#xed; empezaron a existir </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">los due&#xf1;os y la propiedad privada.</span></p>
+  <p data-id="pg005_p008" data-segments="[{&quot;text&quot;:&quot;El planeta qued&#xf3; dividido en pa&#xed;ses con presidentes &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;y gobiernos.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:502px;left:280.2px;line-height:13px;width:314px;height:33px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">El planeta qued&#xf3; dividido en pa&#xed;ses con presidentes </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">y gobiernos.</span></p>
+  <p data-id="pg005_p010" data-segments="[{&quot;text&quot;:&quot;Mi abuelo &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;se llama&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:343px;left:100.1px;line-height:11px;width:53px;height:27px"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">Mi abuelo </span><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">se llama</span></p>
+  <p data-id="pg005_p012" data-segments="[{&quot;text&quot;:&quot;Gregorio.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:370px;left:100.1px;line-height:11px;width:53px;height:15px"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">Gregorio.</span></p>
+  <p data-id="pg005_p013" data-segments="[{&quot;text&quot;:&quot;SOMOS GREGARIOS&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:236px;left:79.1px;line-height:13px;width:121px;height:18px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">SOMOS GREGARIOS</span></p>
+  <img src="images/pg005_im003.jpg" alt="Tres personas comparten un momento al aire libre: una ni&#xf1;a acaricia a un perro d&#xe1;lmata, otra est&#xe1; sentada en un banco junto a una mochila y una tercera descansa en una reposera con un celular; una pelota de f&#xfa;tbol est&#xe1; apoyada al lado." data-id="pg005_im003" style="position:absolute;top:200px;left:255.2px;width:310px;height:227px">
 <script src="./assets/auto-fit.js"></script>
 </div>
     </main>
@@ -54,16 +64,22 @@
         }
         function fit() {
           var DOCK = dock();
-          var byW = window.innerWidth / refW;
+          var byW = window.innerWidth / W;
           var byH = (window.innerHeight - DOCK) / H;
-          var s = Math.min(2, byW, byH > 0 ? byH : byW);
+          var s = Math.min(2.4, byW, byH > 0 ? byH : byW);
+          var pageH = H * s;
+          var available = window.innerHeight - DOCK;
+          var top = Math.max(0, (available - pageH) / 2);
           c.style.position = "absolute";
           c.style.left = "50%";
-          c.style.top = "calc((100% - " + DOCK + "px) / 2)";
+          c.style.top = top + "px";
           c.style.margin = "0";
-          c.style.transformOrigin = "center center";
-          c.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+          c.style.transformOrigin = "top center";
+          c.style.transform = "translateX(-50%) scale(" + s + ")";
           c.style.visibility = "visible";
+          document.body.style.overflowY = "hidden";
+          document.body.style.overflowX = "hidden";
+          document.body.style.height = "100%";
         }
         // Re-executed on every in-place page swap, so drop the previous
         // page's listeners (they close over a detached #content) first.
@@ -86,8 +102,35 @@
     <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
     <script src="./assets/offline-preloader.js"></script>
+    <script>
+      /* La lista de páginas se lee del servidor para incluir las páginas
+         agregadas después de la exportación; si no hay red, usa el caché
+         offline del preloader. */
+      (function () {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        var preFetch = window.fetch;
+        if (typeof preFetch !== 'function') return;
+        window.fetch = function (url, opts) {
+          var raw = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : url;
+          if (typeof raw !== 'string') return preFetch.apply(this, arguments);
+          var bypass = null;
+          if (raw.indexOf('content/pages.json') !== -1) {
+            bypass = raw.replace('content/pages.json', 'content/./pages.json');
+          } else if (/\.html($|[?#])/.test(raw)) {
+            bypass = raw.replace(/([^\/?#]+\.html)(?=($|[?#]))/, '__adt_bypass/../$1');
+          }
+          if (!bypass || bypass === raw) return preFetch.apply(this, arguments);
+          return preFetch.call(this, bypass, opts).then(function (res) {
+            return (res && res.ok) ? res : preFetch.call(window, url, opts);
+          }).catch(function () {
+            return preFetch.call(window, url, opts);
+          });
+        };
+      })();
+    </script>
     <script src="./assets/scorm.js"></script>
-    <script src="./assets/base.bundle.local.js"></script>
+    <script src="./assets/base.bundle.local.js?v=2"></script>
+    <script src="./assets/eva-ui.js?v=1" defer></script>
 </body>
 
 </html>

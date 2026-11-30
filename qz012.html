@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Somos ciudadanos digitales</title>
+    <meta name="title-id" content="qz012" />
+    <!-- Despite the name, this is the page's 1-based position in the reading
+         order, not a section id and not the printed page number. It drives the
+         "N of M" dock counter and is re-emitted on every package, so it tracks
+         the current order. Identity lives in title-id above. -->
+    <meta name="page-section-id" content="33" />
+    <link href="./content/tailwind_output.css" rel="stylesheet">
+    <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="./assets/fonts.css" rel="stylesheet">
+    <link href="./assets/eva-tokens.css" rel="stylesheet">
+    <link href="./assets/eva.css?v=1" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+    <main class="w-full">
+      <h1 class="sr-only" id="page-heading">Nuestros derechos en los entornos digitales Seleccioná todas las opciones correctas</h1>
+      <div id="content" class="container content mx-auto w-full min-h-screen">
+      <style>
+        #qz012_activity {
+          --qz-rose: #d2787a;
+          --qz-rose-dark: #b85f61;
+          --qz-rose-soft: #faeceb;
+          --qz-cream: #fdf8f0;
+          --qz-ink: #2f2f2f;
+          --qz-line: #e8d9cc;
+          --qz-green: #4f7a5a;
+          --qz-green-soft: #eef6ef;
+          max-width: 1000px;
+          margin: 0 auto;
+          padding: 26px 18px 150px;
+          color: var(--qz-ink);
+          font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+        }
+        #qz012_activity * { box-sizing: border-box; }
+        #qz012_activity .qz-header { text-align: center; margin-bottom: 18px; }
+        #qz012_activity .qz-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 8px;
+          padding: 6px 14px;
+          border-radius: 999px;
+          background: var(--qz-rose-soft);
+          color: var(--qz-rose-dark);
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+        }
+        #qz012_activity .qz-title {
+          margin: 0;
+          font-family: 'Caveat', cursive;
+          font-size: clamp(38px, 5.4vw, 54px);
+          line-height: 1.05;
+          color: var(--qz-rose-dark);
+          font-weight: 700;
+        }
+        #qz012_activity .qz-title-q {
+          display: block;
+          margin-top: 4px;
+          font-family: 'Merriweather', serif;
+          font-size: clamp(16px, 2.2vw, 20px);
+          line-height: 1.35;
+          color: #6c5a50;
+          font-weight: 400;
+        }
+        #qz012_activity .qz-brief {
+          max-width: 880px;
+          margin: 0 auto 22px;
+          padding: 18px 22px;
+          border: 1px solid var(--qz-line);
+          border-left: 8px solid var(--qz-rose);
+          border-radius: 18px;
+          background: var(--qz-cream);
+          box-shadow: 0 8px 24px rgba(90, 60, 50, .06);
+        }
+        #qz012_activity .qz-brief p {
+          margin: 0;
+          font-family: 'Merriweather', serif;
+          font-size: clamp(15px, 1.9vw, 17px);
+          line-height: 1.6;
+        }
+        #qz012_activity .qz-question {
+          max-width: 880px;
+          margin: 0 auto 14px;
+          font-family: 'Merriweather', serif;
+          font-size: clamp(16px, 2.1vw, 19px);
+          line-height: 1.5;
+          font-weight: 700;
+          color: var(--qz-rose-dark);
+        }
+        #qz012_activity .qz-options {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          max-width: 880px;
+          margin: 0 auto;
+        }
+        #qz012_activity .activity-option {
+          position: relative;
+          display: flex;
+          align-items: flex-start;
+          gap: 13px;
+          width: 100%;
+          margin: 0;
+          padding: 14px 16px;
+          border: 2px solid #e9dbcf;
+          border-radius: 16px;
+          background: #ffffff;
+          color: var(--qz-ink);
+          box-shadow: 0 3px 0 rgba(86, 60, 50, .05);
+          cursor: pointer;
+          transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .16s ease;
+        }
+        #qz012_activity .activity-option:hover {
+          border-color: #dbc4b3;
+          background: #fffdfa;
+          transform: translateY(-1px);
+        }
+        #qz012_activity .activity-option:focus-visible {
+          outline: 3px solid var(--qz-rose) !important;
+          outline-offset: 3px !important;
+        }
+        #qz012_activity .activity-option[aria-checked="true"] {
+          border-color: var(--qz-rose);
+          background: #fff7f6;
+          box-shadow: 0 0 0 2px rgba(210, 120, 122, .18), 0 6px 16px rgba(120, 70, 65, .08);
+        }
+        #qz012_activity .activity-option[aria-checked="true"] .option-letter {
+          background: var(--qz-rose);
+          color: #ffffff;
+          border-color: var(--qz-rose);
+        }
+        #qz012_activity .activity-option[data-ms-style-state="selected"] {
+          outline-color: var(--qz-rose) !important;
+        }
+        #qz012_activity .activity-option[aria-checked="true"][aria-invalid="false"] {
+          border-color: #8fbf97;
+        }
+        #qz012_activity .activity-option[aria-checked="true"][aria-invalid="true"] {
+          border-color: #d98c8c;
+        }
+        #qz012_activity .option-letter {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0 0 34px;
+          width: 34px;
+          height: 34px;
+          border: 2px solid #e3d2c5;
+          border-radius: 50%;
+          background: #fdf8f0;
+          color: var(--qz-rose-dark);
+          font-family: 'Atkinson Hyperlegible', sans-serif;
+          font-size: 15px;
+          font-weight: 800;
+          line-height: 1;
+          transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+        }
+        #qz012_activity .option-text {
+          flex: 1;
+          padding-top: 4px;
+          font-family: 'Merriweather', serif;
+          font-size: clamp(14.5px, 1.8vw, 16.5px);
+          line-height: 1.55;
+        }
+        #qz012_activity .qz-hint {
+          max-width: 880px;
+          margin: 12px auto 0;
+          color: #8a7a6e;
+          font-size: 13px;
+          line-height: 1.4;
+          text-align: center;
+        }
+        #qz012_activity .qz-feedback {
+          max-width: 880px;
+          margin: 22px auto 0;
+          padding: 18px 20px;
+          scroll-margin-top: 16px;
+          scroll-margin-bottom: 150px;
+          border: 2px solid #bcd6c0;
+          border-radius: 20px;
+          background: var(--qz-green-soft);
+          box-shadow: 0 10px 26px rgba(60, 100, 70, .08);
+        }
+        #qz012_activity .qz-feedback:focus { outline: 3px solid var(--qz-green); outline-offset: 3px; }
+        #qz012_activity .qz-feedback[hidden] { display: none; }
+        #qz012_activity .qz-feedback .qz-fb {
+          display: flex;
+          align-items: flex-start;
+          gap: 13px;
+          margin: 0;
+          font-family: 'Merriweather', serif;
+          font-size: clamp(15px, 1.9vw, 17px);
+          line-height: 1.6;
+        }
+        #qz012_activity .qz-feedback .qz-fb[hidden] { display: none; }
+        #qz012_activity .qz-fb-icon {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: 0 0 38px;
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          background: #d9ecdc;
+          color: var(--qz-green);
+          font-size: 16px;
+        }
+        #qz012_activity .qz-feedback.is-retry {
+          border-color: #e6c9a8;
+          background: #fdf4e7;
+          box-shadow: 0 10px 26px rgba(120, 90, 40, .07);
+        }
+        #qz012_activity .qz-feedback.is-retry .qz-fb-icon {
+          background: #f6e2c8;
+          color: #9a6b2f;
+        }
+        /* Botón flotante de la actividad (lo renderiza el runtime) */
+        #nav-container > div.fixed.bottom-18 {
+          left: auto !important;
+          right: max(12px, env(safe-area-inset-right, 0px)) !important;
+          margin: 0 !important;
+          width: auto !important;
+        }
+        #nav-container button.bg-blue-600 {
+          background-color: var(--qz-rose, #d2787a) !important;
+          border-radius: 999px !important;
+          box-shadow: 0 4px 0 #b85f61 !important;
+        }
+        #nav-container button.bg-blue-600:hover { background-color: #b85f61 !important; }
+        #nav-container button.bg-blue-600:focus-visible {
+          outline: 3px solid #8f4a4c !important;
+          outline-offset: 3px !important;
+        }
+        #nav-container button.bg-blue-600:disabled,
+        #nav-container button.bg-emerald-600:disabled {
+          background-color: #dccbc3 !important;
+          color: #6e5d54 !important;
+          box-shadow: 0 4px 0 #c9b8af !important;
+          cursor: not-allowed !important;
+        }
+        #nav-container button.bg-emerald-600 {
+          background-color: var(--qz-rose, #d2787a) !important;
+          border-radius: 999px !important;
+          box-shadow: 0 4px 0 #b85f61 !important;
+        }
+        #nav-container button.bg-emerald-600:hover { background-color: #b85f61 !important; }
+        #nav-container button.bg-emerald-600:focus-visible {
+          outline: 3px solid #8f4a4c !important;
+          outline-offset: 3px !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #qz012_activity .activity-option { transition: none; }
+        }
+
+        #qz012_activity .qz-actions { max-width: 880px; margin: 18px auto 0; text-align: center; }
+        #qz012_activity .qz-check { border: 0; border-radius: 999px; padding: 12px 30px; background: #b85f61; color: #fff; font-family: 'Quicksand', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #9f4c4e; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        #qz012_activity .qz-check:hover { background: #a75456; transform: translateY(-1px); box-shadow: 0 5px 0 #9f4c4e; }
+        #qz012_activity .qz-check:focus-visible { outline: 3px solid #8f4a4c; outline-offset: 3px; }
+        #qz012_activity .qz-check:active { transform: translateY(1px); box-shadow: 0 2px 0 #9f4c4e; }
+      </style>
+      <section id="qz012_activity" data-section-id="qz012" data-section-type="activity_multi_select" data-id="qz012" data-correct-answers="{&quot;qz012_o0&quot;:true,&quot;qz012_o1&quot;:false,&quot;qz012_o2&quot;:true,&quot;qz012_o3&quot;:true}" aria-labelledby="qz012_title_label" aria-describedby="qz012_que_label">
+        <div class="flex w-full flex-col items-center gap-10 px-6 py-10">
+          <div class="quiz-card w-full max-w-3xl overflow-hidden rounded-3xl" style="background-color:#F9ECEC;box-shadow:0 12px 34px rgba(0,0,0,.10)">
+            <header class="qz-header" style="text-align:center;padding:28px 24px 10px">
+              <span class="qz-eyebrow" data-id="qz012_eyebrow"><i class="fas fa-list-check" aria-hidden="true"></i> Actividad</span>
+              <h2 class="qz-title" id="qz012_title_label" data-id="qz012_title">Nuestros derechos en los entornos digitales <span class="qz-title-q">Seleccioná todas las opciones correctas</span></h2>
+            </header>
+            <div style="padding:6px 22px 34px">
+              <p class="qz-question" id="qz012_que_label" data-id="qz012_que">¿Cuáles de estas acciones se relacionan con nuestros derechos en los entornos digitales? Seleccioná todas las que correspondan.</p>
+              <div class="qz-options" role="group" aria-labelledby="qz012_que_label">
+            <label class="activity-option" data-activity-item="qz012_o0" tabindex="0">
+              <input type="checkbox" name="qz012" value="qz012_o0" data-activity-item="qz012_o0" class="sr-only" aria-labelledby="qz012_o0-option-label">
+              <span class="option-letter" aria-hidden="true">A</span>
+              <span class="option-text" id="qz012_o0-option-label" data-id="qz012_o0">Jugar y participar en actividades digitales</span>
+            </label>
+            <label class="activity-option" data-activity-item="qz012_o1" tabindex="0">
+              <input type="checkbox" name="qz012" value="qz012_o1" data-activity-item="qz012_o1" class="sr-only" aria-labelledby="qz012_o1-option-label">
+              <span class="option-letter" aria-hidden="true">B</span>
+              <span class="option-text" id="qz012_o1-option-label" data-id="qz012_o1">Compartir datos personales de otras personas sin preguntarles</span>
+            </label>
+            <label class="activity-option" data-activity-item="qz012_o2" tabindex="0">
+              <input type="checkbox" name="qz012" value="qz012_o2" data-activity-item="qz012_o2" class="sr-only" aria-labelledby="qz012_o2-option-label">
+              <span class="option-letter" aria-hidden="true">C</span>
+              <span class="option-text" id="qz012_o2-option-label" data-id="qz012_o2">Acceder a información y aprender</span>
+            </label>
+            <label class="activity-option" data-activity-item="qz012_o3" tabindex="0">
+              <input type="checkbox" name="qz012" value="qz012_o3" data-activity-item="qz012_o3" class="sr-only" aria-labelledby="qz012_o3-option-label">
+              <span class="option-letter" aria-hidden="true">D</span>
+              <span class="option-text" id="qz012_o3-option-label" data-id="qz012_o3">Expresar nuestras ideas y opiniones</span>
+            </label>
+              </div>
+              <p class="qz-hint" data-id="qz012_hint">Podés marcar más de una opción.</p>
+              <div class="qz-actions"><button type="button" class="qz-check" id="qz012_check" data-id="qz012_check">Comprobar</button></div>
+              <div class="qz-feedback" id="qz012_feedback" role="status" aria-live="polite" hidden tabindex="-1">
+                <p class="qz-fb" id="qz012_fb_ok" data-id="qz012_fb_ok" hidden><span class="qz-fb-icon"><i class="fas fa-check" aria-hidden="true"></i></span><span>¡Excelente! En Internet también tenemos derecho a acceder a información, expresar nuestras ideas, jugar y participar. ¡Los derechos también se ejercen en los entornos digitales!</span></p>
+                <p class="qz-fb" id="qz012_fb_retry" data-id="qz012_fb_retry" hidden><span class="qz-fb-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span><span>¡Seguimos aprendiendo! En Internet tenemos derechos, pero también debemos respetar los derechos de las demás personas. Compartir sus datos personales sin permiso no está bien.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script>
+        (function () {
+          var section = document.getElementById('qz012_activity');
+          if (!section || section.dataset.qz012Ready === '1') return;
+          section.dataset.qz012Ready = '1';
+
+          function currentSection() { return document.getElementById('qz012_activity'); }
+          function selectedIds(sec) {
+            if (!sec) return [];
+            return Array.prototype.slice.call(sec.querySelectorAll('label[data-activity-item]'))
+              .filter(function (el) {
+                var input = el.querySelector('input');
+                return el.getAttribute('aria-checked') === 'true' || (input && input.checked) || el.classList.contains('selected-option');
+              })
+              .map(function (el) { return el.getAttribute('data-activity-item'); })
+              .filter(function (id, i, arr) { return arr.indexOf(id) === i; });
+          }
+          function expectedIds(sec) {
+            if (!sec) return [];
+            var correct = {};
+            try { correct = JSON.parse(sec.getAttribute('data-correct-answers') || '{}'); } catch (err) { correct = {}; }
+            return Object.keys(correct).filter(function (id) { return correct[id] === true; });
+          }
+          function isCorrect(sec) {
+            var sel = selectedIds(sec);
+            var expected = expectedIds(sec);
+            if (sel.length !== expected.length) return false;
+            for (var i = 0; i < expected.length; i++) {
+              if (sel.indexOf(expected[i]) < 0) return false;
+            }
+            return true;
+          }
+          function feedbackParts() {
+            return {
+              box: document.getElementById('qz012_feedback'),
+              ok: document.getElementById('qz012_fb_ok'),
+              retry: document.getElementById('qz012_fb_retry')
+            };
+          }
+          function hideFeedback() {
+            var parts = feedbackParts();
+            if (!parts.box) return;
+            parts.box.hidden = true;
+            parts.box.classList.remove('is-retry');
+          }
+          function showFeedback() {
+            var sec = currentSection();
+            var parts = feedbackParts();
+            if (!sec || !parts.box || !parts.ok || !parts.retry) return;
+            var good = isCorrect(sec);
+            parts.box.hidden = false;
+            parts.box.classList.toggle('is-retry', !good);
+            parts.ok.hidden = !good;
+            parts.retry.hidden = good;
+            try { parts.box.focus({ preventScroll: true }); } catch (err) { parts.box.focus(); }
+            if (parts.box.scrollIntoView) {
+              parts.box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+          if (!window.__qz012SubmitHandler) {
+            window.__qz012SubmitHandler = function (ev) {
+              var btn = ev.target && ev.target.closest ? ev.target.closest('#nav-container button') : null;
+              if (!btn) return;
+              var label = ((btn.getAttribute('title') || '') + ' ' + (btn.textContent || '')).toLowerCase();
+              if (label.indexOf('enviar') >= 0 || label.indexOf('comprobar') >= 0 || label.indexOf('submit') >= 0 || label.indexOf('check') >= 0) {
+                window.setTimeout(showFeedback, 0);
+              }
+            };
+            document.addEventListener('click', window.__qz012SubmitHandler, true);
+          }
+          var checkButton = document.getElementById('qz012_check');
+          if (checkButton) checkButton.addEventListener('click', showFeedback);
+          section.addEventListener('click', function (ev) {
+            if (ev.target.closest && ev.target.closest('.activity-option')) hideFeedback();
+          });
+        })();
+      </script>
+      </div>
+      <script type="text/javascript">
+        window.activityAnswerTextIds = JSON.parse('{}');
+      </script>
+      <script type="text/javascript">
+        window.correctAnswers = JSON.parse('{"qz012_o0":true,"qz012_o1":false,"qz012_o2":true,"qz012_o3":true}');
+      </script>
+      <div class="relative z-50" id="interface-container"></div>
+    <div class="relative z-50" id="nav-container"></div>
+    <script src="./assets/offline-preloader.js"></script>
+    <script>
+      /* La lista de páginas se lee del servidor para incluir las páginas
+         agregadas después de la exportación; si no hay red, usa el caché
+         offline del preloader. */
+      (function () {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        var preFetch = window.fetch;
+        if (typeof preFetch !== 'function') return;
+        window.fetch = function (url, opts) {
+          var raw = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : url;
+          if (typeof raw !== 'string') return preFetch.apply(this, arguments);
+          var bypass = null;
+          if (raw.indexOf('content/pages.json') !== -1) {
+            bypass = raw.replace('content/pages.json', 'content/./pages.json');
+          } else if (/\.html($|[?#])/.test(raw)) {
+            bypass = raw.replace(/([^\/?#]+\.html)(?=($|[?#]))/, '__adt_bypass/../$1');
+          }
+          if (!bypass || bypass === raw) return preFetch.apply(this, arguments);
+          return preFetch.call(this, bypass, opts).then(function (res) {
+            return (res && res.ok) ? res : preFetch.call(window, url, opts);
+          }).catch(function () {
+            return preFetch.call(window, url, opts);
+          });
+        };
+      })();
+    </script>
+    <script src="./assets/scorm.js"></script>
+    <script src="./assets/base.bundle.local.js?v=2"></script>
+    <script src="./assets/eva-ui.js?v=1" defer></script>
+</body>
+
+</html>
+
+</body>
+</html>

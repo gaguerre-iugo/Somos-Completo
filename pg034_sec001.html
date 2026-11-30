@@ -3,18 +3,28 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=595, height=595" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Somos ciudadanos digitales</title>
     <meta name="title-id" content="pg034_sec001" />
     <!-- Despite the name, this is the page's 1-based position in the reading
          order, not a section id and not the printed page number. It drives the
          "N of M" dock counter and is re-emitted on every package, so it tracks
          the current order. Identity lives in title-id above. -->
-    <meta name="page-section-id" content="38" />
+    <meta name="page-section-id" content="43" />
     <link href="./content/tailwind_output.css" rel="stylesheet">
     <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
     <link href="./assets/fonts.css" rel="stylesheet">
+    <link href="./assets/eva-tokens.css" rel="stylesheet">
+    <link href="./assets/eva.css?v=1" rel="stylesheet">
     <style>
+    /* Tipografías originales del libro (subconjuntos latinos) */
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'KGTenThousandReasonsAlt';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/KGTenThousandReasonsAlt-fixed.ttf') format('truetype')}
       html { width: 100%; height: 100%; }
       #content { visibility: hidden; }
     </style>
@@ -44,16 +54,22 @@
         }
         function fit() {
           var DOCK = dock();
-          var byW = window.innerWidth / refW;
+          var byW = window.innerWidth / W;
           var byH = (window.innerHeight - DOCK) / H;
-          var s = Math.min(2, byW, byH > 0 ? byH : byW);
+          var s = Math.min(2.4, byW, byH > 0 ? byH : byW);
+          var pageH = H * s;
+          var available = window.innerHeight - DOCK;
+          var top = Math.max(0, (available - pageH) / 2);
           c.style.position = "absolute";
           c.style.left = "50%";
-          c.style.top = "calc((100% - " + DOCK + "px) / 2)";
+          c.style.top = top + "px";
           c.style.margin = "0";
-          c.style.transformOrigin = "center center";
-          c.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+          c.style.transformOrigin = "top center";
+          c.style.transform = "translateX(-50%) scale(" + s + ")";
           c.style.visibility = "visible";
+          document.body.style.overflowY = "hidden";
+          document.body.style.overflowX = "hidden";
+          document.body.style.height = "100%";
         }
         // Re-executed on every in-place page swap, so drop the previous
         // page's listeners (they close over a detached #content) first.
@@ -76,8 +92,35 @@
     <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
     <script src="./assets/offline-preloader.js"></script>
+    <script>
+      /* La lista de páginas se lee del servidor para incluir las páginas
+         agregadas después de la exportación; si no hay red, usa el caché
+         offline del preloader. */
+      (function () {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        var preFetch = window.fetch;
+        if (typeof preFetch !== 'function') return;
+        window.fetch = function (url, opts) {
+          var raw = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : url;
+          if (typeof raw !== 'string') return preFetch.apply(this, arguments);
+          var bypass = null;
+          if (raw.indexOf('content/pages.json') !== -1) {
+            bypass = raw.replace('content/pages.json', 'content/./pages.json');
+          } else if (/\.html($|[?#])/.test(raw)) {
+            bypass = raw.replace(/([^\/?#]+\.html)(?=($|[?#]))/, '__adt_bypass/../$1');
+          }
+          if (!bypass || bypass === raw) return preFetch.apply(this, arguments);
+          return preFetch.call(this, bypass, opts).then(function (res) {
+            return (res && res.ok) ? res : preFetch.call(window, url, opts);
+          }).catch(function () {
+            return preFetch.call(window, url, opts);
+          });
+        };
+      })();
+    </script>
     <script src="./assets/scorm.js"></script>
-    <script src="./assets/base.bundle.local.js"></script>
+    <script src="./assets/base.bundle.local.js?v=2"></script>
+    <script src="./assets/eva-ui.js?v=1" defer></script>
 </body>
 
 </html>

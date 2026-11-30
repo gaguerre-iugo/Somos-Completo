@@ -68,16 +68,16 @@
         "href": "pg013_sec001.html"
       },
       {
-        "sectionId": "qz002",
-        "href": "qz002.html"
-      },
-      {
-        "sectionId": "qz007",
-        "href": "qz007.html"
+        "sectionId": "qz010",
+        "href": "qz010.html"
       },
       {
         "sectionId": "pg014_sec001",
         "href": "pg014_sec001.html"
+      },
+      {
+        "sectionId": "pg014b_sec001",
+        "href": "pg014b_sec001.html"
       },
       {
         "sectionId": "pg015_sec001",
@@ -116,12 +116,32 @@
         "href": "pg023_sec001.html"
       },
       {
+        "sectionId": "pg028b_sec001",
+        "href": "pg028b_sec001.html"
+      },
+      {
         "sectionId": "pg024025_sec001",
         "href": "pg024025_sec001.html"
       },
       {
         "sectionId": "pg026027_sec001",
         "href": "pg026027_sec001.html"
+      },
+      {
+        "sectionId": "qz011",
+        "href": "qz011.html"
+      },
+      {
+        "sectionId": "qz012",
+        "href": "qz012.html"
+      },
+      {
+        "sectionId": "qz013",
+        "href": "qz013.html"
+      },
+      {
+        "sectionId": "qz014",
+        "href": "qz014.html"
       },
       {
         "sectionId": "pg028_sec001",
@@ -174,7 +194,8 @@
         "pg002_p010",
         "pg002_p011",
         "pg002_p012",
-        "pg002_p013"
+        "pg002_p013",
+        "pg002_im001"
       ],
       "pg003_sec001.html": [
         "pg003_p000",
@@ -323,6 +344,11 @@
         "qz006_o2"
       ],
       "pg010_sec001.html": [
+        "pg010_im009",
+        "pg010_im010",
+        "pg010_im011",
+        "pg010_im012",
+        "pg010_im013",
         "pg010_im002",
         "pg010_im003",
         "pg010_p000",
@@ -380,20 +406,6 @@
         "pg013_im005",
         "pg013_im006"
       ],
-      "qz002.html": [
-        "qz002",
-        "qz002_que",
-        "qz002_o0",
-        "qz002_o1",
-        "qz002_o2"
-      ],
-      "qz007.html": [
-        "qz007",
-        "qz007_que",
-        "qz007_o0",
-        "qz007_o1",
-        "qz007_o2"
-      ],
       "pg014_sec001.html": [
         "pg014_p000",
         "pg014_im003",
@@ -432,6 +444,35 @@
         "pg014_p034",
         "pg014_im001",
         "pg014_im002"
+      ],
+      "pg014b_sec001.html": [
+        "pg014b_title",
+        "pg014b_ins1",
+        "pg014b_ins2",
+        "pg014b_im001",
+        "pg014b_dev001",
+        "pg014b_im002",
+        "pg014b_dev002",
+        "pg014b_im003",
+        "pg014b_dev003",
+        "pg014b_im004",
+        "pg014b_dev004",
+        "pg014b_im005",
+        "pg014b_dev005",
+        "pg014b_im006",
+        "pg014b_dev006",
+        "pg014b_im007",
+        "pg014b_dev007",
+        "pg014b_cat1",
+        "pg014b_cat2",
+        "pg014b_cat3",
+        "pg014b_cat4",
+        "pg014b_cat5",
+        "pg014b_cat6",
+        "pg014b_done1",
+        "pg014b_done2",
+        "pg014b_done3",
+        "pg014b_reset"
       ],
       "pg015_sec001.html": [
         "pg015_im001",
@@ -514,7 +555,8 @@
       ],
       "pg018019_sec001.html": [
         "pg018019_im001",
-        "pg018019_im002"
+        "pg018019_im002",
+        "pg018019_sndhint"
       ],
       "pg020021_sec001.html": [
         "pg020021_im001",
@@ -591,67 +633,29 @@
         "pg024025_im007"
       ],
       "pg026027_sec001.html": [
-        "pg026027_p001",
-        "pg026027_p002",
-        "pg026027_p004",
-        "pg026027_p006",
-        "pg026027_p009",
-        "pg026027_p011",
-        "pg026027_im004",
-        "pg026027_im003",
-        "pg026027_im009",
-        "pg026027_im007",
-        "pg026027_im006",
-        "pg026027_im008",
-        "pg026027_im005",
-        "pg026027_p013",
-        "pg026027_p017",
-        "pg026027_p018",
-        "pg026027_p020",
-        "pg026027_p023",
-        "pg026027_p025",
-        "pg026027_p026",
-        "pg026027_p028",
-        "pg026027_p030",
-        "pg026027_p035",
-        "pg026027_p038",
-        "pg026027_p041",
-        "pg026027_p042",
-        "pg026027_p044",
-        "pg026027_p045",
-        "pg026027_im016",
-        "pg026027_im011",
-        "pg026027_im018",
-        "pg026027_im010",
-        "pg026027_im012",
-        "pg026027_p049",
-        "pg026027_im017",
-        "pg026027_im013",
-        "pg026027_im014",
-        "pg026027_im015",
-        "pg026027_p000",
-        "pg026027_p003",
-        "pg026027_p005",
-        "pg026027_p007",
-        "pg026027_p008",
-        "pg026027_p010",
-        "pg026027_p012",
-        "pg026027_p014",
-        "pg026027_p015",
-        "pg026027_p016",
-        "pg026027_p019",
-        "pg026027_p021",
-        "pg026027_p024",
-        "pg026027_p027",
-        "pg026027_p029",
-        "pg026027_p033",
-        "pg026027_p034",
-        "pg026027_p036",
-        "pg026027_p037",
-        "pg026027_p040",
-        "pg026027_p043",
-        "pg026027_p047",
-        "pg026027_p048"
+        "pg026027_t01",
+        "pg026027_t02",
+        "pg026027_im100",
+        "pg026027_l01",
+        "pg026027_l02",
+        "pg026027_l03",
+        "pg026027_l04",
+        "pg026027_l05",
+        "pg026027_l06",
+        "pg026027_l07",
+        "pg026027_l08",
+        "pg026027_l09",
+        "pg026027_l10",
+        "pg026027_r01",
+        "pg026027_r02",
+        "pg026027_r03",
+        "pg026027_r04",
+        "pg026027_r05",
+        "pg026027_r06",
+        "pg026027_r07",
+        "pg026027_r08",
+        "pg026027_r09",
+        "pg026027_r10"
       ],
       "pg028_sec001.html": [
         "pg028_p000",
@@ -730,15 +734,121 @@
         "qz009_o2"
       ],
       "pg032033_sec001.html": [
-        "pg032033_p002",
+        "pg032033_t01",
+        "pg032033_t02",
+        "pg032033_t03",
         "pg032033_im001",
-        "pg032033_im002",
-        "pg032033_p000",
-        "pg032033_p001"
+        "pg032033_im002"
       ],
       "pg034_sec001.html": [
         "pg034_im001",
         "pg034_im002"
+      ],
+      "qz010.html": [
+        "qz010",
+        "qz010_title",
+        "qz010_intro",
+        "qz010_que",
+        "qz010_o0",
+        "qz010_o1",
+        "qz010_o2",
+        "qz010_o3",
+        "qz010_o4",
+        "qz010_o5",
+        "qz010_fb_ok",
+        "qz010_fb_retry"
+      ],
+      "pg028b_sec001.html": [
+        "pg028b_title",
+        "pg028b_consigna",
+        "pg028b_help",
+        "pg028b_puedo",
+        "pg028b_puedo_sub",
+        "pg028b_empty_puedo",
+        "pg028b_nopuedo",
+        "pg028b_nopuedo_sub",
+        "pg028b_empty_no",
+        "pg028b_tray_label",
+        "pg028b_counter",
+        "pg028b_im001",
+        "pg028b_t01",
+        "pg028b_im002",
+        "pg028b_t02",
+        "pg028b_im003",
+        "pg028b_t03",
+        "pg028b_im004",
+        "pg028b_t04",
+        "pg028b_im005",
+        "pg028b_t05",
+        "pg028b_im006",
+        "pg028b_t06",
+        "pg028b_im007",
+        "pg028b_t07",
+        "pg028b_im008",
+        "pg028b_t08",
+        "pg028b_tray_empty",
+        "pg028b_status",
+        "pg028b_totray",
+        "pg028b_reset",
+        "pg028b_check"
+      ],
+      "qz011.html": [
+        "qz011",
+        "qz011_eyebrow",
+        "qz011_title",
+        "qz011_que",
+        "qz011_o0",
+        "qz011_o1",
+        "qz011_o2",
+        "qz011_o3",
+        "qz011_hint",
+        "qz011_check",
+        "qz011_fb_ok",
+        "qz011_fb_retry"
+      ],
+      "qz012.html": [
+        "qz012",
+        "qz012_eyebrow",
+        "qz012_title",
+        "qz012_que",
+        "qz012_o0",
+        "qz012_o1",
+        "qz012_o2",
+        "qz012_o3",
+        "qz012_hint",
+        "qz012_check",
+        "qz012_fb_ok",
+        "qz012_fb_retry"
+      ],
+      "qz013.html": [
+        "qz013",
+        "qz013_eyebrow",
+        "qz013_title",
+        "qz013_que",
+        "qz013_o0",
+        "qz013_o1",
+        "qz013_hint",
+        "qz013_check",
+        "qz013_fb_ok",
+        "qz013_fb_retry"
+      ],
+      "qz014.html": [
+        "qz014",
+        "qz014_eyebrow",
+        "qz014_title",
+        "qz014_que",
+        "qz014_o0",
+        "qz014_o1",
+        "qz014_o2",
+        "qz014_o3",
+        "qz014_hint",
+        "qz014_que2",
+        "qz014_tf0",
+        "qz014_tf1",
+        "qz014_hint2",
+        "qz014_check",
+        "qz014_fb_ok",
+        "qz014_fb_retry"
       ]
     },
     "activities": [
@@ -758,14 +868,14 @@
         "type": "activity_quiz"
       },
       {
-        "sectionId": "qz002",
-        "href": "qz002.html",
-        "type": "activity_quiz"
+        "sectionId": "qz010",
+        "href": "qz010.html",
+        "type": "activity_multi_select"
       },
       {
-        "sectionId": "qz007",
-        "href": "qz007.html",
-        "type": "activity_quiz"
+        "sectionId": "pg014b_sec001",
+        "href": "pg014b_sec001.html",
+        "type": "activity_custom_drag_categories"
       },
       {
         "sectionId": "qz008",
@@ -775,6 +885,31 @@
       {
         "sectionId": "qz003",
         "href": "qz003.html",
+        "type": "activity_quiz"
+      },
+      {
+        "sectionId": "pg028b_sec001",
+        "href": "pg028b_sec001.html",
+        "type": "activity_custom_drag_categories"
+      },
+      {
+        "sectionId": "qz011",
+        "href": "qz011.html",
+        "type": "activity_multiple_choice"
+      },
+      {
+        "sectionId": "qz012",
+        "href": "qz012.html",
+        "type": "activity_multi_select"
+      },
+      {
+        "sectionId": "qz013",
+        "href": "qz013.html",
+        "type": "activity_true_false"
+      },
+      {
+        "sectionId": "qz014",
+        "href": "qz014.html",
         "type": "activity_quiz"
       },
       {
@@ -788,7 +923,12 @@
         "type": "activity_quiz"
       }
     ],
-    "nonActivities": []
+    "nonActivities": [
+      {
+        "sectionId": "pg018019_sec001",
+        "href": "pg018019_sec001.html"
+      }
+    ]
   },
   "book": {
     "label": "Somos_mortola_ciudadania_digital",

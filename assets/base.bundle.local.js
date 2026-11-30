@@ -127,7 +127,84 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       z-index: 2147483647;
     }
     ${e.join("")}
-  `,document.head.appendChild(t)}function Mee(e){try{return Array.from(document.querySelectorAll(e))}catch{return[]}}var yd=R(K(),1),Iq=ve();function Mq(e){let t=document.getElementById(e);if(t)return t;let o=document.createElement("div");return o.id=e,o.className="relative z-10",document.body.appendChild(o),o}function kq(){if(window.__adtRuntime?.booted)return;let e=Mq("interface-container"),t=Mq("nav-container");if(!e||!t)return;e.style.zIndex="60",t.style.zIndex="50";let o=XV(),n=(0,nM.createRoot)(e);n.render((0,yd.jsx)(oM.default.StrictMode,{children:(0,yd.jsx)(cg,{store:Iq,children:(0,yd.jsx)(D3,{})})}));let r=(0,nM.createRoot)(t);r.render((0,yd.jsx)(oM.default.StrictMode,{children:(0,yd.jsx)(cg,{store:Iq,children:(0,yd.jsx)(Eq,{})})}));let a=Aq(),i={booted:!0,chromeRoot:n,navRoot:r,unsubscribe:()=>{a(),o()}};window.__adtRuntime=i,VV().then(()=>{if(window.__adtRuntime!==i)return;let s=zV(),l=UV();i.unsubscribe=()=>{a(),s(),l(),o()}}).catch(s=>{console.error("ADT runtime boot failed",s),_H(BH(s)),xh()})}function kee(){if(window.__adtRuntime){try{window.__adtRuntime.unsubscribe?.(),window.__adtRuntime.chromeRoot?.unmount(),window.__adtRuntime.navRoot?.unmount()}catch(e){console.warn("ADT runtime teardown error",e)}window.__adtRuntime=void 0}}typeof document<"u"&&(document.readyState==="loading"?document.addEventListener("DOMContentLoaded",kq,{once:!0}):kq(),window.addEventListener("beforeunload",kee));})();
+  `,document.head.appendChild(t)}function Mee(e){try{return Array.from(document.querySelectorAll(e))}catch{return[]}}var yd=R(K(),1),Iq=ve();function Mq(e){let t=document.getElementById(e);if(t)return t;let o=document.createElement("div");return o.id=e,o.className="relative z-10",document.body.appendChild(o),o}function kq(){if(window.__adtRuntime?.booted)return;let e=Mq("interface-container"),t=Mq("nav-container");if(!e||!t)return;e.style.zIndex="60",t.style.zIndex="50";let o=XV(),n=(0,nM.createRoot)(e);n.render((0,yd.jsx)(oM.default.StrictMode,{children:(0,yd.jsx)(cg,{store:Iq,children:(0,yd.jsx)(D3,{})})}));let r=(0,nM.createRoot)(t);r.render((0,yd.jsx)(oM.default.StrictMode,{children:(0,yd.jsx)(cg,{store:Iq,children:(0,yd.jsx)(Eq,{})})}));let a=Aq(),i={booted:!0,chromeRoot:n,navRoot:r,unsubscribe:()=>{a(),o()}};window.__adtRuntime=i,VV().then(()=>{if(window.__adtRuntime!==i)return;let s=zV(),l=UV();i.unsubscribe=()=>{a(),s(),l(),o()}}).catch(s=>{console.error("ADT runtime boot failed",s),_H(BH(s)),xh()})}function kee(){if(window.__adtRuntime){try{window.__adtRuntime.unsubscribe?.(),window.__adtRuntime.chromeRoot?.unmount(),window.__adtRuntime.navRoot?.unmount()}catch(e){console.warn("ADT runtime teardown error",e)}window.__adtRuntime=void 0}}typeof document<"u"&&(document.readyState==="loading"?document.addEventListener("DOMContentLoaded",kq,{once:!0}):kq(),window.addEventListener("beforeunload",kee));
+
+/* === eva-kit: puente __adtKit (generado por patch-adt-bridge.py) === */
+(function(){
+  var st = ve();
+  var audioCache = { lang: null, promise: null };
+  function loadAudios(lang) {
+    if (audioCache.lang === lang && audioCache.promise) return audioCache.promise;
+    audioCache.lang = lang;
+    audioCache.promise = Promise.all([
+      fetch("./content/i18n/" + lang + "/audios.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+      fetch("./content/i18n/" + lang + "/audio_voices.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    ]);
+    return audioCache.promise;
+  }
+  window.__adtKit = {
+    get: function () {
+      return {
+        easyRead: st.get(Ka),
+        readAloud: st.get(Ui),
+        autoplay: st.get(Yv),
+        describeImages: st.get($v),
+        highlight: st.get(Xv),
+        voice: st.get(Nv),
+        speed: st.get(Zv),
+        hideMenus: st.get(ox),
+        reduceMotion: st.get(Ea),
+        playing: st.get(nH)
+      };
+    },
+    set: function (k, v) {
+      var m = {
+        easyRead: Ka, readAloud: Ui, autoplay: Yv,
+        describeImages: v, highlight: Xv, voice: Nv,
+        speed: Zv, hideMenus: ox, reduceMotion: Ea
+      };
+      if (m[k]) st.set(m[k], v);
+    },
+    click: function (label) {
+      var b = document.querySelector('#interface-container button[aria-label="' + label + '"]') ||
+              document.querySelector('button[aria-label="' + label + '"]');
+      if (!b) return false;
+      b.click();
+      return !b.disabled;
+    },
+    disabled: function (label) {
+      var b = document.querySelector('button[aria-label="' + label + '"]');
+      return !b || b.disabled;
+    },
+    playText: function (id) {
+      var lang = st.get(dn), voice = st.get(Nv);
+      return loadAudios(lang).then(function (res) {
+        var audios = res[0] || {}, voices = res[1] || {};
+        var map = (voices && voices.voices && voices.voices[voice] && voices.voices[voice].audios) || {};
+        var filename = map[id] || audios[id];
+        if (!filename) return false;
+        var a = window.__adtTextAudio;
+        if (!a) { a = window.__adtTextAudio = new Audio(); a.preload = "auto"; }
+        try { a.pause(); } catch (e) {}
+        try { a.currentTime = 0; } catch (e) {}
+        a.src = "./content/i18n/" + lang + "/audio/" + filename;
+        a.playbackRate = st.get(Zv) || 1;
+        var vol = st.get(Qv);
+        a.volume = Math.max(0, Math.min(1, vol == null ? 1 : vol));
+        var p = a.play();
+        if (p && p.catch) p.catch(function () {});
+        return true;
+      }).catch(function () { return false; });
+    },
+    stopText: function () {
+      var a = window.__adtTextAudio;
+      if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+    }
+  };
+})();
+/* === /eva-kit: puente __adtKit === */
+
+})();
 /*! Bundled license information:
 
 react/cjs/react.production.js:

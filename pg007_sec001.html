@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=595, height=595" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Somos ciudadanos digitales</title>
     <meta name="title-id" content="pg007_sec001" />
     <!-- Despite the name, this is the page's 1-based position in the reading
@@ -14,10 +14,20 @@
     <link href="./content/tailwind_output.css" rel="stylesheet">
     <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
     <link href="./assets/fonts.css" rel="stylesheet">
+    <link href="./assets/eva-tokens.css" rel="stylesheet">
+    <link href="./assets/eva.css?v=1" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat&amp;display=swap" rel="stylesheet">
     <style>
+    /* Tipografías originales del libro (subconjuntos latinos) */
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'KGTenThousandReasonsAlt';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/KGTenThousandReasonsAlt-fixed.ttf') format('truetype')}
       html { width: 100%; height: 100%; }
       #content { visibility: hidden; }
     </style>
@@ -27,18 +37,18 @@
 <body style="margin:0;overflow:hidden;width:100%;height:100%">
     <main>
       <h1 class="sr-only" id="page-heading">Somos ciudadanos digitales</h1>
-      <div id="content" data-section-id="pg007_sec001" data-fl-reference-width="1191" style="position:relative;width:595px;height:595px;margin:0 auto;overflow:hidden">
-  <img src="images/pg007_im001.jpg" alt="" data-id="pg007_im001" style="position:absolute;top:35px;left:39px;width:136px;height:45px" role="presentation" aria-hidden="true">
-  <img src="images/pg007_im007.png" alt="" data-id="pg007_im007" style="position:absolute;top:388px;left:356px;width:101px;height:56px" role="presentation" aria-hidden="true">
-  <img src="images/pg007_im002.png" alt="Ni&#xf1;a de pelo corto con mameluco rosado y las manos en los bolsillos, de pie y mirando al frente." data-id="pg007_im002" style="position:absolute;top:400px;left:209px;width:98px;height:162px">
-  <img src="images/pg007_im006.png" alt="" data-id="pg007_im006" style="position:absolute;top:385px;left:126px;width:101px;height:56px" role="presentation" aria-hidden="true">
-  <img src="images/pg007_im003.jpg" alt="Personaje ovalado de cara humana, brazos finos y zapatos rojos, con una mano levantada en gesto de saludo o respuesta." data-id="pg007_im003" style="position:absolute;top:410px;left:287px;width:92px;height:151px">
-  <p data-id="pg007_p000" data-segments="[{&quot;text&quot;:&quot;Todas las personas somos &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;CIUDADANAS&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#d2787a&quot;,&quot;font-weight&quot;:&quot;bold&quot;}}]" data-adt-fit="1" style="position:absolute;top:84px;left:173px;line-height:13px;width:244px;height:19px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">Todas las personas somos </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#d2787a;font-weight:bold">CIUDADANAS</span></p>
-  <p data-id="pg007_p001" data-segments="[{&quot;text&quot;:&quot;SIGLO XXI&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Caveat,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:49px;left:75px;line-height:13px;width:55px;height:18px"><span style="font-family:Caveat,Merriweather,serif;font-size:13px;color:#000000">SIGLO XXI</span></p>
-  <p data-id="pg007_p002" data-segments="[{&quot;text&quot;:&quot;&#xbf;Todos somos &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;10.999975204467773px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;ciudadanos?&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;10.999975204467773px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:398px;left:138px;line-height:11px;width:82px;height:30px;text-align:center"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:10.999975204467773px;color:#000000">&#xbf;Todos somos </span><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:10.999975204467773px;color:#000000">ciudadanos?</span></p>
-  <p data-id="pg007_p004" data-segments="[{&quot;text&quot;:&quot;S&#xed;, todos somos &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;ciudadanos.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:400px;left:366px;line-height:11px;width:88px;height:29px"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">S&#xed;, todos somos </span><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">ciudadanos.</span></p>
-  <img src="images/pg007_im004.jpg" alt="Grupo de seis personas adultas y ni&#xf1;as de distintas edades, paradas juntas; una mujer con bolso de red, un ni&#xf1;o con camiseta a rayas junto a una pelota, un hombre con gorro y buzo a rayas, una mujer de pelo afro con pollera larga, un hombre con bigote y una ni&#xf1;a con gorro rojo al lado de una pelota de f&#xfa;tbol." data-id="pg007_im004" style="position:absolute;top:127px;left:97px;width:402px;height:242px">
-  <img src="images/pg007_im005.png" alt="" data-id="pg007_im005" style="position:absolute;top:110px;left:447px;width:13px;height:36px" role="presentation" aria-hidden="true">
+      <div id="content" data-section-id="pg007_sec001" data-fl-reference-width="1191" style="position:relative;width:720px;height:595px;margin:0 auto;overflow:hidden">
+  <img src="images/pg007_im001.jpg" alt="" data-id="pg007_im001" style="position:absolute;top:35px;left:86.3px;width:136px;height:45px" role="presentation" aria-hidden="true">
+  <img src="images/pg007_im007_v3.svg" alt="" data-id="pg007_im007" style="position:absolute;top:388px;left:424px;width:120px;height:63.5px;z-index:2" role="presentation" aria-hidden="true">
+  <img src="images/pg007_im002.png" alt="Ni&#xf1;a de pelo corto con mameluco rosado y las manos en los bolsillos, de pie y mirando al frente." data-id="pg007_im002" style="position:absolute;top:400px;left:268.3px;width:98px;height:162px">
+  <img src="images/pg007_im006.png" alt="" data-id="pg007_im006" style="position:absolute;top:385px;left:178.8px;width:101px;height:56px" role="presentation" aria-hidden="true">
+  <img src="images/pg007_im003.jpg" alt="Personaje ovalado de cara humana, brazos finos y zapatos rojos, con una mano levantada en gesto de saludo o respuesta." data-id="pg007_im003" style="position:absolute;top:410px;left:352.3px;width:92px;height:151px">
+  <p data-id="pg007_p000" data-segments="[{&quot;text&quot;:&quot;Todas las personas somos &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;CIUDADANAS&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#d2787a&quot;,&quot;font-weight&quot;:&quot;bold&quot;}}]" data-adt-fit="1" style="position:absolute;top:84px;left:235.5px;line-height:13px;width:244px;height:19px"><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#000000">Todas las personas somos </span><span style="font-family:Quicksand,Merriweather,serif;font-size:13px;color:#d2787a;font-weight:bold">CIUDADANAS</span></p>
+  <p data-id="pg007_p001" data-segments="[{&quot;text&quot;:&quot;SIGLO XXI&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Caveat,serif&quot;,&quot;font-size&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:49px;left:122.3px;line-height:13px;width:55px;height:18px"><span style="font-family:Caveat,Merriweather,serif;font-size:13px;color:#000000">SIGLO XXI</span></p>
+  <p data-id="pg007_p002" data-segments="[{&quot;text&quot;:&quot;&#xbf;Todos somos &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;10.999975204467773px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;ciudadanos?&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;10.999975204467773px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:398px;left:190.8px;line-height:11px;width:82px;height:30px;text-align:center;transform-origin:40.99px 13.50px;transform:translate(-0.20px,1.50px) rotate(1.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:10.999975204467773px;color:#000000">&#xbf;Todos somos </span><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:10.999975204467773px;color:#000000">ciudadanos?</span></p>
+  <p data-id="pg007_p004" data-segments="[{&quot;text&quot;:&quot;S&#xed;, todos somos &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;ciudadanos.&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="z-index:3;position:absolute;top:400px;left:437.2px;line-height:11px;width:88px;height:29px"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">S&#xed;, todos somos </span><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11px;color:#000000">ciudadanos.</span></p>
+  <img src="images/pg007_im004.jpg" alt="Grupo de seis personas adultas y ni&#xf1;as de distintas edades, paradas juntas; una mujer con bolso de red, un ni&#xf1;o con camiseta a rayas junto a una pelota, un hombre con gorro y buzo a rayas, una mujer de pelo afro con pollera larga, un hombre con bigote y una ni&#xf1;a con gorro rojo al lado de una pelota de f&#xfa;tbol." data-id="pg007_im004" style="position:absolute;top:127px;left:159.5px;width:402px;height:242px">
+  <img src="images/pg007_im005.png" alt="" data-id="pg007_im005" style="position:absolute;top:110px;left:522.0px;width:13px;height:36px" role="presentation" aria-hidden="true">
 <script src="./assets/auto-fit.js"></script>
 </div>
     </main>
@@ -57,16 +67,22 @@
         }
         function fit() {
           var DOCK = dock();
-          var byW = window.innerWidth / refW;
+          var byW = window.innerWidth / W;
           var byH = (window.innerHeight - DOCK) / H;
-          var s = Math.min(2, byW, byH > 0 ? byH : byW);
+          var s = Math.min(2.4, byW, byH > 0 ? byH : byW);
+          var pageH = H * s;
+          var available = window.innerHeight - DOCK;
+          var top = Math.max(0, (available - pageH) / 2);
           c.style.position = "absolute";
           c.style.left = "50%";
-          c.style.top = "calc((100% - " + DOCK + "px) / 2)";
+          c.style.top = top + "px";
           c.style.margin = "0";
-          c.style.transformOrigin = "center center";
-          c.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+          c.style.transformOrigin = "top center";
+          c.style.transform = "translateX(-50%) scale(" + s + ")";
           c.style.visibility = "visible";
+          document.body.style.overflowY = "hidden";
+          document.body.style.overflowX = "hidden";
+          document.body.style.height = "100%";
         }
         // Re-executed on every in-place page swap, so drop the previous
         // page's listeners (they close over a detached #content) first.
@@ -89,8 +105,35 @@
     <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
     <script src="./assets/offline-preloader.js"></script>
+    <script>
+      /* La lista de páginas se lee del servidor para incluir las páginas
+         agregadas después de la exportación; si no hay red, usa el caché
+         offline del preloader. */
+      (function () {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+        var preFetch = window.fetch;
+        if (typeof preFetch !== 'function') return;
+        window.fetch = function (url, opts) {
+          var raw = (url && typeof url === 'object' && typeof url.url === 'string') ? url.url : url;
+          if (typeof raw !== 'string') return preFetch.apply(this, arguments);
+          var bypass = null;
+          if (raw.indexOf('content/pages.json') !== -1) {
+            bypass = raw.replace('content/pages.json', 'content/./pages.json');
+          } else if (/\.html($|[?#])/.test(raw)) {
+            bypass = raw.replace(/([^\/?#]+\.html)(?=($|[?#]))/, '__adt_bypass/../$1');
+          }
+          if (!bypass || bypass === raw) return preFetch.apply(this, arguments);
+          return preFetch.call(this, bypass, opts).then(function (res) {
+            return (res && res.ok) ? res : preFetch.call(window, url, opts);
+          }).catch(function () {
+            return preFetch.call(window, url, opts);
+          });
+        };
+      })();
+    </script>
     <script src="./assets/scorm.js"></script>
-    <script src="./assets/base.bundle.local.js"></script>
+    <script src="./assets/base.bundle.local.js?v=2"></script>
+    <script src="./assets/eva-ui.js?v=1" defer></script>
 </body>
 
 </html>
