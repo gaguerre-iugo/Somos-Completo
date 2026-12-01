@@ -322,6 +322,14 @@ the current order. Identity lives in title-id above. -->
     line-height: 1.3;
     color: #b09f93;
   }
+  #pg028b_activity .pg028b-feedback {
+    margin: 16px 0 0;
+    color: #c0504d;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  #pg028b_activity .pg028b-feedback[hidden] { display: none; }
 
   @media (max-width: 760px) {
     #pg028b_activity .pg028b-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -436,6 +444,7 @@ the current order. Identity lives in title-id above. -->
       </div>
     </div>
 
+    <p class="pg028b-feedback" id="pg028b_missing" data-id="pg028b_missing" role="status" aria-live="polite" hidden>Todavía faltan imágenes por ubicar.</p>
     <p class="sr-only" id="pg028b_live" role="status" aria-live="polite"></p>
   </section>
 </div>
@@ -457,6 +466,8 @@ the current order. Identity lives in title-id above. -->
     no: section.querySelector('[data-zone-head="no"]')
   };
   var status = document.getElementById('pg028b_live');
+  var missing = document.getElementById('pg028b_missing');
+  var MISSING_TEXT = 'Todavía faltan imágenes por ubicar.';
   var STORAGE = 'somos_pg028b_state_v1';
   var byId = {};
   cards.forEach(function (c) { byId[c.getAttribute('data-card')] = c; });
@@ -484,6 +495,21 @@ the current order. Identity lives in title-id above. -->
   }
   function setStatus(t) {
     if (status) status.textContent = t;
+  }
+  function showMissing() {
+    if (!missing) return;
+    var wasHidden = missing.hidden;
+    missing.hidden = false;
+    missing.textContent = MISSING_TEXT;
+    if (!wasHidden) return;
+    var r = missing.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight - 96) {
+      missing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  function hideMissing() {
+    if (!missing) return;
+    missing.hidden = true;
   }
   function addMark(card, ch, cls) {
     var s = document.createElement('span');
@@ -558,6 +584,7 @@ the current order. Identity lives in title-id above. -->
     selected = null;
     renderSelection();
     renderEmpty();
+    if (countPlaced() === cards.length) hideMissing();
     setStatus('«' + textOf(card) + '» quedó en ' + zoneLabel(zone) + '.');
     save();
   }
@@ -572,9 +599,10 @@ the current order. Identity lives in title-id above. -->
   }
   function check() {
     if (countPlaced() < cards.length) {
-      setStatus('Todavía falta ubicar ' + (cards.length - countPlaced()) + (cards.length - countPlaced() === 1 ? ' imagen.' : ' imágenes.'));
+      showMissing();
       return false;
     }
+    hideMissing();
     clearFeedback();
     var ok = 0, bad = 0;
     cards.forEach(function (c) {
@@ -601,14 +629,16 @@ the current order. Identity lives in title-id above. -->
   function validate() {
     var n = countPlaced();
     if (n < cards.length) {
-      setStatus('Todavía falta ubicar ' + (cards.length - n) + (cards.length - n === 1 ? ' imagen.' : ' imágenes.'));
+      showMissing();
       return false;
     }
+    hideMissing();
     var allCorrect = cards.every(function (c) { return placementOf(c) === c.getAttribute('data-answer'); });
     if (!checked) check();
     return allCorrect;
   }
   function resetActivity() {
+    hideMissing();
     clearFeedback();
     selected = null;
     shuffleOrder();

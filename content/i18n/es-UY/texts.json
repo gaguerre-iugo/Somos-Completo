@@ -980,5 +980,6 @@
   "qz009_check": "Enviar",
   "qz009_fb_ok": "¡Muy bien! El texto explica que es importante equilibrar el tiempo de pantallas con jugar, pasear y compartir con otras personas.",
   "qz009_fb_retry": "¡Seguimos explorando! Revisá tu respuesta y volvé a intentarlo.",
-  "pg028b_cat_label": "Clasificación"
+  "pg028b_cat_label": "Clasificación",
+  "pg028b_missing": "Todavía faltan imágenes por ubicar."
 }

@@ -811,7 +811,8 @@
         "pg028b_empty_puedo",
         "pg028b_nopuedo",
         "pg028b_nopuedo_sub",
-        "pg028b_empty_no"
+        "pg028b_empty_no",
+        "pg028b_missing"
       ],
       "qz011.html": [
         "qz011",
