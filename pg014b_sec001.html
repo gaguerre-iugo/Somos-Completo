@@ -10,12 +10,12 @@
          order, not a section id and not the printed page number. It drives the
          "N of M" dock counter and is re-emitted on every package, so it tracks
          the current order. Identity lives in title-id above. -->
-    <meta name="page-section-id" content="19" />
+    <meta name="page-section-id" content="18" />
     <link href="./content/tailwind_output.css" rel="stylesheet">
     <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
     <link href="./assets/fonts.css" rel="stylesheet">
     <link href="./assets/eva-tokens.css" rel="stylesheet">
-    <link href="./assets/eva.css?v=1" rel="stylesheet">
+    <link href="./assets/eva.css?v=2" rel="stylesheet">
 </head>
 
 <body class="min-h-screen">
@@ -68,7 +68,8 @@
           font-weight: 700;
         }
         #pg014b_activity .pg-instructions {
-          max-width: 860px;
+          max-width: none;
+          width: 100%;
           margin: 0 auto 26px;
           padding: 18px 22px;
           border: 1px solid var(--pg-line);
@@ -438,25 +439,30 @@
           #pg014b_activity .pg-category.is-receiving { animation: none; }
           #pg014b_activity .pg-progress > span { transition: none; }
         }
-        /* Botón flotante de la actividad (lo renderiza el runtime) */
-        #nav-container > div.fixed.bottom-18 {
-          left: auto !important;
-          right: max(12px, env(safe-area-inset-right, 0px)) !important;
-          margin: 0 !important;
-          width: auto !important;
+        /* Botón de la actividad: centrado y con el estilo de acción del kit EVA. */
+        #nav-container button.bg-blue-600,
+        #nav-container button.bg-emerald-600 {
+          min-height: 3.5rem !important;
+          padding: 12px 24px !important;
+          border: 0 !important;
+          border-radius: 12px !important;
+          background-color: #00635d !important;
+          color: #fff !important;
+          box-shadow: 0 4px 0 #00433e !important;
+          font-family: "Atkinson Hyperlegible", "Noto Color Emoji", sans-serif !important;
+          font-size: 16px !important;
+          font-weight: 700 !important;
         }
-        #nav-container button.bg-blue-600 {
-          background-color: var(--pg-rose, #d2787a) !important;
-          border-radius: 999px !important;
-          box-shadow: 0 4px 0 #b85f61 !important;
-        }
-        #nav-container button.bg-blue-600:hover {
-          background-color: #b85f61 !important;
-        }
-        #nav-container button.bg-blue-600:focus-visible {
-          outline: 3px solid #8f4a4c !important;
+        #nav-container button.bg-blue-600:hover,
+        #nav-container button.bg-emerald-600:hover { background-color: #00524d !important; }
+        #nav-container button.bg-blue-600:active,
+        #nav-container button.bg-emerald-600:active { background-color: #00423e !important; }
+        #nav-container button.bg-blue-600:focus-visible,
+        #nav-container button.bg-emerald-600:focus-visible {
+          outline: 3px solid rgba(0, 99, 93, .35) !important;
           outline-offset: 3px !important;
         }
+        #pg014b_activity { padding-bottom: 160px; }
       </style>
 
       <div id="content" class="container content mx-auto w-full min-h-screen opacity-0">
@@ -467,8 +473,7 @@
           aria-labelledby="pg014b_title_label"
         >
           <header class="pg-header">
-            <span class="pg-eyebrow"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Actividad</span>
-            <h2 class="pg-title" id="pg014b_title_label" data-id="pg014b_title">Tecnologías digitales</h2>
+<h2 class="pg-title" id="pg014b_title_label" data-id="pg014b_title">Tecnologías digitales</h2>
           </header>
 
           <div class="pg-instructions">
@@ -481,38 +486,31 @@
             <button type="button" class="pg-device" data-device="celular" aria-pressed="false" aria-describedby="pg014b_help">
               <img src="images/pg014b_im001.svg" alt="Ilustración de un celular." data-id="pg014b_im001" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev001">Celular</span>
-              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
-            </button>
+</button>
             <button type="button" class="pg-device" data-device="computadora" aria-pressed="false" aria-describedby="pg014b_help">
               <img src="images/pg014b_im002.svg" alt="Ilustración de una computadora portátil." data-id="pg014b_im002" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev002">Computadora</span>
-              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
-            </button>
+</button>
             <button type="button" class="pg-device" data-device="tablet" aria-pressed="false" aria-describedby="pg014b_help">
               <img src="images/pg014b_im003.svg" alt="Ilustración de una tablet con lápiz digital." data-id="pg014b_im003" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev003">Tablet</span>
-              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
-            </button>
+</button>
             <button type="button" class="pg-device" data-device="consola" aria-pressed="false" aria-describedby="pg014b_help">
               <img src="images/pg014b_im004.svg" alt="Ilustración de un control de videojuegos." data-id="pg014b_im004" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev004">Consola</span>
-              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
-            </button>
+</button>
             <button type="button" class="pg-device" data-device="televisor" aria-pressed="false" aria-describedby="pg014b_help">
               <img src="images/pg014b_im005.svg" alt="Ilustración de un televisor inteligente." data-id="pg014b_im005" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev005">Televisor inteligente</span>
-              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
-            </button>
+</button>
             <button type="button" class="pg-device" data-device="reloj" aria-pressed="false" aria-describedby="pg014b_help">
               <img src="images/pg014b_im006.svg" alt="Ilustración de un reloj inteligente." data-id="pg014b_im006" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev006">Reloj inteligente</span>
-              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
-            </button>
+</button>
             <button type="button" class="pg-device" data-device="parlante" aria-pressed="false" aria-describedby="pg014b_help">
               <img src="images/pg014b_im007.svg" alt="Ilustración de un parlante inteligente." data-id="pg014b_im007" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev007">Parlante inteligente</span>
-              <span class="pg-device-hint" aria-hidden="true">arrastrar</span>
-            </button>
+</button>
           </div>
           <p id="pg014b_help" class="sr-only">Arrastrá el dispositivo con el mouse o el dedo, o seleccionalo y después elegí una categoría. Podés ubicarlo en más de una categoría.</p>
 
@@ -522,76 +520,46 @@
               <button type="button" class="pg-cat-head">
                 <span class="pg-cat-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
                 <span data-id="pg014b_cat1">Comunicarme</span>
-                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
-              </button>
+</button>
               <div class="pg-chips" data-chips="comunicar"><span class="pg-empty">Soltá un dispositivo acá</span></div>
             </div>
             <div class="pg-category" data-category="jugar">
               <button type="button" class="pg-cat-head">
                 <span class="pg-cat-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></span>
                 <span data-id="pg014b_cat2">Jugar</span>
-                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
-              </button>
+</button>
               <div class="pg-chips" data-chips="jugar"><span class="pg-empty">Soltá un dispositivo acá</span></div>
             </div>
             <div class="pg-category" data-category="aprender">
               <button type="button" class="pg-cat-head">
                 <span class="pg-cat-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>
                 <span data-id="pg014b_cat3">Aprender e investigar</span>
-                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
-              </button>
+</button>
               <div class="pg-chips" data-chips="aprender"><span class="pg-empty">Soltá un dispositivo acá</span></div>
             </div>
             <div class="pg-category" data-category="crear">
               <button type="button" class="pg-cat-head">
                 <span class="pg-cat-icon"><i class="fas fa-palette" aria-hidden="true"></i></span>
                 <span data-id="pg014b_cat4">Crear</span>
-                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
-              </button>
+</button>
               <div class="pg-chips" data-chips="crear"><span class="pg-empty">Soltá un dispositivo acá</span></div>
             </div>
             <div class="pg-category" data-category="mirar">
               <button type="button" class="pg-cat-head">
                 <span class="pg-cat-icon"><i class="fas fa-headphones" aria-hidden="true"></i></span>
                 <span data-id="pg014b_cat5">Mirar y escuchar</span>
-                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
-              </button>
+</button>
               <div class="pg-chips" data-chips="mirar"><span class="pg-empty">Soltá un dispositivo acá</span></div>
             </div>
             <div class="pg-category" data-category="buscar">
               <button type="button" class="pg-cat-head">
                 <span class="pg-cat-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
                 <span data-id="pg014b_cat6">Buscar información</span>
-                <span class="pg-plus" aria-hidden="true"><i class="fas fa-plus"></i></span>
-              </button>
+</button>
               <div class="pg-chips" data-chips="buscar"><span class="pg-empty">Soltá un dispositivo acá</span></div>
             </div>
           </div>
 
-          <div class="pg-status-row">
-            <span class="pg-counter" id="pg014b_counter">0 de 7 dispositivos ubicados</span>
-            <div class="pg-progress" aria-hidden="true"><span id="pg014b_bar"></span></div>
-            <p class="pg-status" id="pg014b_status" role="status" aria-live="polite">Elegí un dispositivo y lleválo a una categoría.</p>
-          </div>
-
-          <div class="pg-done" id="pg014b_done" hidden tabindex="-1">
-            <div class="pg-done-head">
-              <span class="pg-done-icon"><i class="fas fa-check" aria-hidden="true"></i></span>
-              <div>
-                <h3 data-id="pg014b_done1">¡Muy bien! Las tecnologías digitales pueden tener muchos usos diferentes.</h3>
-              </div>
-            </div>
-            <p class="pg-question" data-id="pg014b_done2">¿Un mismo dispositivo puede servir para varias cosas?</p>
-            <label class="pg-write-label" for="pg014b_answer" id="pg014b_done3_label" data-id="pg014b_done3">Elegí uno de los dispositivos y explica qué diferentes usos puede tener.</label>
-            <textarea id="pg014b_answer" class="pg-answer" rows="5" maxlength="1200" placeholder="Escribí acá tu respuesta…"></textarea>
-          </div>
-
-          <div class="pg-tools">
-            <button type="button" class="pg-reset" id="pg014b_reset">
-              <i class="fas fa-rotate-left" aria-hidden="true"></i>
-              <span data-id="pg014b_reset">Empezar de nuevo</span>
-            </button>
-          </div>
         </section>
       </div>
 
@@ -609,14 +577,11 @@
           var counter = document.getElementById('pg014b_counter');
           var bar = document.getElementById('pg014b_bar');
           var status = document.getElementById('pg014b_status');
-          var done = document.getElementById('pg014b_done');
-          var answer = document.getElementById('pg014b_answer');
           var reset = document.getElementById('pg014b_reset');
           var assignments = {};
           var selected = null;
           var drag = null;
           var suppressClick = false;
-          var revealed = false;
 
           function labelFor(id) {
             var card = section.querySelector('[data-device="' + id + '"] .pg-device-name');
@@ -656,16 +621,12 @@
               if (!raw) { assignments = emptyState(); return; }
               var saved = JSON.parse(raw);
               assignments = normalize(saved.assignments);
-              if (typeof saved.text === 'string') answer.value = saved.text;
-              revealed = !!saved.revealed;
             } catch (err) { assignments = emptyState(); }
           }
           function save() {
             try {
               localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                assignments: assignments,
-                text: answer.value,
-                revealed: revealed
+                assignments: assignments
               }));
             } catch (err) { /* sin almacenamiento, seguimos igual */ }
           }
@@ -729,26 +690,6 @@
             CATEGORY_IDS.forEach(renderChips);
             renderProgress();
           }
-          function revealDone(focusIt) {
-            if (!done) return;
-            revealed = true;
-            done.hidden = false;
-            done.classList.add('is-open');
-            if (focusIt) {
-              try { done.focus({ preventScroll: false }); } catch (err) { done.focus(); }
-            }
-            save();
-          }
-          function checkComplete() {
-            if (countAssigned() === DEVICE_IDS.length) {
-              if (!revealed) {
-                revealDone(true);
-                setStatus('¡Completaste la actividad! Escribí tu respuesta y después avanzá a la página siguiente.');
-              }
-              return true;
-            }
-            return false;
-          }
           function addAssignment(deviceId, catId) {
             if (assignments[deviceId].indexOf(catId) >= 0) {
               setStatus(labelFor(deviceId) + ' ya está en ' + categoryLabel(catId) + '.');
@@ -766,7 +707,6 @@
             }
             setStatus(labelFor(deviceId) + ' agregado a ' + categoryLabel(catId) + '. Podés ubicarlo en otra categoría.');
             save();
-            checkComplete();
           }
           function removeAssignment(deviceId, catId) {
             var idx = assignments[deviceId].indexOf(catId);
@@ -900,17 +840,12 @@
               addAssignment(selected, cat.getAttribute('data-category'));
             });
           });
-          answer.addEventListener('input', save);
-          reset.addEventListener('click', function () { resetActivity(); });
+          if (reset) reset.addEventListener('click', function () { resetActivity(); });
           window.addEventListener('pagehide', save);
 
           function resetActivity() {
             assignments = emptyState();
             selected = null;
-            revealed = false;
-            answer.value = '';
-            done.hidden = true;
-            done.classList.remove('is-open');
             renderAll();
             setStatus('Actividad reiniciada. Elegí un dispositivo y lleválo a una categoría.');
             save();
@@ -923,14 +858,11 @@
               setStatus('Todavía falta ubicar ' + missing + (missing === 1 ? ' dispositivo.' : ' dispositivos.') + ' Recordá que cada uno debe estar en al menos una categoría.');
               return false;
             }
-            if (done.hidden) revealDone(false);
-            setStatus('¡Actividad completa! Escribí tu respuesta y avanzá cuando quieras.');
             return true;
           }
 
           load();
           renderAll();
-          if (revealed && countAssigned() === DEVICE_IDS.length) revealDone(false);
 
           function register() {
             if (typeof window.adtRegisterCustomActivity === 'function' && section.isConnected) {

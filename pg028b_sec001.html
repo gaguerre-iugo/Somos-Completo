@@ -2,170 +2,445 @@
 <html lang="es-UY">
 
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Somos ciudadanos digitales</title>
-    <meta name="title-id" content="pg028b_sec001" />
-    <!-- Despite the name, this is the page's 1-based position in the reading
-         order, not a section id and not the printed page number. It drives the
-         "N of M" dock counter and is re-emitted on every package, so it tracks
-         the current order. Identity lives in title-id above. -->
-    <meta name="page-section-id" content="29" />
-    <link href="./content/tailwind_output.css" rel="stylesheet">
-    <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
-    <link href="./assets/fonts.css" rel="stylesheet">
-    <link href="./assets/eva-tokens.css" rel="stylesheet">
-    <link href="./assets/eva.css?v=1" rel="stylesheet">
-    <style>
-    /* Tipografías originales del libro (subconjuntos latinos) */
-    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-    @font-face{font-family:'Quicksand';font-style:normal;font-weight:300 700;font-display:swap;src:url('./assets/fonts/Quicksand-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-    @font-face{font-family:'ArchitectsDaughter';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/ArchitectsDaughter-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-    @font-face{font-family:'FasterOne';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/FasterOne-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-    @font-face{font-family:'KGTenThousandReasonsAlt';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/KGTenThousandReasonsAlt-fixed.ttf') format('truetype')}
-      html { width: 100%; height: 100%; }
-      #content { visibility: hidden; }
-    </style>
-    <noscript><style>#content { visibility: visible !important; }</style></noscript>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Somos ciudadanos digitales</title>
+<meta name="title-id" content="pg028b_sec001" />
+<!-- Despite the name, this is the page's 1-based position in the reading
+order, not a section id and not the printed page number. It drives the
+"N of M" dock counter and is re-emitted on every package, so it tracks
+the current order. Identity lives in title-id above. -->
+<meta name="page-section-id" content="28" />
+<link href="./content/tailwind_output.css" rel="stylesheet">
+<link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
+<link href="./assets/fonts.css" rel="stylesheet">
+<link href="./assets/eva-tokens.css" rel="stylesheet">
+<link href="./assets/eva.css?v=2" rel="stylesheet">
 </head>
-<body style="margin:0;overflow:hidden;width:100%;height:100%">
-    <main>
-      <h1 class="sr-only" id="page-heading">¡Ahora te toca a vos!</h1>
 
-<div id="content" data-fl-reference-width="720" style="position:relative;width:720px;height:595px;margin:0 auto;overflow:hidden">
+<body class="min-h-screen">
+<main class="w-full">
+<h1 class="sr-only" id="page-heading">¡Ahora te toca a vos!</h1>
+
 <style>
-      #pg028b_activity{position:absolute;inset:0;overflow:hidden;background:#fdf8f0;color:#3f3a36;font-family:'Quicksand',system-ui,sans-serif;--coral:#c97072;--coral-dark:#b85f61;--green:#4f7a5a;--muted:#7d6e63;--line:#e8d9cc;--cream:#fffaf3}
-      #pg028b_activity *{box-sizing:border-box}
-      #pg028b_activity .pg028b-title{position:absolute;left:30px;top:14px;margin:0;font:700 28px/30px 'Quicksand',serif;color:#b85f61;letter-spacing:-.2px}
-      #pg028b_activity .pg028b-consigna{position:absolute;left:30px;top:47px;width:660px;height:38px;margin:0;font:14px/18px 'ArchitectsDaughter',cursive;color:#3f3a36}
-      #pg028b_activity .pg028b-help{position:absolute;left:30px;top:88px;width:660px;margin:0;font:10.5px/12px 'Quicksand',serif;color:#8a7a6e}
-      #pg028b_activity .pg028b-paper{position:absolute;left:30px;top:110px;width:660px;height:244px;border:1px solid var(--line);border-radius:16px;background:#fffdf9;box-shadow:0 10px 24px rgba(90,60,50,.08);overflow:visible}
-      #pg028b_activity .pg028b-tape{position:absolute;left:36px;top:-8px;width:86px;height:16px;background:rgba(210,120,122,.78);border-radius:2px;transform:rotate(-2deg);z-index:2}
-      #pg028b_activity .pg028b-zone{position:absolute;top:10px;width:312px;height:222px}
-      #pg028b_activity .pg028b-zone[data-zone="puedo"]{left:12px}
-      #pg028b_activity .pg028b-zone[data-zone="no"]{left:336px}
-      #pg028b_activity .pg028b-zone-head{display:block;width:100%;height:46px;margin:0;padding:0 0 0 8px;border:0;border-left:4px solid var(--green);border-radius:6px;background:transparent;text-align:left;cursor:pointer;transition:background .15s ease}
-      #pg028b_activity .pg028b-zone[data-zone="no"] .pg028b-zone-head{border-left-color:var(--coral)}
-      #pg028b_activity .pg028b-zone-head:hover{background:#fff7f2}
-      #pg028b_activity .pg028b-zone-title{display:block;font:700 19px/20px 'Quicksand',serif;letter-spacing:.2px;color:var(--green)}
-      #pg028b_activity .pg028b-zone[data-zone="no"] .pg028b-zone-title{color:var(--coral-dark)}
-      #pg028b_activity .pg028b-zone-sub{display:block;margin-top:1px;font:9.5px/11px 'Quicksand',serif;color:var(--muted)}
-      #pg028b_activity .pg028b-zone-list{position:absolute;left:0;top:48px;width:100%;height:174px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:37px;align-content:start;gap:4px;padding:5px;border:2px dashed #ddcbbc;border-radius:12px;background:var(--cream);overflow:hidden;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
-      #pg028b_activity .pg028b-zone-list.is-target{border-color:#d9b3a8;background:#fff7f4}
-      #pg028b_activity .pg028b-zone-list.is-over{border-color:var(--coral);background:#fff4ef;box-shadow:inset 0 0 0 2px rgba(201,112,114,.15)}
-      #pg028b_activity .pg028b-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;height:auto;padding:0 12px;text-align:center;font:10px/12px 'ArchitectsDaughter',cursive;color:#a08b7d}
-      #pg028b_activity .pg028b-divider{position:absolute;left:360px;top:12px;height:230px;border-left:1px dashed var(--line)}
-      #pg028b_activity .pg028b-tray-label{position:absolute;left:30px;top:360px;width:660px;height:14px;margin:0;display:flex;align-items:center;gap:8px;font:700 10px/14px 'Quicksand',serif;letter-spacing:.12em;color:#8a7a6e}
-      #pg028b_activity .pg028b-counter{margin-left:auto;font:600 9.5px/14px 'Quicksand',serif;letter-spacing:0;color:var(--muted)}
-      #pg028b_activity .pg028b-bar{width:64px;height:5px;border-radius:999px;background:#eadfd6;overflow:hidden}
-      #pg028b_activity .pg028b-bar > span{display:block;width:0;height:100%;border-radius:inherit;background:var(--coral);transition:width .2s ease}
-      #pg028b_activity .pg028b-tray{position:absolute;left:30px;top:374px;width:660px;height:128px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;border-radius:12px}
-      #pg028b_activity .pg028b-card{position:relative;width:155px;height:60px;display:flex;align-items:center;gap:7px;padding:4px 6px;border:2px solid #ecdfd4;border-radius:12px;background:#fff;box-shadow:0 2px 0 rgba(86,60,50,.05);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;text-align:left;font:9.5px/11px 'ArchitectsDaughter',cursive;color:#3f3a36;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .15s ease}
-      #pg028b_activity .pg028b-card:hover{border-color:#dfc9b9;transform:translateY(-1px)}
-      #pg028b_activity .pg028b-card:focus-visible,#pg028b_activity .pg028b-zone-head:focus-visible,#pg028b_activity .pg028b-btn:focus-visible,#pg028b_activity .pg028b-tray:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-      #pg028b_activity .pg028b-card img{width:40px;height:40px;object-fit:contain;flex:0 0 auto;pointer-events:none}
-      #pg028b_activity .pg028b-card-text{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-      #pg028b_activity .pg028b-card.is-selected{border-color:var(--coral);background:#fff7f6;box-shadow:0 0 0 3px rgba(201,112,114,.18);transform:translateY(-1px)}
-      #pg028b_activity .pg028b-card.is-dragging{opacity:.35}
-      #pg028b_activity .pg028b-card.is-placed{width:100%;height:37px;gap:5px;padding:3px 4px;border-width:1.5px;border-radius:8px;box-shadow:none}
-      #pg028b_activity .pg028b-card.is-placed img{width:24px;height:24px}
-      #pg028b_activity .pg028b-card.is-placed .pg028b-card-text{font-size:9px;line-height:10.5px;-webkit-line-clamp:2}
-      #pg028b_activity .pg028b-card.is-correct{border-color:var(--green);background:#eef6ef}
-      #pg028b_activity .pg028b-card.is-wrong{border-color:#c0504d;background:#fdeeee}
-      #pg028b_activity .pg028b-mark{flex:0 0 auto;width:12px;text-align:center;font:700 11px/1 'Quicksand',serif}
-      #pg028b_activity .pg028b-mark.ok{color:var(--green)}
-      #pg028b_activity .pg028b-mark.bad{color:#c0504d}
-      #pg028b_activity .pg028b-ghost{position:fixed;z-index:9999;margin:0;pointer-events:none;background:#fff;border-radius:12px;box-shadow:0 12px 28px rgba(60,40,30,.28);transform:rotate(-2deg);opacity:.97}
-      #pg028b_activity .pg028b-tools{position:absolute;left:30px;top:548px;width:660px;height:34px}
-      #pg028b_activity .pg028b-status{position:absolute;left:0;top:0;width:270px;height:34px;margin:0;font:9.5px/11.5px 'Quicksand',serif;color:#6b5d52;max-height:34px;overflow:hidden}
-      #pg028b_activity .pg028b-btn{position:absolute;top:2px;height:30px;padding:0 11px;border-radius:999px;font:700 10px/28px 'Quicksand',serif;white-space:nowrap;cursor:pointer;transition:box-shadow .15s ease,background .15s ease,opacity .15s ease}
-      #pg028b_activity .pg028b-btn.check{border:1px solid var(--coral-dark);background:var(--coral-dark);color:#fff}
-      #pg028b_activity .pg028b-btn.check.is-ready{box-shadow:0 0 0 3px rgba(184,95,97,.18)}
-      #pg028b_activity .pg028b-btn.ghost{border:1px solid #d8c7b9;background:#fff;color:#6b5d52}
-      #pg028b_activity .pg028b-btn:disabled{opacity:.45;cursor:not-allowed}
-      #pg028b_activity .pg028b-tray.is-over{background:#fff4ef}
-      #pg028b_activity .pg028b-tray-empty{width:100%;height:128px;display:none;align-items:center;justify-content:center;text-align:center;font:13px/16px 'ArchitectsDaughter',cursive;color:#a08b7d}
-      #pg028b_activity #pg028b_totray{left:390px;width:90px}
-      #pg028b_activity #pg028b_reset{left:486px;width:74px}
-      #pg028b_activity #pg028b_check{left:566px;width:94px}
-    </style>
-      <section id="pg028b_activity" data-section-id="pg028b_sec001" data-section-type="activity_custom_drag_categories" aria-labelledby="pg028b_title_label" aria-describedby="pg028b_consigna_label pg028b_help_label" style="position:absolute;inset:0">
-        <h2 class="pg028b-title" id="pg028b_title_label" data-id="pg028b_title">¡Ahora te toca a vos!</h2>
-        <p class="pg028b-consigna" id="pg028b_consigna_label" data-id="pg028b_consigna">Arrastrá cada imagen al lugar que corresponda: ¿qué cosas podemos hacer con la tecnología y cuáles no?</p>
-        <p class="pg028b-help" id="pg028b_help_label" data-id="pg028b_help">También podés tocar una imagen y después el sector. Con el teclado: elegí una imagen y presioná el sector.</p>
+  #pg028b_activity {
+    --pg-rose: #d2787a;
+    --pg-rose-dark: #b85f61;
+    --pg-rose-soft: #faeceb;
+    --pg-cream: #fdf8f0;
+    --pg-cream-deep: #f7ecdf;
+    --pg-ink: #2f2f2f;
+    --pg-line: #e8d9cc;
+    --pg-green: #4f7a5a;
+    --pg-green-soft: #eef6ef;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 18px 160px;
+    color: var(--pg-ink);
+    font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  }
+  #pg028b_activity * { box-sizing: border-box; }
+  #pg028b_activity .pg-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  #pg028b_activity .pg-title {
+    margin: 0;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(38px, 6vw, 58px);
+    line-height: 1.05;
+    color: var(--pg-rose-dark);
+    font-weight: 700;
+  }
+  #pg028b_activity .pg-instructions {
+    width: 100%;
+    margin: 0 auto 26px;
+    padding: 18px 22px;
+    border: 1px solid var(--pg-line);
+    border-left: 8px solid var(--pg-rose);
+    border-radius: 18px;
+    background: var(--pg-cream);
+    box-shadow: 0 8px 24px rgba(90, 60, 50, .06);
+  }
+  #pg028b_activity .pg-instructions p {
+    margin: 0;
+    font-family: 'Merriweather', serif;
+    font-size: clamp(16px, 2.1vw, 19px);
+    line-height: 1.55;
+  }
+  #pg028b_activity .pg-instructions p + p { margin-top: 8px; }
+  #pg028b_activity .pg-instructions strong { color: var(--pg-rose-dark); }
+  #pg028b_activity .pg-section-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #8a7a6e;
+  }
+  #pg028b_activity .pg-section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--pg-line);
+  }
 
-        <div class="pg028b-paper">
-          <div class="pg028b-tape" aria-hidden="true"></div>
+  #pg028b_activity .pg028b-tray {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    min-height: 128px;
+    margin-bottom: 26px;
+    border-radius: 18px;
+    transition: box-shadow .16s ease;
+  }
+  #pg028b_activity .pg028b-tray.is-over {
+    box-shadow: 0 0 0 3px rgba(210, 120, 122, .45);
+  }
+  #pg028b_activity .pg028b-tray.is-empty {
+    min-height: 0;
+    margin-bottom: 22px;
+  }
+  #pg028b_activity .pg028b-tray.is-empty .pg028b-tray-empty {
+    min-height: 52px;
+    border: 2px dashed var(--pg-line);
+    border-radius: 14px;
+    background: #fffdfa;
+  }
+  #pg028b_activity .pg028b-tray-empty {
+    grid-column: 1 / -1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 128px;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    color: #a08b7d;
+  }
+  #pg028b_activity .pg028b-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    min-height: 128px;
+    padding: 10px 8px 8px;
+    border: 2px solid #ecdfd4;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 3px 0 rgba(86, 60, 50, .06);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--pg-ink);
+    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease, background-color .16s ease;
+  }
+  #pg028b_activity .pg028b-card:hover { border-color: #dfc9b9; transform: translateY(-2px); }
+  #pg028b_activity .pg028b-card:focus-visible,
+  #pg028b_activity .pg028b-zone-head:focus-visible {
+    outline: 3px solid var(--pg-rose);
+    outline-offset: 3px;
+  }
+  #pg028b_activity .pg028b-card.is-selected {
+    border-color: var(--pg-rose);
+    background: #fff7f6;
+    box-shadow: 0 0 0 2px rgba(210, 120, 122, .22), 0 8px 18px rgba(120, 70, 65, .10);
+    transform: translateY(-3px);
+  }
+  #pg028b_activity .pg028b-card.is-dragging { opacity: .35; }
+  #pg028b_activity .pg028b-card img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  #pg028b_activity .pg028b-card-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+  }
+  #pg028b_activity .pg028b-card.is-placed {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+    min-height: 0;
+    padding: 3px 8px 3px 3px;
+    gap: 6px;
+    border-width: 1px;
+    border-radius: 999px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .04);
+    transform: none;
+  }
+  #pg028b_activity .pg028b-card.is-placed:hover { transform: none; }
+  #pg028b_activity .pg028b-card.is-placed img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--pg-cream);
+  }
+  #pg028b_activity .pg028b-card.is-placed .pg028b-card-text {
+    display: block;
+    min-width: 0;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #pg028b_activity .pg028b-card.is-correct {
+    border-color: var(--pg-green);
+    background: var(--pg-green-soft);
+  }
+  #pg028b_activity .pg028b-card.is-wrong {
+    border-color: #c0504d;
+    background: #fdeeee;
+  }
+  #pg028b_activity .pg028b-mark {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  #pg028b_activity .pg028b-mark.ok { color: var(--pg-green); }
+  #pg028b_activity .pg028b-mark.bad { color: #c0504d; }
+  #pg028b_activity .pg028b-ghost {
+    position: fixed;
+    z-index: 9999;
+    margin: 0;
+    pointer-events: none;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(60, 40, 30, .28);
+    transform: rotate(-2deg);
+    opacity: .97;
+  }
 
-          <div class="pg028b-zone" data-zone="puedo">
-            <button type="button" class="pg028b-zone-head" data-zone-head="puedo" aria-describedby="pg028b_help_label">
-              <span class="pg028b-zone-title" data-id="pg028b_puedo">PUEDO</span>
-              <span class="pg028b-zone-sub" data-id="pg028b_puedo_sub">Acciones que podemos realizar utilizando tecnologías digitales.</span>
-            </button>
-            <div class="pg028b-zone-list" data-list="puedo" role="group" aria-label="Imágenes ubicadas en PUEDO">
-              <span class="pg028b-empty" data-id="pg028b_empty_puedo">Arrastrá una imagen acá</span>
-            </div>
-          </div>
+  #pg028b_activity .pg028b-paper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #pg028b_activity .pg028b-zone {
+    display: flex;
+    flex-direction: column;
+    min-height: 172px;
+    padding: 10px;
+    border: 2px dashed #ddc9bb;
+    border-radius: 18px;
+    background: #fffdfa;
+    transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+  }
+  #pg028b_activity .pg028b-zone-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 2px 2px 6px;
+    border: 0;
+    background: transparent;
+    color: var(--pg-ink);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  #pg028b_activity .pg028b-zone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    margin-top: 1px;
+    border-radius: 12px;
+    background: var(--pg-rose-soft);
+    color: var(--pg-rose-dark);
+    font-size: 16px;
+  }
+  #pg028b_activity .pg028b-zone[data-zone="puedo"] .pg028b-zone-icon {
+    background: var(--pg-green-soft);
+    color: var(--pg-green);
+  }
+  #pg028b_activity .pg028b-zone-copy { display: block; min-width: 0; }
+  #pg028b_activity .pg028b-zone-title {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .02em;
+    color: var(--pg-rose-dark);
+  }
+  #pg028b_activity .pg028b-zone[data-zone="puedo"] .pg028b-zone-title { color: var(--pg-green); }
+  #pg028b_activity .pg028b-zone-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #7d6e63;
+  }
+  #pg028b_activity .pg028b-zone-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 92px;
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 12px;
+    background: #fbf6f0;
+    transition: background-color .16s ease, box-shadow .16s ease;
+  }
+  #pg028b_activity .pg028b-zone-list.is-target {
+    background: #fff7f4;
+    box-shadow: inset 0 0 0 2px rgba(210, 120, 122, .14);
+  }
+  #pg028b_activity .pg028b-zone-list.is-over {
+    background: #fff4ef;
+    box-shadow: inset 0 0 0 2px rgba(201, 112, 114, .30);
+  }
+  #pg028b_activity .pg028b-empty {
+    margin: auto;
+    padding: 2px 4px;
+    text-align: center;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.3;
+    color: #b09f93;
+  }
 
-          <div class="pg028b-divider" aria-hidden="true"></div>
+  @media (max-width: 760px) {
+    #pg028b_activity .pg028b-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 780px) {
+    #pg028b_activity .pg028b-paper { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 420px) {
+    #pg028b_activity .pg028b-card img { width: 56px; height: 56px; }
+    #pg028b_activity .pg028b-card { min-height: 118px; }
+  }
+  /* Submit del runtime: centrado y con el estilo de acción del kit EVA. */
+  #nav-container button.bg-blue-600,
+  #nav-container button.bg-emerald-600 {
+    min-height: 3.5rem !important;
+    padding: 12px 24px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background-color: #00635d !important;
+    color: #fff !important;
+    box-shadow: 0 4px 0 #00433e !important;
+    font-family: "Atkinson Hyperlegible", "Noto Color Emoji", sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+  }
+  #nav-container button.bg-blue-600:hover,
+  #nav-container button.bg-emerald-600:hover { background-color: #00524d !important; }
+  #nav-container button.bg-blue-600:active,
+  #nav-container button.bg-emerald-600:active { background-color: #00423e !important; }
+  #nav-container button.bg-blue-600:focus-visible,
+  #nav-container button.bg-emerald-600:focus-visible {
+    outline: 3px solid rgba(0, 99, 93, .35) !important;
+    outline-offset: 3px !important;
+  }
+</style>
 
-          <div class="pg028b-zone" data-zone="no">
-            <button type="button" class="pg028b-zone-head" data-zone-head="no" aria-describedby="pg028b_help_label">
-              <span class="pg028b-zone-title" data-id="pg028b_nopuedo">NO PUEDO</span>
-              <span class="pg028b-zone-sub" data-id="pg028b_nopuedo_sub">Acciones que no podemos realizar utilizando tecnologías digitales.</span>
-            </button>
-            <div class="pg028b-zone-list" data-list="no" role="group" aria-label="Imágenes ubicadas en NO PUEDO">
-              <span class="pg028b-empty" data-id="pg028b_empty_no">Arrastrá una imagen acá</span>
-            </div>
-          </div>
+<div id="content" class="container content mx-auto w-full min-h-screen opacity-0">
+  <section id="pg028b_activity" data-section-id="pg028b_sec001" data-section-type="activity_custom_drag_categories" aria-labelledby="pg028b_title_label" aria-describedby="pg028b_consigna_label pg028b_help_label">
+
+    <header class="pg-header">
+      <h2 class="pg-title" id="pg028b_title_label" data-id="pg028b_title">¡Ahora te toca a vos!</h2>
+    </header>
+
+    <div class="pg-instructions">
+      <p id="pg028b_consigna_label" data-id="pg028b_consigna">Arrastrá cada imagen al lugar que corresponda: ¿qué cosas podemos hacer con la tecnología y cuáles no?</p>
+      <p id="pg028b_help_label" data-id="pg028b_help"><strong>También podés tocar una imagen</strong> y después el sector. Con el teclado: elegí una imagen y presioná el sector.</p>
+    </div>
+
+    <p class="pg-section-label"><span data-id="pg028b_tray_label">IMÁGENES</span></p>
+    <div id="pg028b_tray" class="pg028b-tray" data-zone="tray" role="group" aria-label="Imágenes para ubicar">
+      <button type="button" class="pg028b-card" data-card="games" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
+        <img src="images/pg022_im001.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im001">
+        <span class="pg028b-card-text" data-id="pg028b_t01">Jugar a muuuuchos jueguitos</span>
+      </button>
+      <button type="button" class="pg028b-card" data-card="rope" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
+        <img src="images/pg023_im001.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im002">
+        <span class="pg028b-card-text" data-id="pg028b_t02">Saltar a la cuerda</span>
+      </button>
+      <button type="button" class="pg028b-card" data-card="emoji" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
+        <img src="images/pg022_im005.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im003">
+        <span class="pg028b-card-text" data-id="pg028b_t03">Mandar emojis y besos a la abuela</span>
+      </button>
+      <button type="button" class="pg028b-card" data-card="flowers" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
+        <img src="images/pg023_im008.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im004">
+        <span class="pg028b-card-text" data-id="pg028b_t04">Oler flores</span>
+      </button>
+      <button type="button" class="pg028b-card" data-card="tickets" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
+        <img src="images/pg022_im006.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im005">
+        <span class="pg028b-card-text" data-id="pg028b_t05">Comprar entradas para el cine</span>
+      </button>
+      <button type="button" class="pg028b-card" data-card="watering" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
+        <img src="images/pg023_im002.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im006">
+        <span class="pg028b-card-text" data-id="pg028b_t06">Regar las plantas</span>
+      </button>
+      <button type="button" class="pg028b-card" data-card="videos" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
+        <img src="images/pg022_im002.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im007">
+        <span class="pg028b-card-text" data-id="pg028b_t07">Crear videos de cosas que me gustan</span>
+      </button>
+      <button type="button" class="pg028b-card" data-card="icecream" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
+        <img src="images/pg023_im005.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im008">
+        <span class="pg028b-card-text" data-id="pg028b_t08">Tomar helados</span>
+      </button>
+      <span class="pg028b-tray-empty" id="pg028b_tray_empty" data-id="pg028b_tray_empty" style="display:none">Todas las imágenes están ubicadas.</span>
+    </div>
+
+    <p class="pg-section-label"><span data-id="pg028b_cat_label">Clasificación</span></p>
+    <div class="pg028b-paper">
+      <div class="pg028b-zone" data-zone="puedo">
+        <button type="button" class="pg028b-zone-head" data-zone-head="puedo" aria-describedby="pg028b_help_label">
+          <span class="pg028b-zone-icon" aria-hidden="true"><i class="fas fa-check"></i></span>
+          <span class="pg028b-zone-copy">
+            <span class="pg028b-zone-title" data-id="pg028b_puedo">PUEDO</span>
+            <span class="pg028b-zone-sub" data-id="pg028b_puedo_sub">Acciones que podemos realizar utilizando tecnologías digitales.</span>
+          </span>
+        </button>
+        <div class="pg028b-zone-list" data-list="puedo" role="group" aria-label="Imágenes ubicadas en PUEDO">
+          <span class="pg028b-empty" data-id="pg028b_empty_puedo">Arrastrá una imagen acá</span>
         </div>
+      </div>
 
-        <p class="pg028b-tray-label"><span data-id="pg028b_tray_label">IMÁGENES</span><span class="pg028b-counter" id="pg028b_counter" data-id="pg028b_counter">0 de 8 ubicadas</span><span class="pg028b-bar" aria-hidden="true"><span id="pg028b_bar"></span></span></p>
-        <div id="pg028b_tray" class="pg028b-tray" data-zone="tray" role="group" aria-label="Imágenes para ubicar">
-        <button type="button" class="pg028b-card" data-card="games" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
-          <img src="images/pg022_im001.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im001">
-          <span class="pg028b-card-text" data-id="pg028b_t01">Jugar a muuuuchos jueguitos</span>
+      <div class="pg028b-zone" data-zone="no">
+        <button type="button" class="pg028b-zone-head" data-zone-head="no" aria-describedby="pg028b_help_label">
+          <span class="pg028b-zone-icon" aria-hidden="true"><i class="fas fa-xmark"></i></span>
+          <span class="pg028b-zone-copy">
+            <span class="pg028b-zone-title" data-id="pg028b_nopuedo">NO PUEDO</span>
+            <span class="pg028b-zone-sub" data-id="pg028b_nopuedo_sub">Acciones que no podemos realizar utilizando tecnologías digitales.</span>
+          </span>
         </button>
-        <button type="button" class="pg028b-card" data-card="rope" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
-          <img src="images/pg023_im001.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im002">
-          <span class="pg028b-card-text" data-id="pg028b_t02">Saltar a la cuerda</span>
-        </button>
-        <button type="button" class="pg028b-card" data-card="emoji" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
-          <img src="images/pg022_im005.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im003">
-          <span class="pg028b-card-text" data-id="pg028b_t03">Mandar emojis y besos a la abuela</span>
-        </button>
-        <button type="button" class="pg028b-card" data-card="flowers" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
-          <img src="images/pg023_im008.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im004">
-          <span class="pg028b-card-text" data-id="pg028b_t04">Oler flores</span>
-        </button>
-        <button type="button" class="pg028b-card" data-card="tickets" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
-          <img src="images/pg022_im006.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im005">
-          <span class="pg028b-card-text" data-id="pg028b_t05">Comprar entradas para el cine</span>
-        </button>
-        <button type="button" class="pg028b-card" data-card="watering" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
-          <img src="images/pg023_im002.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im006">
-          <span class="pg028b-card-text" data-id="pg028b_t06">Regar las plantas</span>
-        </button>
-        <button type="button" class="pg028b-card" data-card="videos" data-answer="puedo" aria-pressed="false" aria-describedby="pg028b_help_label">
-          <img src="images/pg022_im002.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im007">
-          <span class="pg028b-card-text" data-id="pg028b_t07">Crear videos de cosas que me gustan</span>
-        </button>
-        <button type="button" class="pg028b-card" data-card="icecream" data-answer="no" aria-pressed="false" aria-describedby="pg028b_help_label">
-          <img src="images/pg023_im005.jpg" alt="" aria-hidden="true" draggable="false" data-id="pg028b_im008">
-          <span class="pg028b-card-text" data-id="pg028b_t08">Tomar helados</span>
-        </button>
-          <span class="pg028b-tray-empty" id="pg028b_tray_empty" data-id="pg028b_tray_empty" style="display:none">Todas las imágenes están ubicadas.</span>
+        <div class="pg028b-zone-list" data-list="no" role="group" aria-label="Imágenes ubicadas en NO PUEDO">
+          <span class="pg028b-empty" data-id="pg028b_empty_no">Arrastrá una imagen acá</span>
         </div>
+      </div>
+    </div>
 
-        <div class="pg028b-tools">
-          <p class="pg028b-status" id="pg028b_status" data-id="pg028b_status" role="status" aria-live="polite">Ubicá las 8 imágenes para poder comprobar.</p>
-          <button type="button" class="pg028b-btn ghost" id="pg028b_totray" disabled title="Volver a la bandeja" aria-label="Volver a la bandeja"><span data-id="pg028b_totray">A la bandeja</span></button>
-          <button type="button" class="pg028b-btn ghost" id="pg028b_reset"><span data-id="pg028b_reset">Reiniciar</span></button>
-          <button type="button" class="pg028b-btn check" id="pg028b_check"><span data-id="pg028b_check">Comprobar</span></button>
-        </div>
-      <script>
+    <p class="sr-only" id="pg028b_live" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<script>
 (function () {
   var section = document.getElementById('pg028b_activity');
   if (!section || section.dataset.pg028bReady === '1') return;
@@ -181,12 +456,7 @@
     puedo: section.querySelector('[data-zone-head="puedo"]'),
     no: section.querySelector('[data-zone-head="no"]')
   };
-  var status = document.getElementById('pg028b_status');
-  var counter = document.getElementById('pg028b_counter');
-  var bar = document.getElementById('pg028b_bar');
-  var checkBtn = document.getElementById('pg028b_check');
-  var resetBtn = document.getElementById('pg028b_reset');
-  var trayBtn = document.getElementById('pg028b_totray');
+  var status = document.getElementById('pg028b_live');
   var STORAGE = 'somos_pg028b_state_v1';
   var byId = {};
   cards.forEach(function (c) { byId[c.getAttribute('data-card')] = c; });
@@ -237,14 +507,9 @@
       if (empty) empty.hidden = has;
     });
     var te = document.getElementById('pg028b_tray_empty');
-    if (te) te.style.display = tray.querySelectorAll('[data-card]').length ? 'none' : 'flex';
-  }
-  function updateCounter() {
-    var n = countPlaced();
-    if (counter) counter.textContent = n + ' de ' + cards.length + ' ubicadas';
-    if (bar) bar.style.width = Math.round((n / cards.length) * 100) + '%';
-    if (checkBtn) checkBtn.classList.toggle('is-ready', n === cards.length);
-    return n;
+    var trayEmpty = !tray.querySelectorAll('[data-card]').length;
+    if (te) te.style.display = trayEmpty ? 'flex' : 'none';
+    tray.classList.toggle('is-empty', trayEmpty);
   }
   function renderSelection() {
     cards.forEach(function (c) {
@@ -253,7 +518,6 @@
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     Object.keys(lists).forEach(function (z) { lists[z].classList.toggle('is-target', !!selected); });
-    if (trayBtn) trayBtn.disabled = !(selected && placementOf(selected) !== 'tray');
   }
   function save() {
     try {
@@ -294,8 +558,7 @@
     selected = null;
     renderSelection();
     renderEmpty();
-    updateCounter();
-    setStatus('«' + textOf(card) + '» quedó en ' + zoneLabel(zone) + '. ' + countPlaced() + ' de ' + cards.length + ' ubicadas.');
+    setStatus('«' + textOf(card) + '» quedó en ' + zoneLabel(zone) + '.');
     save();
   }
   function toggleSelect(card) {
@@ -308,9 +571,8 @@
     }
   }
   function check() {
-    var n = updateCounter();
-    if (n < cards.length) {
-      setStatus('Todavía falta ubicar ' + (cards.length - n) + (cards.length - n === 1 ? ' imagen.' : ' imágenes.'));
+    if (countPlaced() < cards.length) {
+      setStatus('Todavía falta ubicar ' + (cards.length - countPlaced()) + (cards.length - countPlaced() === 1 ? ' imagen.' : ' imágenes.'));
       return false;
     }
     clearFeedback();
@@ -353,7 +615,6 @@
     applyOrder();
     renderSelection();
     renderEmpty();
-    updateCounter();
     setStatus('Actividad reiniciada. Arrastrá las imágenes a PUEDO o NO PUEDO.');
     save();
     var first = byId[orderIds[0]];
@@ -472,14 +733,6 @@
       c.focus();
     }
   });
-  trayBtn.addEventListener('click', function () {
-    if (!selected || placementOf(selected) === 'tray') return;
-    var c = selected;
-    placeCard(c, 'tray');
-    c.focus();
-  });
-  resetBtn.addEventListener('click', resetActivity);
-  checkBtn.addEventListener('click', check);
   section.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && selected) {
       selected = null;
@@ -506,7 +759,6 @@
     }
     renderEmpty();
     renderSelection();
-    updateCounter();
     if (saved && saved.checked && countPlaced() === cards.length) check();
     else save();
   }
@@ -531,56 +783,7 @@
 </script>
 </section>
 </div></main>
-    <script>
-      (function () {
-        var c = document.getElementById("content");
-        if (!c) return;
-        var W = parseFloat(c.style.width) || c.offsetWidth || 1;
-        var H = parseFloat(c.style.height) || c.offsetHeight || 1;
-        var ref = parseFloat(c.getAttribute("data-fl-reference-width"));
-        var refW = ref > 0 ? ref : W;
-        var FALLBACK = 96;
-        function dock() {
-          var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dock-height"));
-          return v > 0 ? v : FALLBACK;
-        }
-        function fit() {
-          var DOCK = dock();
-          var byW = window.innerWidth / W;
-          var byH = (window.innerHeight - DOCK) / H;
-          var s = Math.min(2.4, byW, byH > 0 ? byH : byW);
-          var pageH = H * s;
-          var available = window.innerHeight - DOCK;
-          var top = Math.max(0, (available - pageH) / 2);
-          c.style.position = "absolute";
-          c.style.left = "50%";
-          c.style.top = top + "px";
-          c.style.margin = "0";
-          c.style.transformOrigin = "top center";
-          c.style.transform = "translateX(-50%) scale(" + s + ")";
-          c.style.visibility = "visible";
-          document.body.style.overflowY = "hidden";
-          document.body.style.overflowX = "hidden";
-          document.body.style.height = "100%";
-        }
-        // Re-executed on every in-place page swap, so drop the previous
-        // page's listeners (they close over a detached #content) first.
-        if (window.__adtFlFitDispose) window.__adtFlFitDispose();
-        fit();
-        window.addEventListener("resize", fit);
-        window.addEventListener("load", fit);
-        window.addEventListener("adt:dock-resize", fit);
-        window.__adtFlFitDispose = function () {
-          window.removeEventListener("resize", fit);
-          window.removeEventListener("load", fit);
-          window.removeEventListener("adt:dock-resize", fit);
-        };
-      })();
-    </script>
 
-    <script type="text/javascript">
-        window.activityAnswerTextIds = JSON.parse('{}');
-    </script>
     <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
     <script src="./assets/offline-preloader.js"></script>

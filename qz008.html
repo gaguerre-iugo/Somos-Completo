@@ -10,211 +10,556 @@
          order, not a section id and not the printed page number. It drives the
          "N of M" dock counter and is re-emitted on every package, so it tracks
          the current order. Identity lives in title-id above. -->
-    <meta name="page-section-id" content="22" />
+    <meta name="page-section-id" content="21" />
     <link href="./content/tailwind_output.css" rel="stylesheet">
     <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
     <link href="./assets/fonts.css" rel="stylesheet">
     <link href="./assets/eva-tokens.css" rel="stylesheet">
-    <link href="./assets/eva.css?v=1" rel="stylesheet">
-</head>
+    <link href="./assets/eva.css?v=2" rel="stylesheet">
+    <style id="quiz-unified-style">
+/* Somos post-producción: skin única de quizzes (referencia qz006) */
+section.quiz-unified {
+  --quiz-accent: #D2787A;
+  --quiz-accent-soft: rgba(210, 120, 122, 0.16);
+  --quiz-header-text: #FFFFFF;
+  --quiz-body: #F9ECEC;
+  --quiz-option: #FCF6F6;
+  --quiz-option-text: #000000;
+  --quiz-selected-text: #1F2937;
+  --quiz-submit: #E2A7A9;
+  --quiz-submit-text: #1F2937;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 51rem;
+  min-height: calc(100vh - 72px);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+  color: #000000;
+  font-family: 'Atkinson Hyperlegible', 'Noto Color Emoji', sans-serif;
+  box-sizing: border-box;
+}
+section.quiz-unified *,
+section.quiz-unified *::before,
+section.quiz-unified *::after { box-sizing: border-box; }
 
-<body class="min-h-screen flex items-center justify-center">
+section.quiz-unified .quiz-frame {
+  width: 100%;
+  max-width: 48rem;
+  margin: auto;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+section.quiz-unified .quiz-card {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 24px !important;
+  background: var(--quiz-body) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.10) !important;
+}
+
+section.quiz-unified .quiz-header,
+section.quiz-unified .qz-header {
+  margin: 0 !important;
+  padding: 28px 32px !important;
+  background: var(--quiz-accent) !important;
+  color: var(--quiz-header-text);
+  text-align: center;
+}
+
+section.quiz-unified .qz-eyebrow {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+section.quiz-unified .qz-title {
+  margin: 0;
+  color: #FFFFFF !important;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: clamp(20px, 2.4vw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+section.quiz-unified .qz-title-q {
+  display: block;
+  max-width: 40rem;
+  margin: 6px auto 0;
+  color: #FFFFFF !important;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+section.quiz-unified .quiz-body {
+  padding: 32px 32px 40px !important;
+  background: var(--quiz-body);
+}
+
+section.quiz-unified .qz-question {
+  max-width: 40rem;
+  margin: 0 auto 24px;
+  color: #8F4A4C !important;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: clamp(16px, 1.9vw, 19px) !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  text-align: center;
+}
+section.quiz-unified .qz-question-secondary {
+  margin-top: 34px !important;
+  padding-top: 28px;
+  border-top: 1px solid rgba(210, 120, 122, 0.35);
+}
+
+section.quiz-unified .qz-brief {
+  max-width: 40rem;
+  margin: 0 auto 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+section.quiz-unified .qz-brief p {
+  margin: 0;
+  color: #3A302D;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 17px !important;
+  line-height: 1.55 !important;
+}
+
+section.quiz-unified .qz-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0;
+  counter-reset: quiz-option;
+}
+
+section.quiz-unified .activity-option {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0;
+  padding: 22px 24px;
+  border: 2px solid var(--quiz-accent);
+  border-radius: 16px;
+  background: var(--quiz-option);
+  color: var(--quiz-option-text);
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.10);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+section.quiz-unified .activity-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 0 rgba(0, 0, 0, 0.12);
+}
+section.quiz-unified .activity-option:focus,
+section.quiz-unified .activity-option:focus-visible,
+section.quiz-unified .activity-option:focus-within {
+  outline: 3px solid #2563EB;
+  outline-offset: 2px;
+}
+section.quiz-unified .activity-option .option-letter {
+  display: none !important;
+}
+section.quiz-unified .activity-option .option-text {
+  display: block;
+  padding: 0;
+  color: inherit;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  text-align: center;
+}
+section.quiz-unified .activity-option .option-text::before {
+  counter-increment: quiz-option;
+  content: counter(quiz-option) ") ";
+  font-weight: 700;
+}
+section.quiz-unified .activity-option.selected-option,
+section.quiz-unified .activity-option[aria-checked="true"],
+section.quiz-unified .activity-option:has(input:checked) {
+  border-width: 4px;
+  border-color: var(--quiz-accent);
+  background: var(--quiz-accent-soft);
+  transform: translateY(-3px);
+}
+section.quiz-unified .activity-option.selected-option .option-text,
+section.quiz-unified .activity-option[aria-checked="true"] .option-text,
+section.quiz-unified .activity-option:has(input:checked) .option-text {
+  color: var(--quiz-selected-text);
+  font-weight: 600;
+}
+
+section.quiz-unified .qz-hint {
+  max-width: 34rem;
+  margin: 14px auto 0;
+  color: #6B5A51;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.4;
+  text-align: center;
+}
+
+section.quiz-unified .qz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 28px auto 0;
+}
+section.quiz-unified .qz-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--quiz-submit);
+  color: var(--quiz-submit-text);
+  box-shadow: 0 4px 0 #C98E90;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+section.quiz-unified .qz-check:hover { background: #D99A9C; }
+section.quiz-unified .qz-check:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #C98E90;
+}
+section.quiz-unified .qz-check:focus-visible {
+  outline: 3px solid #2563EB;
+  outline-offset: 3px;
+}
+
+section.quiz-unified .qz-feedback {
+  max-width: 40rem;
+  margin: 24px auto 0;
+  padding: 18px 22px;
+  border: 2px solid #BCD6C0;
+  border-radius: 18px;
+  background: #EEF6EF;
+  color: #2F4A35;
+  box-shadow: 0 8px 22px rgba(60, 100, 70, 0.08);
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  scroll-margin-bottom: 150px;
+}
+section.quiz-unified .qz-feedback:focus {
+  outline: 3px solid #4F7A5A;
+  outline-offset: 3px;
+}
+section.quiz-unified .qz-feedback[hidden] { display: none !important; }
+section.quiz-unified .qz-feedback .qz-fb {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  color: inherit;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.5;
+}
+section.quiz-unified .qz-feedback .qz-fb[hidden] { display: none !important; }
+section.quiz-unified .qz-fb-icon {
+  display: inline-flex;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #D9ECDC;
+  color: #4F7A5A;
+  font-size: 14px;
+}
+section.quiz-unified .qz-feedback.is-retry {
+  border-color: #E6C9A8;
+  background: #FDF4E7;
+  color: #6B4A24;
+  box-shadow: 0 8px 22px rgba(120, 90, 40, 0.07);
+}
+section.quiz-unified .qz-feedback.is-retry .qz-fb-icon {
+  background: #F6E2C8;
+  color: #9A6B2F;
+}
+
+/* El botón flotante de envío del runtime adopta el mismo rosa institucional. */
+body:has(section.quiz-unified) #nav-container button.bg-blue-600,
+body:has(section.quiz-unified) #nav-container button.bg-emerald-600 {
+  background-color: #D2787A !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 0 #B85F61 !important;
+}
+body:has(section.quiz-unified) #nav-container button.bg-blue-600:hover,
+body:has(section.quiz-unified) #nav-container button.bg-emerald-600:hover {
+  background-color: #B85F61 !important;
+}
+
+@media (max-width: 40rem) {
+  section.quiz-unified { padding: 24px 14px 96px; }
+  section.quiz-unified .quiz-header,
+  section.quiz-unified .qz-header { padding: 22px 18px !important; }
+  section.quiz-unified .quiz-body { padding: 24px 16px 32px !important; }
+  section.quiz-unified .activity-option { padding: 18px 16px; }
+  section.quiz-unified .activity-option .option-text { font-size: 18px !important; }
+  section.quiz-unified .qz-question { margin-bottom: 20px; }
+}
+
+/* qz008: el envío vive en la tarjeta; ocultamos el botón flotante duplicado. */
+body:has(#qz008_activity) #nav-container > div.fixed.bottom-18 {
+  display: none !important;
+}
+
+/* En las páginas de quiz el alto lo administra la sección; evitamos el relleno
+   extra del libro para que no quede un scroll vacío al final. */
+body:has(section.quiz-unified) { padding-bottom: 0 !important; }
+body:has(section.quiz-unified) #content { padding-bottom: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  section.quiz-unified .activity-option,
+  section.quiz-unified .qz-check { transition: none; }
+}
+
+/* qz008: botón principal con el estilo de acción del kit EVA. */
+section.quiz-unified .qz-check.qz-eva {
+  min-height: 3.5rem;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ceibal-institutional-600, #00635d);
+  color: #fff;
+  box-shadow: var(--ceibal-shadow-button, 1px 1px 4px rgba(0, 0, 0, 0.1));
+  font-family: "Atkinson Hyperlegible", "Noto Color Emoji", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+section.quiz-unified .qz-check.qz-eva:hover {
+  background: var(--ceibal-institutional-700, #00524d);
+}
+section.quiz-unified .qz-check.qz-eva:active {
+  background: var(--ceibal-institutional-800, #00423e);
+}
+section.quiz-unified .qz-check.qz-eva:focus-visible {
+  outline: 3px solid rgba(0, 99, 93, 0.35);
+  outline-offset: 3px;
+}
+section.quiz-unified .qz-check.qz-eva.is-next::after {
+  content: "→";
+  margin-left: 0.5rem;
+  font-weight: 700;
+}
+
+section.quiz-unified .qz-native-number::before { content: none !important; }
+</style>
+</head>
+<body class="min-h-screen">
     <main class="w-full">
       <h1 class="sr-only" id="page-heading">¿En qué lugar aparecen las redes sociales y los mensajes de Sofi?</h1>
-      <style>
-    #simple-main {
-        --quiz-accent: #D2787A;
-        --quiz-accent-soft: rgba(210, 120, 122, 0.16);
-        --quiz-header-text: #FFFFFF;
-        --quiz-body: #F9ECEC;
-        --quiz-option: #FCF6F6;
-        --quiz-option-text: #000000;
-        --quiz-selected-text: #1F2937;
-        --quiz-submit: #E2A7A9;
-        --quiz-submit-text: #1F2937;
-    }
-    #simple-main .quiz-card { background-color: var(--quiz-body); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.10); }
-    #simple-main .quiz-header { background-color: var(--quiz-accent); }
-    #simple-main .quiz-question { color: var(--quiz-header-text); }
-    #simple-main .activity-option {
-        background-color: var(--quiz-option);
-        border-color: var(--quiz-accent);
-        color: var(--quiz-option-text);
-        box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.10);
-    }
-    /* Quiz options read larger than body copy — the adt-body scale bottoms
-       out at 16px, which is too small for a tappable answer. Floor at 20px. */
-    #simple-main .activity-option,
-    #simple-main .activity-option .option-text {
-        font-size: 20px;
-    }
-    #simple-main .activity-option:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 0 0 rgba(0, 0, 0, 0.12);
-    }
-    #simple-main .activity-option:focus,
-    #simple-main .activity-option:focus-within {
-        outline: 3px solid #2563eb;
-        outline-offset: 2px;
-    }
-    #simple-main .activity-option.selected-option {
-        border-color: var(--quiz-accent);
-        border-width: 4px;
-        background-color: var(--quiz-accent-soft);
-        transform: translateY(-3px);
-    }
-    #simple-main .activity-option.selected-option .option-text {
-        color: var(--quiz-selected-text);
-        font-weight: 600;
-    }
-    #simple-main [data-submit-target] button {
-        background-color: var(--quiz-submit);
-        color: var(--quiz-submit-text);
-        border-color: var(--quiz-submit);
-    }
-</style>
-
-<div id="content" class="container content mx-auto w-full min-h-screen px-8 py-8 flex items-center justify-center opacity-0">
-    <section
-        id="simple-main"
-        data-section-type="activity_quiz"
-        data-section-id="qz008"
-        data-id="qz008"
-        data-area-id="qz008"
-        data-correct-answers='{&quot;qz008_o0&quot;:false,&quot;qz008_o1&quot;:true,&quot;qz008_o2&quot;:false}'
-        data-option-explanations='{&quot;qz008_o0&quot;:&quot;qz008_o0_exp&quot;,&quot;qz008_o1&quot;:&quot;qz008_o1_exp&quot;,&quot;qz008_o2&quot;:&quot;qz008_o2_exp&quot;}'
-    >
-        <div class="flex w-full flex-col items-center gap-10 px-6 py-10">
-            <div class="quiz-card w-full max-w-3xl overflow-hidden rounded-3xl">
-                <header class="quiz-header px-8 py-8 text-center">
-                    <p
-                        id="qz008-question-label"
-                        class="quiz-question adt-h2 font-bold tracking-tight"
-                        data-id="qz008_que"
-                    >
-                        ¿En qué lugar aparecen las redes sociales y los mensajes de Sofi?
-                    </p>
-                </header>
-                <div class="quiz-body px-6 py-10 md:px-10">
-                <div
-                    class="mt-8 flex flex-col items-center gap-6"
-                    role="group"
-                    aria-labelledby="qz008-question-label"
-                >
-
-                    <label
-                        class="activity-option w-[34rem] max-w-full cursor-pointer rounded-2xl border-2 px-8 py-6 text-center adt-body font-medium transition-all duration-200"
-                        data-activity-item="qz008_o0"
-                        data-explanation="❌ No corresponde. El kiosko de Maruja está en la plaza, pero las redes sociales no están ahí." data-explanation-id="qz008_o0_exp"
-                        tabindex="0"
-                    >
-                        <input
-                            type="radio"
-                            name="qz008"
-                            value="qz008_o0"
-                            data-activity-item="qz008_o0"
-                            class="sr-only"
-                            aria-labelledby="qz008_o0-option-label"
-                        />
-                        <span
-                            id="qz008_o0-option-label"
-                            class="option-text block adt-body"
-                            data-id="qz008_o0"
-                        >
-                            1) En el kiosko
-                        </span>
-
-                        <div class="feedback-container hidden w-full rounded-md border border-transparent bg-transparent px-3 py-2 adt-caption" aria-live="polite">
-                            <span aria-hidden="true" class="feedback-icon mr-2"></span>
-                            <span class="feedback-text"></span>
-                        </div>
-
-                        <span class="validation-mark hidden"></span>
-                    </label>
-                    <label
-                        class="activity-option w-[34rem] max-w-full cursor-pointer rounded-2xl border-2 px-8 py-6 text-center adt-body font-medium transition-all duration-200"
-                        data-activity-item="qz008_o1"
-                        data-explanation="✅ ¡Correcto! Las redes sociales y los mensajes de Sofi aparecen en el entorno digital, o sea, en la nube." data-explanation-id="qz008_o1_exp"
-                        tabindex="0"
-                    >
-                        <input
-                            type="radio"
-                            name="qz008"
-                            value="qz008_o1"
-                            data-activity-item="qz008_o1"
-                            class="sr-only"
-                            aria-labelledby="qz008_o1-option-label"
-                        />
-                        <span
-                            id="qz008_o1-option-label"
-                            class="option-text block adt-body"
-                            data-id="qz008_o1"
-                        >
-                            2) En la nube
-                        </span>
-
-                        <div class="feedback-container hidden w-full rounded-md border border-transparent bg-transparent px-3 py-2 adt-caption" aria-live="polite">
-                            <span aria-hidden="true" class="feedback-icon mr-2"></span>
-                            <span class="feedback-text"></span>
-                        </div>
-
-                        <span class="validation-mark hidden"></span>
-                    </label>
-                    <label
-                        class="activity-option w-[34rem] max-w-full cursor-pointer rounded-2xl border-2 px-8 py-6 text-center adt-body font-medium transition-all duration-200"
-                        data-activity-item="qz008_o2"
-                        data-explanation="❌ No es así. En la plaza hay cosas del entorno físico, como hamacas, árboles y el kiosko." data-explanation-id="qz008_o2_exp"
-                        tabindex="0"
-                    >
-                        <input
-                            type="radio"
-                            name="qz008"
-                            value="qz008_o2"
-                            data-activity-item="qz008_o2"
-                            class="sr-only"
-                            aria-labelledby="qz008_o2-option-label"
-                        />
-                        <span
-                            id="qz008_o2-option-label"
-                            class="option-text block adt-body"
-                            data-id="qz008_o2"
-                        >
-                            3) En la plaza
-                        </span>
-
-                        <div class="feedback-container hidden w-full rounded-md border border-transparent bg-transparent px-3 py-2 adt-caption" aria-live="polite">
-                            <span aria-hidden="true" class="feedback-icon mr-2"></span>
-                            <span class="feedback-text"></span>
-                        </div>
-
-                        <span class="validation-mark hidden"></span>
-                    </label>
-                </div>
-
-                <div class="mt-10 flex flex-col items-center gap-4">
-                    <div data-submit-target class="flex flex-wrap items-center justify-center gap-4"></div>
-                </div>
-                </div>
+      <div id="content" class="container content mx-auto w-full min-h-screen">
+      <section id="qz008_activity" class="quiz-unified" data-section-id="qz008" data-section-type="activity_multiple_choice" data-id="qz008" data-correct-answers='{"qz008_o0":false,"qz008_o1":true,"qz008_o2":false}' aria-labelledby="qz008_title_label">
+        <div class="quiz-frame">
+          <div class="quiz-card">
+            <header class="qz-header quiz-header">
+              <span class="qz-eyebrow" data-id="qz008_eyebrow"><i class="fas fa-circle-question" aria-hidden="true"></i> Actividad</span>
+              <h2 class="qz-title" id="qz008_title_label" data-id="qz008_que">¿En qué lugar aparecen las redes sociales y los mensajes de Sofi?</h2>
+            </header>
+            <div class="quiz-body">
+              <div class="qz-options" role="group" aria-labelledby="qz008_title_label">
+            <label class="activity-option" data-activity-item="qz008_o0" tabindex="0">
+              <input type="radio" name="qz008" value="qz008_o0" data-activity-item="qz008_o0" class="sr-only" aria-labelledby="qz008_o0-option-label">
+              <span class="option-text qz-native-number" id="qz008_o0-option-label" data-id="qz008_o0">1) En el kiosko</span>
+            </label>
+            <label class="activity-option" data-activity-item="qz008_o1" tabindex="0">
+              <input type="radio" name="qz008" value="qz008_o1" data-activity-item="qz008_o1" class="sr-only" aria-labelledby="qz008_o1-option-label">
+              <span class="option-text qz-native-number" id="qz008_o1-option-label" data-id="qz008_o1">2) En la nube</span>
+            </label>
+            <label class="activity-option" data-activity-item="qz008_o2" tabindex="0">
+              <input type="radio" name="qz008" value="qz008_o2" data-activity-item="qz008_o2" class="sr-only" aria-labelledby="qz008_o2-option-label">
+              <span class="option-text qz-native-number" id="qz008_o2-option-label" data-id="qz008_o2">3) En la plaza</span>
+            </label>
+              </div>
+              <div class="qz-actions"><button type="button" class="qz-check qz-eva" id="qz008_check" data-id="qz008_check">Enviar</button></div>
+              <div class="qz-feedback" id="qz008_feedback" role="status" aria-live="polite" hidden tabindex="-1">
+                <p class="qz-fb" id="qz008_fb_ok" data-id="qz008_fb_ok" hidden><span class="qz-fb-icon"><i class="fas fa-check" aria-hidden="true"></i></span><span>¡Correcto! Las redes sociales y los mensajes de Sofi aparecen en el entorno digital, o sea, en la nube.</span></p>
+                <p class="qz-fb" id="qz008_fb_retry" data-id="qz008_fb_retry" hidden><span class="qz-fb-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span><span>¡Seguimos explorando! Revisá tu respuesta y volvé a intentarlo.</span></p>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
-</div>
+      </section>
+      <script>
+        (function () {
+          var section = document.getElementById('qz008_activity');
+          if (!section || section.dataset.qz008Ready === '1') return;
+          section.dataset.qz008Ready = '1';
 
-<script type="application/json" id="quiz-correct-answers">
-{"qz008_o0":false,"qz008_o1":true,"qz008_o2":false}
-</script>
-<script type="application/json" id="quiz-explanations">
-{"qz008_o0":"qz008_o0_exp","qz008_o1":"qz008_o1_exp","qz008_o2":"qz008_o2_exp"}
-</script>
-    </main>
-
-    <script type="text/javascript">
+          function currentSection() { return document.getElementById('qz008_activity'); }
+          function selectedIds(sec) {
+            if (!sec) return [];
+            return Array.prototype.slice.call(sec.querySelectorAll('label[data-activity-item]'))
+              .filter(function (el) {
+                var input = el.querySelector('input');
+                return el.getAttribute('aria-checked') === 'true' || (input && input.checked) || el.classList.contains('selected-option');
+              })
+              .map(function (el) { return el.getAttribute('data-activity-item'); })
+              .filter(function (id, i, arr) { return arr.indexOf(id) === i; });
+          }
+          function expectedIds(sec) {
+            if (!sec) return [];
+            var correct = {};
+            try { correct = JSON.parse(sec.getAttribute('data-correct-answers') || '{}'); } catch (err) { correct = {}; }
+            return Object.keys(correct).filter(function (id) { return correct[id] === true; });
+          }
+          function isCorrect(sec) {
+            var sel = selectedIds(sec);
+            var expected = expectedIds(sec);
+            if (sel.length !== expected.length) return false;
+            for (var i = 0; i < expected.length; i++) {
+              if (sel.indexOf(expected[i]) < 0) return false;
+            }
+            return true;
+          }
+          function feedbackParts() {
+            return {
+              box: document.getElementById('qz008_feedback'),
+              ok: document.getElementById('qz008_fb_ok'),
+              retry: document.getElementById('qz008_fb_retry')
+            };
+          }
+          function hideFeedback() {
+            var parts = feedbackParts();
+            if (!parts.box) return;
+            parts.box.hidden = true;
+            parts.box.classList.remove('is-retry');
+          }
+          function showFeedback() {
+            var sec = currentSection();
+            var parts = feedbackParts();
+            if (!sec || !parts.box || !parts.ok || !parts.retry) return;
+            var good = isCorrect(sec);
+            parts.box.hidden = false;
+            parts.box.classList.toggle('is-retry', !good);
+            parts.ok.hidden = !good;
+            parts.retry.hidden = good;
+            try { parts.box.focus({ preventScroll: true }); } catch (err) { parts.box.focus(); }
+            if (parts.box.scrollIntoView) {
+              parts.box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+          if (!window.__qz008SubmitHandler) {
+            window.__qz008SubmitHandler = function (ev) {
+              var btn = ev.target && ev.target.closest ? ev.target.closest('#nav-container button') : null;
+              if (!btn) return;
+              var label = ((btn.getAttribute('title') || '') + ' ' + (btn.textContent || '')).toLowerCase();
+              if (label.indexOf('enviar') >= 0 || label.indexOf('comprobar') >= 0 || label.indexOf('submit') >= 0 || label.indexOf('check') >= 0) {
+                window.setTimeout(showFeedback, 0);
+              }
+            };
+            document.addEventListener('click', window.__qz008SubmitHandler, true);
+          }
+          var checkButton = document.getElementById('qz008_check');
+          function globalSubmit() {
+            return document.querySelector('#nav-container button[title="Enviar"], #nav-container button[title="Siguiente"]');
+          }
+          function isNextButton(btn) {
+            if (!btn) return false;
+            var label = ((btn.getAttribute('title') || '') + ' ' + (btn.textContent || '')).toLowerCase();
+            return label.indexOf('siguiente') >= 0;
+          }
+          function syncCheck() {
+            if (!checkButton) return;
+            var btn = globalSubmit();
+            var next = isNextButton(btn);
+            var label = next ? 'Siguiente' : 'Enviar';
+            if (checkButton.textContent !== label) checkButton.textContent = label;
+            checkButton.classList.toggle('is-next', next);
+            checkButton.setAttribute('aria-label', label);
+          }
+          if (checkButton) {
+            checkButton.addEventListener('click', function (ev) {
+              ev.preventDefault();
+              var btn = globalSubmit();
+              if (btn && isNextButton(btn)) { btn.click(); return; }
+              showFeedback();
+              if (isCorrect(currentSection()) && btn && !btn.disabled) btn.click();
+              window.setTimeout(syncCheck, 80);
+              window.setTimeout(syncCheck, 350);
+              window.setTimeout(syncCheck, 900);
+            });
+            syncCheck();
+            var nav = document.getElementById('nav-container');
+            if (nav && window.MutationObserver) {
+              new MutationObserver(syncCheck).observe(nav, {
+                childList: true, subtree: true, characterData: true,
+                attributes: true, attributeFilter: ['title', 'class', 'disabled']
+              });
+            }
+          }
+          section.addEventListener('click', function (ev) {
+            if (ev.target.closest && ev.target.closest('.activity-option')) hideFeedback();
+          });
+          function hideSentToast(root) {
+            var scope = root || document;
+            var toasts = scope.querySelectorAll ? scope.querySelectorAll('[data-sonner-toast]') : [];
+            for (var i = 0; i < toasts.length; i++) {
+              var toast = toasts[i];
+              if (/enviadas a tu maestro|respuestas han sido enviadas/i.test(toast.textContent || '')) {
+                toast.style.display = 'none';
+                toast.setAttribute('aria-hidden', 'true');
+              }
+            }
+          }
+          function setupToastGuard() {
+            hideSentToast(document);
+            var interfaceContainer = document.getElementById('interface-container');
+            if (interfaceContainer && window.MutationObserver) {
+              new MutationObserver(function () { hideSentToast(interfaceContainer); })
+                .observe(interfaceContainer, { childList: true, subtree: true, characterData: true });
+            }
+          }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupToastGuard);
+          } else {
+            setupToastGuard();
+          }
+        })();
+      </script>
+      </div>
+      <script type="text/javascript">
         window.activityAnswerTextIds = JSON.parse('{}');
-    </script>
-    <script type="text/javascript">
+      </script>
+      <script type="text/javascript">
         window.correctAnswers = JSON.parse('{"qz008_o0":false,"qz008_o1":true,"qz008_o2":false}');
-    </script>
-    <div class="relative z-50" id="interface-container"></div>
+      </script>
+      <div class="relative z-50" id="interface-container"></div>
     <div class="relative z-50" id="nav-container"></div>
     <script src="./assets/offline-preloader.js"></script>
     <script>
@@ -248,4 +593,7 @@
     <script src="./assets/eva-ui.js?v=1" defer></script>
 </body>
 
+</html>
+
+</body>
 </html>

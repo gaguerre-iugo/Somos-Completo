@@ -8,10 +8,6 @@
         "href": "pg001_sec001.html"
       },
       {
-        "sectionId": "pg002_sec001",
-        "href": "pg002_sec001.html"
-      },
-      {
         "sectionId": "pg003_sec001",
         "href": "pg003_sec001.html"
       },
@@ -174,6 +170,10 @@
       {
         "sectionId": "pg034_sec001",
         "href": "pg034_sec001.html"
+      },
+      {
+        "sectionId": "pg002_sec001",
+        "href": "pg002_sec001.html"
       }
     ],
     "pageDataIds": {
@@ -259,10 +259,14 @@
       ],
       "qz005.html": [
         "qz005",
+        "qz005_eyebrow",
         "qz005_que",
         "qz005_o0",
         "qz005_o1",
-        "qz005_o2"
+        "qz005_o2",
+        "qz005_check",
+        "qz005_fb_ok",
+        "qz005_fb_retry"
       ],
       "pg007_sec001.html": [
         "pg007_im001",
@@ -306,10 +310,14 @@
       ],
       "qz001.html": [
         "qz001",
+        "qz001_eyebrow",
         "qz001_que",
         "qz001_o0",
         "qz001_o1",
-        "qz001_o2"
+        "qz001_o2",
+        "qz001_check",
+        "qz001_fb_ok",
+        "qz001_fb_retry"
       ],
       "pg009_sec001.html": [
         "pg009_im001",
@@ -338,10 +346,14 @@
       ],
       "qz006.html": [
         "qz006",
+        "qz006_eyebrow",
         "qz006_que",
         "qz006_o0",
         "qz006_o1",
-        "qz006_o2"
+        "qz006_o2",
+        "qz006_check",
+        "qz006_fb_ok",
+        "qz006_fb_retry"
       ],
       "pg010_sec001.html": [
         "pg010_im009",
@@ -468,11 +480,7 @@
         "pg014b_cat3",
         "pg014b_cat4",
         "pg014b_cat5",
-        "pg014b_cat6",
-        "pg014b_done1",
-        "pg014b_done2",
-        "pg014b_done3",
-        "pg014b_reset"
+        "pg014b_cat6"
       ],
       "pg015_sec001.html": [
         "pg015_im001",
@@ -537,10 +545,14 @@
       ],
       "qz008.html": [
         "qz008",
+        "qz008_eyebrow",
         "qz008_que",
         "qz008_o0",
         "qz008_o1",
-        "qz008_o2"
+        "qz008_o2",
+        "qz008_check",
+        "qz008_fb_ok",
+        "qz008_fb_retry"
       ],
       "pg017_sec001.html": [
         "pg017_im001",
@@ -548,10 +560,14 @@
       ],
       "qz003.html": [
         "qz003",
+        "qz003_eyebrow",
         "qz003_que",
         "qz003_o0",
         "qz003_o1",
-        "qz003_o2"
+        "qz003_o2",
+        "qz003_check",
+        "qz003_fb_ok",
+        "qz003_fb_retry"
       ],
       "pg018019_sec001.html": [
         "pg018019_im001",
@@ -686,10 +702,14 @@
       ],
       "qz004.html": [
         "qz004",
+        "qz004_eyebrow",
         "qz004_que",
         "qz004_o0",
         "qz004_o1",
-        "qz004_o2"
+        "qz004_o2",
+        "qz004_check",
+        "qz004_fb_ok",
+        "qz004_fb_retry"
       ],
       "pg030_sec001.html": [
         "pg030_im001",
@@ -728,10 +748,14 @@
       ],
       "qz009.html": [
         "qz009",
+        "qz009_eyebrow",
         "qz009_que",
         "qz009_o0",
         "qz009_o1",
-        "qz009_o2"
+        "qz009_o2",
+        "qz009_check",
+        "qz009_fb_ok",
+        "qz009_fb_retry"
       ],
       "pg032033_sec001.html": [
         "pg032033_t01",
@@ -755,6 +779,7 @@
         "qz010_o3",
         "qz010_o4",
         "qz010_o5",
+        "qz010_check",
         "qz010_fb_ok",
         "qz010_fb_retry"
       ],
@@ -762,14 +787,7 @@
         "pg028b_title",
         "pg028b_consigna",
         "pg028b_help",
-        "pg028b_puedo",
-        "pg028b_puedo_sub",
-        "pg028b_empty_puedo",
-        "pg028b_nopuedo",
-        "pg028b_nopuedo_sub",
-        "pg028b_empty_no",
         "pg028b_tray_label",
-        "pg028b_counter",
         "pg028b_im001",
         "pg028b_t01",
         "pg028b_im002",
@@ -787,10 +805,13 @@
         "pg028b_im008",
         "pg028b_t08",
         "pg028b_tray_empty",
-        "pg028b_status",
-        "pg028b_totray",
-        "pg028b_reset",
-        "pg028b_check"
+        "pg028b_cat_label",
+        "pg028b_puedo",
+        "pg028b_puedo_sub",
+        "pg028b_empty_puedo",
+        "pg028b_nopuedo",
+        "pg028b_nopuedo_sub",
+        "pg028b_empty_no"
       ],
       "qz011.html": [
         "qz011",
@@ -801,7 +822,6 @@
         "qz011_o1",
         "qz011_o2",
         "qz011_o3",
-        "qz011_hint",
         "qz011_check",
         "qz011_fb_ok",
         "qz011_fb_retry"
@@ -815,7 +835,6 @@
         "qz012_o1",
         "qz012_o2",
         "qz012_o3",
-        "qz012_hint",
         "qz012_check",
         "qz012_fb_ok",
         "qz012_fb_retry"
@@ -827,7 +846,6 @@
         "qz013_que",
         "qz013_o0",
         "qz013_o1",
-        "qz013_hint",
         "qz013_check",
         "qz013_fb_ok",
         "qz013_fb_retry"
@@ -841,7 +859,6 @@
         "qz014_o1",
         "qz014_o2",
         "qz014_o3",
-        "qz014_hint",
         "qz014_que2",
         "qz014_tf0",
         "qz014_tf1",
@@ -855,17 +872,17 @@
       {
         "sectionId": "qz005",
         "href": "qz005.html",
-        "type": "activity_quiz"
+        "type": "activity_multiple_choice"
       },
       {
         "sectionId": "qz001",
         "href": "qz001.html",
-        "type": "activity_quiz"
+        "type": "activity_multiple_choice"
       },
       {
         "sectionId": "qz006",
         "href": "qz006.html",
-        "type": "activity_quiz"
+        "type": "activity_multiple_choice"
       },
       {
         "sectionId": "qz010",
@@ -880,12 +897,12 @@
       {
         "sectionId": "qz008",
         "href": "qz008.html",
-        "type": "activity_quiz"
+        "type": "activity_multiple_choice"
       },
       {
         "sectionId": "qz003",
         "href": "qz003.html",
-        "type": "activity_quiz"
+        "type": "activity_multiple_choice"
       },
       {
         "sectionId": "pg028b_sec001",
@@ -915,12 +932,12 @@
       {
         "sectionId": "qz004",
         "href": "qz004.html",
-        "type": "activity_quiz"
+        "type": "activity_multiple_choice"
       },
       {
         "sectionId": "qz009",
         "href": "qz009.html",
-        "type": "activity_quiz"
+        "type": "activity_multiple_choice"
       }
     ],
     "nonActivities": [

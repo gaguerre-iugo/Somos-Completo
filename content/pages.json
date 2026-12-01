@@ -5,11 +5,6 @@
     "page_number": 1
   },
   {
-    "section_id": "pg002_sec001",
-    "href": "pg002_sec001.html",
-    "page_number": 2
-  },
-  {
     "section_id": "pg003_sec001",
     "href": "pg003_sec001.html",
     "page_number": 3
@@ -199,5 +194,10 @@
     "section_id": "pg034_sec001",
     "href": "pg034_sec001.html",
     "page_number": 34
+  },
+  {
+    "section_id": "pg002_sec001",
+    "href": "pg002_sec001.html",
+    "page_number": 2
   }
 ]

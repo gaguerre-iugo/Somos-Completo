@@ -10,270 +10,390 @@
          order, not a section id and not the printed page number. It drives the
          "N of M" dock counter and is re-emitted on every package, so it tracks
          the current order. Identity lives in title-id above. -->
-    <meta name="page-section-id" content="35" />
+    <meta name="page-section-id" content="34" />
     <link href="./content/tailwind_output.css" rel="stylesheet">
     <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
     <link href="./assets/fonts.css" rel="stylesheet">
     <link href="./assets/eva-tokens.css" rel="stylesheet">
-    <link href="./assets/eva.css?v=1" rel="stylesheet">
+    <link href="./assets/eva.css?v=2" rel="stylesheet">
+    <style id="quiz-unified-style">
+/* Somos post-producción: skin única de quizzes (referencia qz006) */
+section.quiz-unified {
+  --quiz-accent: #D2787A;
+  --quiz-accent-soft: rgba(210, 120, 122, 0.16);
+  --quiz-header-text: #FFFFFF;
+  --quiz-body: #F9ECEC;
+  --quiz-option: #FCF6F6;
+  --quiz-option-text: #000000;
+  --quiz-selected-text: #1F2937;
+  --quiz-submit: #E2A7A9;
+  --quiz-submit-text: #1F2937;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 51rem;
+  min-height: calc(100vh - 72px);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+  color: #000000;
+  font-family: 'Atkinson Hyperlegible', 'Noto Color Emoji', sans-serif;
+  box-sizing: border-box;
+}
+section.quiz-unified *,
+section.quiz-unified *::before,
+section.quiz-unified *::after { box-sizing: border-box; }
+
+section.quiz-unified .quiz-frame {
+  width: 100%;
+  max-width: 48rem;
+  margin: auto;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+section.quiz-unified .quiz-card {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 24px !important;
+  background: var(--quiz-body) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.10) !important;
+}
+
+section.quiz-unified .quiz-header,
+section.quiz-unified .qz-header {
+  margin: 0 !important;
+  padding: 28px 32px !important;
+  background: var(--quiz-accent) !important;
+  color: var(--quiz-header-text);
+  text-align: center;
+}
+
+section.quiz-unified .qz-eyebrow {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+section.quiz-unified .qz-title {
+  margin: 0;
+  color: #FFFFFF !important;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: clamp(20px, 2.4vw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+section.quiz-unified .qz-title-q {
+  display: block;
+  max-width: 40rem;
+  margin: 6px auto 0;
+  color: #FFFFFF !important;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+section.quiz-unified .quiz-body {
+  padding: 32px 32px 40px !important;
+  background: var(--quiz-body);
+}
+
+section.quiz-unified .qz-question {
+  max-width: 40rem;
+  margin: 0 auto 24px;
+  color: #8F4A4C !important;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: clamp(16px, 1.9vw, 19px) !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  text-align: center;
+}
+section.quiz-unified .qz-question-secondary {
+  margin-top: 34px !important;
+  padding-top: 28px;
+  border-top: 1px solid rgba(210, 120, 122, 0.35);
+}
+
+section.quiz-unified .qz-brief {
+  max-width: 40rem;
+  margin: 0 auto 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+section.quiz-unified .qz-brief p {
+  margin: 0;
+  color: #3A302D;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 17px !important;
+  line-height: 1.55 !important;
+}
+
+section.quiz-unified .qz-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0;
+  counter-reset: quiz-option;
+}
+
+section.quiz-unified .activity-option {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0;
+  padding: 22px 24px;
+  border: 2px solid var(--quiz-accent);
+  border-radius: 16px;
+  background: var(--quiz-option);
+  color: var(--quiz-option-text);
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.10);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+section.quiz-unified .activity-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 0 rgba(0, 0, 0, 0.12);
+}
+section.quiz-unified .activity-option:focus,
+section.quiz-unified .activity-option:focus-visible,
+section.quiz-unified .activity-option:focus-within {
+  outline: 3px solid #2563EB;
+  outline-offset: 2px;
+}
+section.quiz-unified .activity-option .option-letter {
+  display: none !important;
+}
+section.quiz-unified .activity-option .option-text {
+  display: block;
+  padding: 0;
+  color: inherit;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  text-align: center;
+}
+section.quiz-unified .activity-option .option-text::before {
+  counter-increment: quiz-option;
+  content: counter(quiz-option) ") ";
+  font-weight: 700;
+}
+section.quiz-unified .activity-option.selected-option,
+section.quiz-unified .activity-option[aria-checked="true"],
+section.quiz-unified .activity-option:has(input:checked) {
+  border-width: 4px;
+  border-color: var(--quiz-accent);
+  background: var(--quiz-accent-soft);
+  transform: translateY(-3px);
+}
+section.quiz-unified .activity-option.selected-option .option-text,
+section.quiz-unified .activity-option[aria-checked="true"] .option-text,
+section.quiz-unified .activity-option:has(input:checked) .option-text {
+  color: var(--quiz-selected-text);
+  font-weight: 600;
+}
+
+section.quiz-unified .qz-hint {
+  max-width: 34rem;
+  margin: 14px auto 0;
+  color: #6B5A51;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.4;
+  text-align: center;
+}
+
+section.quiz-unified .qz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 28px auto 0;
+}
+section.quiz-unified .qz-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--quiz-submit);
+  color: var(--quiz-submit-text);
+  box-shadow: 0 4px 0 #C98E90;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+section.quiz-unified .qz-check:hover { background: #D99A9C; }
+section.quiz-unified .qz-check:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #C98E90;
+}
+section.quiz-unified .qz-check:focus-visible {
+  outline: 3px solid #2563EB;
+  outline-offset: 3px;
+}
+
+section.quiz-unified .qz-feedback {
+  max-width: 40rem;
+  margin: 24px auto 0;
+  padding: 18px 22px;
+  border: 2px solid #BCD6C0;
+  border-radius: 18px;
+  background: #EEF6EF;
+  color: #2F4A35;
+  box-shadow: 0 8px 22px rgba(60, 100, 70, 0.08);
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  scroll-margin-bottom: 150px;
+}
+section.quiz-unified .qz-feedback:focus {
+  outline: 3px solid #4F7A5A;
+  outline-offset: 3px;
+}
+section.quiz-unified .qz-feedback[hidden] { display: none !important; }
+section.quiz-unified .qz-feedback .qz-fb {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  color: inherit;
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.5;
+}
+section.quiz-unified .qz-feedback .qz-fb[hidden] { display: none !important; }
+section.quiz-unified .qz-fb-icon {
+  display: inline-flex;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #D9ECDC;
+  color: #4F7A5A;
+  font-size: 14px;
+}
+section.quiz-unified .qz-feedback.is-retry {
+  border-color: #E6C9A8;
+  background: #FDF4E7;
+  color: #6B4A24;
+  box-shadow: 0 8px 22px rgba(120, 90, 40, 0.07);
+}
+section.quiz-unified .qz-feedback.is-retry .qz-fb-icon {
+  background: #F6E2C8;
+  color: #9A6B2F;
+}
+
+/* El botón flotante de envío del runtime adopta el mismo rosa institucional. */
+body:has(section.quiz-unified) #nav-container button.bg-blue-600,
+body:has(section.quiz-unified) #nav-container button.bg-emerald-600 {
+  background-color: #D2787A !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 0 #B85F61 !important;
+}
+body:has(section.quiz-unified) #nav-container button.bg-blue-600:hover,
+body:has(section.quiz-unified) #nav-container button.bg-emerald-600:hover {
+  background-color: #B85F61 !important;
+}
+
+@media (max-width: 40rem) {
+  section.quiz-unified { padding: 24px 14px 96px; }
+  section.quiz-unified .quiz-header,
+  section.quiz-unified .qz-header { padding: 22px 18px !important; }
+  section.quiz-unified .quiz-body { padding: 24px 16px 32px !important; }
+  section.quiz-unified .activity-option { padding: 18px 16px; }
+  section.quiz-unified .activity-option .option-text { font-size: 18px !important; }
+  section.quiz-unified .qz-question { margin-bottom: 20px; }
+}
+
+/* qz014: el envío vive en la tarjeta; ocultamos el botón flotante duplicado. */
+body:has(#qz014_activity) #nav-container > div.fixed.bottom-18 {
+  display: none !important;
+}
+
+/* En las páginas de quiz el alto lo administra la sección; evitamos el relleno
+   extra del libro para que no quede un scroll vacío al final. */
+body:has(section.quiz-unified) { padding-bottom: 0 !important; }
+body:has(section.quiz-unified) #content { padding-bottom: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  section.quiz-unified .activity-option,
+  section.quiz-unified .qz-check { transition: none; }
+}
+
+/* qz014: botón principal con el estilo de acción del kit EVA. */
+section.quiz-unified .qz-check.qz-eva {
+  min-height: 3.5rem;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ceibal-institutional-600, #00635d);
+  color: #fff;
+  box-shadow: var(--ceibal-shadow-button, 1px 1px 4px rgba(0, 0, 0, 0.1));
+  font-family: "Atkinson Hyperlegible", "Noto Color Emoji", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+section.quiz-unified .qz-check.qz-eva:hover {
+  background: var(--ceibal-institutional-700, #00524d);
+}
+section.quiz-unified .qz-check.qz-eva:active {
+  background: var(--ceibal-institutional-800, #00423e);
+}
+section.quiz-unified .qz-check.qz-eva:focus-visible {
+  outline: 3px solid rgba(0, 99, 93, 0.35);
+  outline-offset: 3px;
+}
+section.quiz-unified .qz-check.qz-eva.is-next::after {
+  content: "→";
+  margin-left: 0.5rem;
+  font-weight: 700;
+}
+
+body:has(#qz014_activity) canvas:not(.qz-confetti) {
+  visibility: hidden !important;
+}
+</style>
 </head>
 <body class="min-h-screen">
     <main class="w-full">
       <h1 class="sr-only" id="page-heading">Respeto en los espacios digitales Una nueva mirada a las opiniones diferentes</h1>
       <div id="content" class="container content mx-auto w-full min-h-screen">
-      <style>
-        #qz014_activity {
-          --qz-rose: #d2787a;
-          --qz-rose-dark: #b85f61;
-          --qz-rose-soft: #faeceb;
-          --qz-cream: #fdf8f0;
-          --qz-ink: #2f2f2f;
-          --qz-line: #e8d9cc;
-          --qz-green: #4f7a5a;
-          --qz-green-soft: #eef6ef;
-          max-width: 1000px;
-          margin: 0 auto;
-          padding: 26px 18px 150px;
-          color: var(--qz-ink);
-          font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
-        }
-        #qz014_activity * { box-sizing: border-box; }
-        #qz014_activity .qz-header { text-align: center; margin-bottom: 18px; }
-        #qz014_activity .qz-eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 8px;
-          padding: 6px 14px;
-          border-radius: 999px;
-          background: var(--qz-rose-soft);
-          color: var(--qz-rose-dark);
-          font-size: 13px;
-          font-weight: 700;
-          letter-spacing: .08em;
-          text-transform: uppercase;
-        }
-        #qz014_activity .qz-title {
-          margin: 0;
-          font-family: 'Caveat', cursive;
-          font-size: clamp(38px, 5.4vw, 54px);
-          line-height: 1.05;
-          color: var(--qz-rose-dark);
-          font-weight: 700;
-        }
-        #qz014_activity .qz-title-q {
-          display: block;
-          margin-top: 4px;
-          font-family: 'Merriweather', serif;
-          font-size: clamp(16px, 2.2vw, 20px);
-          line-height: 1.35;
-          color: #6c5a50;
-          font-weight: 400;
-        }
-        #qz014_activity .qz-brief {
-          max-width: 880px;
-          margin: 0 auto 22px;
-          padding: 18px 22px;
-          border: 1px solid var(--qz-line);
-          border-left: 8px solid var(--qz-rose);
-          border-radius: 18px;
-          background: var(--qz-cream);
-          box-shadow: 0 8px 24px rgba(90, 60, 50, .06);
-        }
-        #qz014_activity .qz-brief p {
-          margin: 0;
-          font-family: 'Merriweather', serif;
-          font-size: clamp(15px, 1.9vw, 17px);
-          line-height: 1.6;
-        }
-        #qz014_activity .qz-question {
-          max-width: 880px;
-          margin: 0 auto 14px;
-          font-family: 'Merriweather', serif;
-          font-size: clamp(16px, 2.1vw, 19px);
-          line-height: 1.5;
-          font-weight: 700;
-          color: var(--qz-rose-dark);
-        }
-        #qz014_activity .qz-options {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          max-width: 880px;
-          margin: 0 auto;
-        }
-        #qz014_activity .activity-option {
-          position: relative;
-          display: flex;
-          align-items: flex-start;
-          gap: 13px;
-          width: 100%;
-          margin: 0;
-          padding: 14px 16px;
-          border: 2px solid #e9dbcf;
-          border-radius: 16px;
-          background: #ffffff;
-          color: var(--qz-ink);
-          box-shadow: 0 3px 0 rgba(86, 60, 50, .05);
-          cursor: pointer;
-          transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease, transform .16s ease;
-        }
-        #qz014_activity .activity-option:hover {
-          border-color: #dbc4b3;
-          background: #fffdfa;
-          transform: translateY(-1px);
-        }
-        #qz014_activity .activity-option:focus-visible {
-          outline: 3px solid var(--qz-rose) !important;
-          outline-offset: 3px !important;
-        }
-        #qz014_activity .activity-option[aria-checked="true"] {
-          border-color: var(--qz-rose);
-          background: #fff7f6;
-          box-shadow: 0 0 0 2px rgba(210, 120, 122, .18), 0 6px 16px rgba(120, 70, 65, .08);
-        }
-        #qz014_activity .activity-option[aria-checked="true"] .option-letter {
-          background: var(--qz-rose);
-          color: #ffffff;
-          border-color: var(--qz-rose);
-        }
-        #qz014_activity .activity-option[data-ms-style-state="selected"] {
-          outline-color: var(--qz-rose) !important;
-        }
-        #qz014_activity .activity-option[aria-checked="true"][aria-invalid="false"] {
-          border-color: #8fbf97;
-        }
-        #qz014_activity .activity-option[aria-checked="true"][aria-invalid="true"] {
-          border-color: #d98c8c;
-        }
-        #qz014_activity .option-letter {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          flex: 0 0 34px;
-          width: 34px;
-          height: 34px;
-          border: 2px solid #e3d2c5;
-          border-radius: 50%;
-          background: #fdf8f0;
-          color: var(--qz-rose-dark);
-          font-family: 'Atkinson Hyperlegible', sans-serif;
-          font-size: 15px;
-          font-weight: 800;
-          line-height: 1;
-          transition: background-color .16s ease, color .16s ease, border-color .16s ease;
-        }
-        #qz014_activity .option-text {
-          flex: 1;
-          padding-top: 4px;
-          font-family: 'Merriweather', serif;
-          font-size: clamp(14.5px, 1.8vw, 16.5px);
-          line-height: 1.55;
-        }
-        #qz014_activity .qz-hint {
-          max-width: 880px;
-          margin: 12px auto 0;
-          color: #8a7a6e;
-          font-size: 13px;
-          line-height: 1.4;
-          text-align: center;
-        }
-        #qz014_activity .qz-feedback {
-          max-width: 880px;
-          margin: 22px auto 0;
-          padding: 18px 20px;
-          scroll-margin-top: 16px;
-          scroll-margin-bottom: 150px;
-          border: 2px solid #bcd6c0;
-          border-radius: 20px;
-          background: var(--qz-green-soft);
-          box-shadow: 0 10px 26px rgba(60, 100, 70, .08);
-        }
-        #qz014_activity .qz-feedback:focus { outline: 3px solid var(--qz-green); outline-offset: 3px; }
-        #qz014_activity .qz-feedback[hidden] { display: none; }
-        #qz014_activity .qz-feedback .qz-fb {
-          display: flex;
-          align-items: flex-start;
-          gap: 13px;
-          margin: 0;
-          font-family: 'Merriweather', serif;
-          font-size: clamp(15px, 1.9vw, 17px);
-          line-height: 1.6;
-        }
-        #qz014_activity .qz-feedback .qz-fb[hidden] { display: none; }
-        #qz014_activity .qz-fb-icon {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          flex: 0 0 38px;
-          width: 38px;
-          height: 38px;
-          border-radius: 50%;
-          background: #d9ecdc;
-          color: var(--qz-green);
-          font-size: 16px;
-        }
-        #qz014_activity .qz-feedback.is-retry {
-          border-color: #e6c9a8;
-          background: #fdf4e7;
-          box-shadow: 0 10px 26px rgba(120, 90, 40, .07);
-        }
-        #qz014_activity .qz-feedback.is-retry .qz-fb-icon {
-          background: #f6e2c8;
-          color: #9a6b2f;
-        }
-        /* Botón flotante de la actividad (lo renderiza el runtime) */
-        #nav-container > div.fixed.bottom-18 {
-          left: auto !important;
-          right: max(12px, env(safe-area-inset-right, 0px)) !important;
-          margin: 0 !important;
-          width: auto !important;
-        }
-        #nav-container button.bg-blue-600 {
-          background-color: var(--qz-rose, #d2787a) !important;
-          border-radius: 999px !important;
-          box-shadow: 0 4px 0 #b85f61 !important;
-        }
-        #nav-container button.bg-blue-600:hover { background-color: #b85f61 !important; }
-        #nav-container button.bg-blue-600:focus-visible {
-          outline: 3px solid #8f4a4c !important;
-          outline-offset: 3px !important;
-        }
-        #nav-container button.bg-blue-600:disabled,
-        #nav-container button.bg-emerald-600:disabled {
-          background-color: #dccbc3 !important;
-          color: #6e5d54 !important;
-          box-shadow: 0 4px 0 #c9b8af !important;
-          cursor: not-allowed !important;
-        }
-        #nav-container button.bg-emerald-600 {
-          background-color: var(--qz-rose, #d2787a) !important;
-          border-radius: 999px !important;
-          box-shadow: 0 4px 0 #b85f61 !important;
-        }
-        #nav-container button.bg-emerald-600:hover { background-color: #b85f61 !important; }
-        #nav-container button.bg-emerald-600:focus-visible {
-          outline: 3px solid #8f4a4c !important;
-          outline-offset: 3px !important;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          #qz014_activity .activity-option { transition: none; }
-        }
-
-        #qz014_activity .qz-actions { max-width: 880px; margin: 18px auto 0; text-align: center; }
-        #qz014_activity .qz-check { border: 0; border-radius: 999px; padding: 12px 30px; background: #b85f61; color: #fff; font-family: 'Quicksand', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #9f4c4e; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
-        #qz014_activity .qz-check:hover { background: #a75456; transform: translateY(-1px); box-shadow: 0 5px 0 #9f4c4e; }
-        #qz014_activity .qz-check:focus-visible { outline: 3px solid #8f4a4c; outline-offset: 3px; }
-        #qz014_activity .qz-check:active { transform: translateY(1px); box-shadow: 0 2px 0 #9f4c4e; }
-      </style>
-      <section id="qz014_activity" data-section-id="qz014" data-section-type="activity_quiz" data-id="qz014" data-correct-answers="{&quot;qz014_o0&quot;:false,&quot;qz014_o1&quot;:false,&quot;qz014_o2&quot;:true,&quot;qz014_o3&quot;:false,&quot;qz014_tf0&quot;:false,&quot;qz014_tf1&quot;:true}" aria-labelledby="qz014_title_label" aria-describedby="qz014_que_label">
-        <div class="flex w-full flex-col items-center gap-10 px-6 py-10">
-          <div class="quiz-card w-full max-w-3xl overflow-hidden rounded-3xl" style="background-color:#F9ECEC;box-shadow:0 12px 34px rgba(0,0,0,.10)">
-            <header class="qz-header" style="text-align:center;padding:28px 24px 10px">
+      <section id="qz014_activity" class="quiz-unified" data-section-id="qz014" data-section-type="activity_quiz" data-id="qz014" data-correct-answers="{&quot;qz014_o0&quot;:false,&quot;qz014_o1&quot;:false,&quot;qz014_o2&quot;:true,&quot;qz014_o3&quot;:false,&quot;qz014_tf0&quot;:false,&quot;qz014_tf1&quot;:true}" aria-labelledby="qz014_title_label" aria-describedby="qz014_que_label">
+        <div class="quiz-frame flex w-full flex-col items-center gap-10 px-6 py-10">
+          <div class="quiz-card w-full max-w-3xl overflow-hidden rounded-3xl">
+            <header class="qz-header quiz-header">
               <span class="qz-eyebrow" data-id="qz014_eyebrow"><i class="fas fa-comments" aria-hidden="true"></i> Actividad</span>
               <h2 class="qz-title" id="qz014_title_label" data-id="qz014_title">Respeto en los espacios digitales <span class="qz-title-q">Una nueva mirada a las opiniones diferentes</span></h2>
             </header>
-            <div style="padding:6px 22px 34px">
+            <div class="quiz-body">
               <p class="qz-question" id="qz014_que_label" data-id="qz014_que">En un grupo de WhatsApp, Martina encuentra que una compañera tiene una opinión diferente a la suya. ¿Cómo puede participar respetando a los demás?</p>
               <div class="qz-options" role="group" aria-labelledby="qz014_que_label">
             <label class="activity-option" data-activity-item="qz014_o0" tabindex="0">
@@ -297,8 +417,7 @@
               <span class="option-text" id="qz014_o3-option-label" data-id="qz014_o3">Intentar tener la razón.</span>
             </label>
               </div>
-              <p class="qz-hint" data-id="qz014_hint">Elegí una sola opción.</p>
-              <p class="qz-question" id="qz014_que2_label" data-id="qz014_que2" style="margin-top:22px">En Internet podemos expresarnos libremente, por eso no es necesario respetar las opiniones de otras personas.</p>
+<p class="qz-question qz-question-secondary" id="qz014_que2_label" data-id="qz014_que2">En Internet podemos expresarnos libremente, por eso no es necesario respetar las opiniones de otras personas.</p>
               <div class="qz-options" role="group" aria-labelledby="qz014_que2_label">
             <label class="activity-option" data-activity-item="qz014_tf0" tabindex="0">
               <input type="radio" name="qz014_tf" value="qz014_tf0" data-activity-item="qz014_tf0" class="sr-only" aria-labelledby="qz014_tf0-option-label">
@@ -312,7 +431,7 @@
             </label>
               </div>
               <p class="qz-hint" data-id="qz014_hint2">Marcá si la afirmación es verdadera o falsa.</p>
-              <div class="qz-actions"><button type="button" class="qz-check" id="qz014_check" data-id="qz014_check">Comprobar</button></div>
+              <div class="qz-actions"><button type="button" class="qz-check qz-eva" id="qz014_check" data-id="qz014_check" data-next="pg028_sec001.html">Enviar</button></div>
               <div class="qz-feedback" id="qz014_feedback" role="status" aria-live="polite" hidden tabindex="-1">
                 <p class="qz-fb" id="qz014_fb_ok" data-id="qz014_fb_ok" hidden><span class="qz-fb-icon"><i class="fas fa-check" aria-hidden="true"></i></span><span>¡Muy bien! Podemos tener opiniones diferentes. En Internet podemos expresarnos libremente, pero siempre y cuando respetemos las opiniones de otras personas. Escuchar a los demás también es parte de participar.</span></p>
                 <p class="qz-fb" id="qz014_fb_retry" data-id="qz014_fb_retry" hidden><span class="qz-fb-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span><span>¡Probemos otra vez! En los espacios digitales también es importante escuchar, respetar las diferencias y expresar nuestras ideas sin burlarnos de otras personas.</span></p>
@@ -392,10 +511,105 @@
             document.addEventListener('click', window.__qz014SubmitHandler, true);
           }
           var checkButton = document.getElementById('qz014_check');
-          if (checkButton) checkButton.addEventListener('click', showFeedback);
+          function qzConfetti(button) {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var canvas = document.createElement('canvas');
+            canvas.className = 'qz-confetti';
+            canvas.setAttribute('aria-hidden', 'true');
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var w = window.innerWidth, h = window.innerHeight;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200;';
+            document.body.appendChild(canvas);
+            var ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            var rect = button && button.getBoundingClientRect ? button.getBoundingClientRect() : null;
+            var ox = rect ? rect.left + rect.width / 2 : w / 2;
+            var oy = rect ? rect.top + rect.height / 2 : h * 0.4;
+            var colors = ['#D2787A', '#F2B84B', '#2FA79A', '#7FB069', '#5B8DEF', '#C77DFF', '#F28482'];
+            var parts = [];
+            for (var i = 0; i < 150; i++) {
+              var angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.7;
+              var speed = 6 + Math.random() * 11;
+              parts.push({
+                x: ox, y: oy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                g: 0.3 + Math.random() * 0.18,
+                w: 5 + Math.random() * 7,
+                h: 8 + Math.random() * 10,
+                rot: Math.random() * Math.PI,
+                vr: (Math.random() - 0.5) * 0.35,
+                color: colors[i % colors.length]
+              });
+            }
+            var start = performance.now();
+            function frame(now) {
+              var t = now - start;
+              ctx.clearRect(0, 0, w, h);
+              for (var i = 0; i < parts.length; i++) {
+                var p = parts[i];
+                p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= 0.992; p.rot += p.vr;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.globalAlpha = Math.max(0, 1 - t / 2600);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+              }
+              if (t < 2700) requestAnimationFrame(frame);
+              else canvas.remove();
+            }
+            requestAnimationFrame(frame);
+          }
+          if (checkButton) {
+            checkButton.addEventListener('click', function (ev) {
+              ev.preventDefault();
+              if (checkButton.classList.contains('is-next')) {
+                var nextHref = checkButton.getAttribute('data-next');
+                if (nextHref) { window.location.href = nextHref; return; }
+                var next = document.getElementById('reflow-next');
+                if (next && !next.disabled) next.click();
+                return;
+              }
+              showFeedback();
+              if (isCorrect(currentSection())) {
+                checkButton.textContent = 'Siguiente';
+                checkButton.classList.add('is-next');
+                checkButton.setAttribute('aria-label', 'Siguiente');
+                qzConfetti(checkButton);
+              }
+            });
+          }
           section.addEventListener('click', function (ev) {
             if (ev.target.closest && ev.target.closest('.activity-option')) hideFeedback();
           });
+          function hideSentToast(root) {
+            var scope = root || document;
+            var toasts = scope.querySelectorAll ? scope.querySelectorAll('[data-sonner-toast]') : [];
+            for (var i = 0; i < toasts.length; i++) {
+              var toast = toasts[i];
+              if (/enviadas a tu maestro|respuestas han sido enviadas/i.test(toast.textContent || '')) {
+                toast.style.display = 'none';
+                toast.setAttribute('aria-hidden', 'true');
+              }
+            }
+          }
+          function setupToastGuard() {
+            hideSentToast(document);
+            var interfaceContainer = document.getElementById('interface-container');
+            if (interfaceContainer && window.MutationObserver) {
+              new MutationObserver(function () { hideSentToast(interfaceContainer); })
+                .observe(interfaceContainer, { childList: true, subtree: true, characterData: true });
+            }
+          }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupToastGuard);
+          } else {
+            setupToastGuard();
+          }
         })();
       </script>
       </div>
