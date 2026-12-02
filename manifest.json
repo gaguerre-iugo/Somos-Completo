@@ -140,6 +140,10 @@
         "href": "qz014.html"
       },
       {
+        "sectionId": "qz015",
+        "href": "qz015.html"
+      },
+      {
         "sectionId": "pg028_sec001",
         "href": "pg028_sec001.html"
       },
@@ -860,13 +864,21 @@
         "qz014_o1",
         "qz014_o2",
         "qz014_o3",
-        "qz014_que2",
-        "qz014_tf0",
-        "qz014_tf1",
-        "qz014_hint2",
         "qz014_check",
         "qz014_fb_ok",
         "qz014_fb_retry"
+      ],
+      "qz015.html": [
+        "qz015",
+        "qz015_eyebrow",
+        "qz015_title",
+        "qz015_que",
+        "qz015_tf0",
+        "qz015_tf1",
+        "qz015_hint",
+        "qz015_check",
+        "qz015_fb_ok",
+        "qz015_fb_retry"
       ]
     },
     "activities": [
@@ -928,7 +940,12 @@
       {
         "sectionId": "qz014",
         "href": "qz014.html",
-        "type": "activity_quiz"
+        "type": "activity_multiple_choice"
+      },
+      {
+        "sectionId": "qz015",
+        "href": "qz015.html",
+        "type": "activity_true_false"
       },
       {
         "sectionId": "qz004",
