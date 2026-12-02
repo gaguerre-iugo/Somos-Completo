@@ -15,8 +15,11 @@
 }
 
 /* Apply the font globally */
+/* Performance: Atkinson ya se usa en la interfaz y evita descargar
+   Merriweather (2.4 MB) en todas las páginas. Merriweather se conserva
+   solo donde una página lo pide explícitamente. */
 body, p, h1, h2, h3, h4, h5, h6, span, div, button, input, textarea, select {
-  font-family: "Merriweather", serif;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
 }
 
 /* Chrome UI font. FontAwesome marker classes are exempt: this ID+universal
