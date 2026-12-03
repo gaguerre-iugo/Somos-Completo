@@ -184,8 +184,8 @@
     barra.style.zIndex = "64";
 
     barra.querySelector("#reflow-index").addEventListener("click", function () { clickRuntime(["Menú principal", "Main Menu"]); });
-    barra.querySelector("#reflow-previous").addEventListener("click", function () { clickRuntime(["Página anterior", "Previous page"]); });
-    barra.querySelector("#reflow-next").addEventListener("click", function () { clickRuntime(["Página siguiente", "Next page"]); });
+    barra.querySelector("#reflow-previous").addEventListener("click", function () { if (!navigatePage(-1)) clickRuntime(["Página anterior", "Previous page"]); });
+    barra.querySelector("#reflow-next").addEventListener("click", function () { if (!navigatePage(1)) clickRuntime(["Página siguiente", "Next page"]); });
     barra.querySelector("#reflow-glossary").addEventListener("click", function () { clickRuntime(["Glosario", "Glossary"]); });
     barra.querySelector("#reflow-tools").addEventListener("click", function () {
       var dlg = findSettingsDialog();
@@ -622,6 +622,8 @@
 
   /* ── Barra: capítulo y estado de página ────────────────────────────────── */
   var TOC_CHAPTERS = null;
+  var PAGES = null;
+  var pendingNavigation = 0;
 
   function loadTocChapters() {
     if (TOC_CHAPTERS) return;
@@ -631,6 +633,8 @@
       fetch("./content/toc.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
     ]).then(function (res) {
       var pages = Array.isArray(res[0]) ? res[0] : [];
+      PAGES = pages;
+      if (pendingNavigation) { var pend = pendingNavigation; pendingNavigation = 0; setTimeout(function () { navigatePage(pend); }, 0); }
       var toc = Array.isArray(res[1]) ? res[1] : [];
       var pos = {};
       pages.forEach(function (p, i) { if (p && p.section_id) pos[p.section_id] = i + 1; });
@@ -651,9 +655,23 @@
   }
 
   function totalPages() {
+    if (PAGES && PAGES.length) return PAGES.length;
     var grupo = document.querySelector("#nav-container [role='group']");
     var m = grupo && (grupo.textContent || "").match(/\d+\s*\/\s*(\d+)/);
     return m ? +m[1] : null;
+  }
+
+  /* Navegación directa por el orden de content/pages.json. Evita depender del
+     dock nativo, que a veces tarda en registrar el click y deja la barra muerta. */
+  function navigatePage(delta) {
+    var meta = document.querySelector('meta[name="page-section-id"]');
+    var actual = meta ? Number(meta.getAttribute("content")) : NaN;
+    if (!PAGES || !PAGES.length) { pendingNavigation = delta; return true; }
+    if (!Number.isFinite(actual)) return false;
+    var target = PAGES[actual - 1 + delta];
+    if (!target || !target.href) return false;
+    location.assign(target.href);
+    return true;
   }
 
   function syncToolbar() {
