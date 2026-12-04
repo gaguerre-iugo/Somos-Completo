@@ -138,9 +138,15 @@
   function state() { var k = kit(); return k ? k.get() : null; }
 
   function clickRuntime(labels) {
-    var k = kit();
+    /* Buscar solo en los contenedores del runtime: la barra EVA repite
+       etiquetas como "Glosario" o "Página siguiente" y no debe clickearse a
+       sí misma. */
+    var roots = ["#nav-container", "#interface-container", "[role='dialog']"];
     for (var i = 0; i < labels.length; i += 1) {
-      if (k ? k.click(labels[i]) : false) return true;
+      for (var j = 0; j < roots.length; j += 1) {
+        var b = document.querySelector(roots[j] + ' button[aria-label="' + labels[i] + '"]');
+        if (b && !b.disabled) { b.click(); return true; }
+      }
     }
     return false;
   }
@@ -166,7 +172,7 @@
         '<span class="reflow-toolbar-icon" data-eva-icon="menu" aria-hidden="true">' + ICONS.menu + '</span><span class="reflow-toolbar-label">Índice</span></button>' +
       '<button id="reflow-previous" class="reflow-toolbar-action reflow-toolbar-primary" type="button" aria-label="Página anterior">' +
         '<span class="reflow-toolbar-icon" data-eva-icon="left" aria-hidden="true">' + ICONS.left + '</span><span class="reflow-toolbar-label">Anterior</span></button>' +
-      '<output id="reflow-page-status" aria-live="off" aria-label="Página">' +
+      '<output id="reflow-page-status" aria-live="off" aria-label="Página" style="visibility:hidden">' +
         '<span id="reflow-progress-long">pág. 1 de 1</span><span id="reflow-progress-short">1/1</span><span id="reflow-progress-minimal">1/1</span></output>' +
       '<button id="reflow-next" class="reflow-toolbar-action reflow-toolbar-primary" type="button" aria-label="Página siguiente">' +
         '<span class="reflow-toolbar-icon" data-eva-icon="right" aria-hidden="true">' + ICONS.right + '</span><span class="reflow-toolbar-label">Siguiente</span></button>' +
@@ -184,8 +190,8 @@
     barra.style.zIndex = "64";
 
     barra.querySelector("#reflow-index").addEventListener("click", function () { clickRuntime(["Menú principal", "Main Menu"]); });
-    barra.querySelector("#reflow-previous").addEventListener("click", function () { if (!navigatePage(-1)) clickRuntime(["Página anterior", "Previous page"]); });
-    barra.querySelector("#reflow-next").addEventListener("click", function () { if (!navigatePage(1)) clickRuntime(["Página siguiente", "Next page"]); });
+    barra.querySelector("#reflow-previous").addEventListener("click", function () { if (!runtimeNavigate(-1)) navigatePage(-1); });
+    barra.querySelector("#reflow-next").addEventListener("click", function () { if (!runtimeNavigate(1)) navigatePage(1); });
     barra.querySelector("#reflow-glossary").addEventListener("click", function () { clickRuntime(["Glosario", "Glossary"]); });
     barra.querySelector("#reflow-tools").addEventListener("click", function () {
       var dlg = findSettingsDialog();
@@ -622,6 +628,10 @@
 
   /* ── Barra: capítulo y estado de página ────────────────────────────────── */
   var TOC_CHAPTERS = null;
+  /* El contador se mantiene oculto hasta tener capítulo y total: si se pinta
+     primero sin "Cap. N ·" o sin "de M", el texto cambia después y parpadea. */
+  var TOC_LOADED = false;
+  var TOTAL_FALLBACK = false;
   var PAGES = null;
   var pendingNavigation = 0;
 
@@ -641,8 +651,15 @@
       toc.filter(function (t) { return t && Number(t.level) === 1 && pos[t.section_id]; })
         .sort(function (a, b) { return pos[a.section_id] - pos[b.section_id]; })
         .forEach(function (t) { TOC_CHAPTERS.push({ pos: pos[t.section_id], title: t.title }); });
+      TOC_LOADED = true;
+      syncToolbar();
+    }).catch(function () {
+      TOC_LOADED = true;
       syncToolbar();
     });
+    setTimeout(function () {
+      if (!TOC_LOADED) { TOC_LOADED = true; TOTAL_FALLBACK = true; syncToolbar(); }
+    }, 3000);
   }
 
   function currentChapter(actual) {
@@ -655,6 +672,11 @@
   }
 
   function totalPages() {
+    var meta = document.querySelector('meta[name="total-pages"]');
+    if (meta) {
+      var n = Number(meta.getAttribute("content"));
+      if (Number.isFinite(n) && n > 0) return n;
+    }
     if (PAGES && PAGES.length) return PAGES.length;
     var grupo = document.querySelector("#nav-container [role='group']");
     var m = grupo && (grupo.textContent || "").match(/\d+\s*\/\s*(\d+)/);
@@ -674,13 +696,51 @@
     return true;
   }
 
+  /* El runtime cambia de página en el mismo documento: si se usa, la barra y
+     el contador no desaparecen entre páginas. Se fuerza la navegación directa
+     solo si el dock nativo no responde. */
+  var runtimeNavTimer = null;
+  var runtimeNavPoll = null;
+  function cancelRuntimeNav() {
+    if (runtimeNavTimer) { window.clearTimeout(runtimeNavTimer); runtimeNavTimer = null; }
+    if (runtimeNavPoll) { window.clearInterval(runtimeNavPoll); runtimeNavPoll = null; }
+  }
+  function runtimeNavigate(delta) {
+    var labels = delta > 0 ? ["Página siguiente", "Next page"] : ["Página anterior", "Previous page"];
+    if (!clickRuntime(labels)) return false;
+    var before = location.href;
+    cancelRuntimeNav();
+    var started = Date.now();
+    /* El runtime avisa del cambio por la URL, no siempre por un evento.
+       El sondeo cancela el fallback apenas la navegación suave terminó. */
+    runtimeNavPoll = window.setInterval(function () {
+      if (location.href !== before) { cancelRuntimeNav(); }
+      else if (Date.now() - started > 1600) { cancelRuntimeNav(); }
+    }, 50);
+    runtimeNavTimer = window.setTimeout(function () {
+      runtimeNavTimer = null;
+      if (runtimeNavPoll) { window.clearInterval(runtimeNavPoll); runtimeNavPoll = null; }
+      if (location.href === before) navigatePage(delta);
+    }, 1200);
+    return true;
+  }
+
+  window.addEventListener("adt:page-changed", function () {
+    cancelRuntimeNav();
+    syncToolbar();
+  });
+  window.addEventListener("popstate", cancelRuntimeNav);
+
   function syncToolbar() {
     var meta = document.querySelector('meta[name="page-section-id"]');
     var actual = meta ? Number(meta.getAttribute("content")) : NaN;
     var total = totalPages();
     var status = document.getElementById("reflow-page-status");
-    if (status && Number.isFinite(actual)) {
-      var cap = currentChapter(actual);
+    var chapterMeta = document.querySelector('meta[name="chapter-number"]');
+    var metaCap = chapterMeta ? Number(chapterMeta.getAttribute("content")) : NaN;
+    var cap = currentChapter(actual);
+    if (!cap && Number.isFinite(metaCap)) cap = metaCap;
+    if (status && Number.isFinite(actual) && (TOC_LOADED || Number.isFinite(cap)) && (total || TOTAL_FALLBACK)) {
       var prefijo = cap ? "Cap. " + cap + " · " : "";
       var largo = document.getElementById("reflow-progress-long");
       var corto = document.getElementById("reflow-progress-short");
@@ -691,7 +751,10 @@
       if (largo && largo.textContent !== tl) largo.textContent = tl;
       if (corto && corto.textContent !== tc) corto.textContent = tc;
       if (mini && mini.textContent !== tm) mini.textContent = tm;
+      status.style.visibility = "visible";
       status.setAttribute("aria-label", (cap ? "Capítulo " + cap + ", " : "") + "Página " + actual + (total ? " de " + total : ""));
+    }
+    if (Number.isFinite(actual)) {
       var prev = document.getElementById("reflow-previous");
       var next = document.getElementById("reflow-next");
       if (prev) prev.disabled = actual <= 1;
@@ -737,6 +800,7 @@
   new MutationObserver(programar).observe(document.body, {
     childList: true, subtree: true, characterData: true
   });
+  loadTocChapters();
   setInterval(tick, 400);
   programar();
 })();
