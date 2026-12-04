@@ -43,10 +43,12 @@ position: fixed;
   bottom: 0;
   transform: translateX(-50%);
   display: grid;
+  /* Columna de estado fija: el contador cambia de largo al sincronizar y, si
+     es max-content, empuja Anterior/Siguiente en cada cambio de pagina. */
   grid-template-columns:
     minmax(6rem, 1fr)
     minmax(7.25rem, 1.15fr)
-    max-content
+    12rem
     minmax(7.25rem, 1.15fr)
     minmax(6.75rem, 1fr)
     minmax(9.75rem, 1.05fr);
@@ -2837,3 +2839,11 @@ body.reflow-book #content div {
    aunque el navegador cargue una copia antigua del HTML. */
 #content [data-id="pg010_im011"] { left: 72.83px !important; top: 314.27px !important; width: 210.30px !important; height: 78.2px !important; }
 #content [data-id="pg010_im012"] { left: 266.64px !important; top: 453.81px !important; width: 225.02px !important; height: 100.39px !important; }
+
+/* EVA-ADAPTER: ocultar el dock nativo desde el primer pintado.
+   Si estas reglas viven solo en el <style> que inyecta eva-ui.js, el dock
+   del runtime aparece durante la carga y se ve el parpadeo al cambiar de
+   pagina. Al estar en eva.css, que se carga en el <head>, el dock nace
+   oculto y el adaptador puede montar su barra sin flash. */
+#nav-container [role="group"]{visibility:hidden!important;pointer-events:none!important}
+div:has(> [role="group"][aria-label="Controles de lectura en voz alta"]){display:none!important}

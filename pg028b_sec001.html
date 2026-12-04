@@ -15,7 +15,7 @@ the current order. Identity lives in title-id above. -->
 <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
 <link href="./assets/fonts.css" rel="stylesheet">
 <link href="./assets/eva-tokens.css" rel="stylesheet">
-<link href="./assets/eva.css?v=2" rel="stylesheet">
+<link href="./assets/eva.css?v=4" rel="stylesheet">
     <style>
       /* Página 28: papel fuera + tarjeta blanca con marco para la actividad */
       body {
@@ -486,7 +486,6 @@ the current order. Identity lives in title-id above. -->
   var status = document.getElementById('pg028b_live');
   var missing = document.getElementById('pg028b_missing');
   var MISSING_TEXT = 'Todavía faltan imágenes por ubicar.';
-  var STORAGE = 'somos_pg028b_state_v1';
   var byId = {};
   cards.forEach(function (c) { byId[c.getAttribute('data-card')] = c; });
   var orderIds = cards.map(function (c) { return c.getAttribute('data-card'); });
@@ -563,13 +562,6 @@ the current order. Identity lives in title-id above. -->
     });
     Object.keys(lists).forEach(function (z) { lists[z].classList.toggle('is-target', !!selected); });
   }
-  function save() {
-    try {
-      var place = {};
-      cards.forEach(function (c) { place[c.getAttribute('data-card')] = placementOf(c); });
-      localStorage.setItem(STORAGE, JSON.stringify({ order: orderIds, place: place, checked: checked }));
-    } catch (e) {}
-  }
   function shuffleOrder() {
     for (var i = orderIds.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -604,7 +596,6 @@ the current order. Identity lives in title-id above. -->
     renderEmpty();
     if (countPlaced() === cards.length) hideMissing();
     setStatus('«' + textOf(card) + '» quedó en ' + zoneLabel(zone) + '.');
-    save();
   }
   function toggleSelect(card) {
     selected = selected === card ? null : card;
@@ -636,7 +627,6 @@ the current order. Identity lives in title-id above. -->
       }
     });
     checked = true;
-    save();
     if (bad === 0) {
       setStatus('¡Muy bien! Ubicaste las ' + cards.length + ' imágenes correctamente.');
     } else {
@@ -655,7 +645,7 @@ the current order. Identity lives in title-id above. -->
     if (!checked) check();
     return allCorrect;
   }
-  function resetActivity() {
+  function resetToStart(announce, focusFirst) {
     hideMissing();
     clearFeedback();
     selected = null;
@@ -663,11 +653,13 @@ the current order. Identity lives in title-id above. -->
     applyOrder();
     renderSelection();
     renderEmpty();
-    setStatus('Actividad reiniciada. Arrastrá las imágenes a PUEDO o NO PUEDO.');
-    save();
-    var first = byId[orderIds[0]];
-    if (first) first.focus();
+    if (announce) setStatus('Actividad reiniciada. Arrastrá las imágenes a PUEDO o NO PUEDO.');
+    if (focusFirst) {
+      var first = byId[orderIds[0]];
+      if (first) first.focus();
+    }
   }
+  function resetActivity() { resetToStart(true, true); }
 
   function zoneAt(x, y) {
     var el = document.elementFromPoint(x, y);
@@ -790,25 +782,10 @@ the current order. Identity lives in title-id above. -->
   });
 
   function load() {
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(STORAGE) || 'null'); } catch (e) {}
-    var validOrder = saved && Array.isArray(saved.order) && saved.order.length === cards.length && saved.order.every(function (id) { return !!byId[id]; });
-    if (validOrder) orderIds = saved.order.slice();
-    else shuffleOrder();
-    applyOrder();
-    if (saved && saved.place && typeof saved.place === 'object') {
-      cards.forEach(function (c) {
-        var z = saved.place[c.getAttribute('data-card')];
-        if (z === 'puedo' || z === 'no') {
-          lists[z].appendChild(c);
-          c.classList.add('is-placed');
-        }
-      });
-    }
-    renderEmpty();
-    renderSelection();
-    if (saved && saved.checked && countPlaced() === cards.length) check();
-    else save();
+    /* La actividad arranca vacía en cada entrada. Se limpia la clave vieja
+       para que una visita anterior no vuelva a restaurar las tarjetas. */
+    try { localStorage.removeItem('somos_pg028b_state_v1'); } catch (e) {}
+    resetToStart(false, false);
   }
 
   function register() {
@@ -820,6 +797,9 @@ the current order. Identity lives in title-id above. -->
   }
 
   load();
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted) resetToStart(true, false);
+  });
   if (!register()) {
     var tries = 0;
     var timer = window.setInterval(function () {
@@ -863,7 +843,7 @@ the current order. Identity lives in title-id above. -->
     </script>
     <script src="./assets/scorm.js"></script>
     <script src="./assets/base.bundle.local.js?v=2"></script>
-    <script src="./assets/eva-ui.js?v=2" defer></script>
+    <script src="./assets/eva-ui.js?v=3" defer></script>
 </body>
 
 </html>
