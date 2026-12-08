@@ -2847,3 +2847,39 @@ body.reflow-book #content div {
    oculto y el adaptador puede montar su barra sin flash. */
 #nav-container [role="group"]{visibility:hidden!important;pointer-events:none!important}
 div:has(> [role="group"][aria-label="Controles de lectura en voz alta"]){display:none!important}
+
+
+/* --- Indice pegado al margen superior y lista de paginas sin el texto de impresion --- */
+/* El panel del indice abre anclado al boton de la barra; se fija arriba a la
+   izquierda, como en la referencia. */
+body.reflow-book div.isolate.z-50:has(.reflow-index-panel){transform:translate(0,0)!important}
+@media (max-width:30rem){
+  body.reflow-book .reflow-index-panel{top:0!important;bottom:auto!important}
+}
+/* Vista de paginas: el titulo solo; se oculta "Imprimir página N". */
+body.reflow-book .reflow-navigation-panel button[aria-label*="Imprimir página"] > span:last-child{display:none!important}
+
+
+/* El indice usa toda la altura disponible hasta la barra inferior. */
+@media (min-width:30.001rem){
+  body.reflow-book .reflow-index-panel > div:first-child{height:calc(100dvh - 5rem)!important}
+}
+@media (max-width:30rem){
+  body.reflow-book .reflow-index-panel{top:0!important;bottom:auto!important;max-height:calc(100dvh - 5rem)!important;border-radius:0 0 1rem 1rem!important;border-top:0!important}
+  body.reflow-book .reflow-index-panel > div:first-child{display:none!important}
+  body.reflow-book .reflow-index-panel > div:nth-child(2){height:calc(100dvh - 5rem)!important}
+}
+
+
+/* Boton de cierre del indice. */
+body.reflow-book .reflow-index-panel > button.eva-index-close{
+  position:absolute!important;top:.7rem!important;right:.7rem!important;left:auto!important;z-index:5!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:2.5rem!important;height:2.5rem!important;padding:0!important;
+  border:1px solid #9dbcb7!important;border-radius:.5rem!important;
+  background:#d9e9e6!important;color:#0f4d4a!important;
+  font-size:1.5rem!important;line-height:1!important;cursor:pointer!important;
+}
+body.reflow-book .reflow-index-panel > button.eva-index-close:hover{background:#cbe2de!important}
+body.reflow-book .reflow-index-panel > button.eva-index-close:focus-visible{outline:3px solid #008078;outline-offset:2px}
+body.reflow-book .reflow-index-panel h4{padding-right:2.6rem!important}

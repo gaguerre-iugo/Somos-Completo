@@ -17,7 +17,7 @@ the current order. Identity lives in title-id above. -->
 <link href="./assets/libs/fontawesome/css/all.min.css" rel="stylesheet">
 <link href="./assets/fonts.css" rel="stylesheet">
 <link href="./assets/eva-tokens.css" rel="stylesheet">
-<link href="./assets/eva.css?v=4" rel="stylesheet">
+<link href="./assets/eva.css?v=8" rel="stylesheet">
     <style>
       /* Página 28: papel fuera + tarjeta blanca con marco para la actividad */
       body {
@@ -55,7 +55,7 @@ the current order. Identity lives in title-id above. -->
     --pg-green-soft: #eef6ef;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 28px 18px 160px;
+    padding: 28px clamp(18px, 4vw, 40px) 160px;
     color: var(--pg-ink);
     font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
   }
@@ -845,7 +845,7 @@ the current order. Identity lives in title-id above. -->
     </script>
     <script src="./assets/scorm.js"></script>
     <script src="./assets/base.bundle.local.js?v=2"></script>
-    <script src="./assets/eva-ui.js?v=8" defer></script>
+    <script src="./assets/eva-ui.js?v=10" defer></script>
 </body>
 
 </html>

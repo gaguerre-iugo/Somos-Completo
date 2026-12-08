@@ -360,12 +360,21 @@
   var FONT_SIZES = [16, 17.5, 19, 20.5];
   var FONT_LABELS = ["Normal", "Grande", "Extra grande", "Máximo"];
   var FONT_KEYS = ["normal", "large", "xlarge", "xxlarge"];
+  /* El libro es de maquetación fija: además de la interfaz, se agranda la hoja
+     completa. Las páginas con auto-ajuste leen --adt-page-zoom y habilitan el
+     desplazamiento cuando la hoja ya no entra en la ventana. */
+  var PAGE_ZOOMS = [1, 1.06, 1.12, 1.18];
 
   function applyFontSize(step) {
     step = Math.max(0, Math.min(FONT_SIZES.length - 1, Number(step) || 0));
     document.documentElement.style.fontSize = FONT_SIZES[step] + "px";
+    document.documentElement.style.setProperty("--adt-page-zoom", String(PAGE_ZOOMS[step]));
     document.body.dataset.reflowFontSize = FONT_KEYS[step];
     try { localStorage.setItem("evaFontSize", String(step)); } catch (_e) {}
+    try { window.dispatchEvent(new Event("resize")); } catch (_e) {}
+    window.setTimeout(function () {
+      try { window.dispatchEvent(new Event("resize")); } catch (_e) {}
+    }, 180);
   }
 
   function storedFontSize() {
@@ -499,6 +508,23 @@
         var tabs = dlg.querySelectorAll('[role="tab"]');
         if (tabs[0] && /^Índice\s*$/i.test((tabs[0].textContent || "").trim())) tabs[0].textContent = "Capítulos";
         if (tabs[1] && /Lista de páginas/i.test(tabs[1].textContent || "")) tabs[1].textContent = "Vista de páginas";
+        /* El panel nativo no trae botón de cierre: se agrega la X del kit. */
+        if (!dlg.querySelector(".eva-index-close")) {
+          var closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "eva-index-close";
+          closeBtn.setAttribute("aria-label", "Cerrar índice");
+          closeBtn.textContent = "×";
+          closeBtn.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            closeNativeDialog();
+            try { localStorage.removeItem("dockMenuValue"); } catch (_e) {}
+            var trigger = document.getElementById("reflow-index");
+            if (trigger) trigger.setAttribute("aria-expanded", "false");
+          });
+          dlg.appendChild(closeBtn);
+        }
       }
     }
   }
