@@ -24,10 +24,6 @@
         "href": "pg006_sec001.html"
       },
       {
-        "sectionId": "qz005",
-        "href": "qz005.html"
-      },
-      {
         "sectionId": "pg007_sec001",
         "href": "pg007_sec001.html"
       },
@@ -36,16 +32,8 @@
         "href": "pg008_sec001.html"
       },
       {
-        "sectionId": "qz001",
-        "href": "qz001.html"
-      },
-      {
         "sectionId": "pg009_sec001",
         "href": "pg009_sec001.html"
-      },
-      {
-        "sectionId": "qz006",
-        "href": "qz006.html"
       },
       {
         "sectionId": "pg010_sec001",
@@ -261,17 +249,6 @@
         "pg006_p024",
         "pg006_p015"
       ],
-      "qz005.html": [
-        "qz005",
-        "qz005_eyebrow",
-        "qz005_que",
-        "qz005_o0",
-        "qz005_o1",
-        "qz005_o2",
-        "qz005_check",
-        "qz005_fb_ok",
-        "qz005_fb_retry"
-      ],
       "pg007_sec001.html": [
         "pg007_im001",
         "pg007_im007",
@@ -312,17 +289,6 @@
         "pg008_p019",
         "pg008_p020"
       ],
-      "qz001.html": [
-        "qz001",
-        "qz001_eyebrow",
-        "qz001_que",
-        "qz001_o0",
-        "qz001_o1",
-        "qz001_o2",
-        "qz001_check",
-        "qz001_fb_ok",
-        "qz001_fb_retry"
-      ],
       "pg009_sec001.html": [
         "pg009_im001",
         "pg009_p000",
@@ -347,17 +313,6 @@
         "pg009_im005",
         "pg009_im006",
         "pg009_im007"
-      ],
-      "qz006.html": [
-        "qz006",
-        "qz006_eyebrow",
-        "qz006_que",
-        "qz006_o0",
-        "qz006_o1",
-        "qz006_o2",
-        "qz006_check",
-        "qz006_fb_ok",
-        "qz006_fb_retry"
       ],
       "pg010_sec001.html": [
         "pg010_im009",
@@ -880,21 +835,6 @@
       ]
     },
     "activities": [
-      {
-        "sectionId": "qz005",
-        "href": "qz005.html",
-        "type": "activity_multiple_choice"
-      },
-      {
-        "sectionId": "qz001",
-        "href": "qz001.html",
-        "type": "activity_multiple_choice"
-      },
-      {
-        "sectionId": "qz006",
-        "href": "qz006.html",
-        "type": "activity_multiple_choice"
-      },
       {
         "sectionId": "qz010",
         "href": "qz010.html",
