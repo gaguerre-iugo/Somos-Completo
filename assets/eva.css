@@ -2825,20 +2825,21 @@ body.reflow-book #content div {
 /* pg010: normalización de las tarjetas (#web, #internet, #entorno).
    Fija posición y ancho del texto para que quede dentro del beige incluso
    si el navegador carga una copia antigua del HTML (left 74/236/390). */
-#content [data-id="pg010_p005"] { left: 290px !important; top: 474px !important; width: 100.41px !important; height: 15px !important; line-height: 10px !important; }
-#content [data-id="pg010_p006"] { left: 290px !important; top: 490px !important; width: 180px !important; height: 58px !important; line-height: 10px !important; }
-#content [data-id="pg010_p010"] { left: 469.09px !important; top: 258px !important; width: 40.64px !important; height: 15px !important; line-height: 10px !important; }
-#content [data-id="pg010_p011"] { left: 469.09px !important; top: 277px !important; width: 180px !important; height: 46px !important; line-height: 10px !important; }
-#content [data-id="pg010_p014"] { left: 96.35px !important; top: 327px !important; width: 59.77px !important; height: 15px !important; line-height: 10px !important; }
-#content [data-id="pg010_p015"] { left: 96.35px !important; top: 347px !important; width: 174px !important; height: 44px !important; line-height: 10px !important; }
+#content [data-id="pg010_p005"] { left: 279.14px !important; top: 460px !important; width: 150px !important; height: 19px !important; line-height: 15.08px !important; }
+#content [data-id="pg010_p006"] { left: 279.14px !important; top: 479px !important; width: 200px !important; height: 90px !important; line-height: 13px !important; }
+#content [data-id="pg010_p010"] { left: 467.5px !important; top: 258px !important; width: 60px !important; height: 17px !important; line-height: 15.08px !important; }
+#content [data-id="pg010_p011"] { left: 467.5px !important; top: 277px !important; width: 210px !important; height: 61px !important; line-height: 13px !important; }
+#content [data-id="pg010_p014"] { left: 87.83px !important; top: 316px !important; width: 110px !important; height: 19px !important; line-height: 15.08px !important; }
+#content [data-id="pg010_p015"] { left: 87.83px !important; top: 336px !important; width: 200px !important; height: 61px !important; line-height: 13px !important; }
 #content [data-id="pg010_p006"] span,
 #content [data-id="pg010_p011"] span,
-#content [data-id="pg010_p015"] span { font-size: 9px !important; }
+#content [data-id="pg010_p015"] span { font-size: 13px !important; }
 
 /* pg010: posición/tamaño de las tarjetas para conservar los márgenes
    aunque el navegador cargue una copia antigua del HTML. */
-#content [data-id="pg010_im011"] { left: 72.83px !important; top: 314.27px !important; width: 210.30px !important; height: 78.2px !important; }
-#content [data-id="pg010_im012"] { left: 266.64px !important; top: 453.81px !important; width: 225.02px !important; height: 100.39px !important; }
+#content [data-id="pg010_im010"] { left: 450px !important; top: 246px !important; width: 245px !important; height: 94px !important; }
+#content [data-id="pg010_im011"] { left: 72.83px !important; top: 303px !important; width: 230px !important; height: 96px !important; }
+#content [data-id="pg010_im012"] { left: 266.64px !important; top: 449px !important; width: 225px !important; height: 122px !important; }
 
 /* EVA-ADAPTER: ocultar el dock nativo desde el primer pintado.
    Si estas reglas viven solo en el <style> que inyecta eva-ui.js, el dock
