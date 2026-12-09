@@ -72,16 +72,8 @@
         "href": "pg016_sec001.html"
       },
       {
-        "sectionId": "qz008",
-        "href": "qz008.html"
-      },
-      {
         "sectionId": "pg017_sec001",
         "href": "pg017_sec001.html"
-      },
-      {
-        "sectionId": "qz003",
-        "href": "qz003.html"
       },
       {
         "sectionId": "pg018019_sec001",
@@ -493,31 +485,9 @@
         "pg016_im002",
         "pg016_p034"
       ],
-      "qz008.html": [
-        "qz008",
-        "qz008_eyebrow",
-        "qz008_que",
-        "qz008_o0",
-        "qz008_o1",
-        "qz008_o2",
-        "qz008_check",
-        "qz008_fb_ok",
-        "qz008_fb_retry"
-      ],
       "pg017_sec001.html": [
         "pg017_im001",
         "pg017_p000"
-      ],
-      "qz003.html": [
-        "qz003",
-        "qz003_eyebrow",
-        "qz003_que",
-        "qz003_o0",
-        "qz003_o1",
-        "qz003_o2",
-        "qz003_check",
-        "qz003_fb_ok",
-        "qz003_fb_retry"
       ],
       "pg018019_sec001.html": [
         "pg018019_im001",
@@ -836,16 +806,6 @@
         "sectionId": "pg014b_sec001",
         "href": "pg014b_sec001.html",
         "type": "activity_custom_drag_categories"
-      },
-      {
-        "sectionId": "qz008",
-        "href": "qz008.html",
-        "type": "activity_multiple_choice"
-      },
-      {
-        "sectionId": "qz003",
-        "href": "qz003.html",
-        "type": "activity_multiple_choice"
       },
       {
         "sectionId": "pg028b_sec001",
