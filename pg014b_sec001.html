@@ -504,32 +504,32 @@
           <p class="pg-section-label">Dispositivos</p>
           <div class="pg-devices" role="group" aria-label="Dispositivos para arrastrar">
             <button type="button" class="pg-device" data-device="celular" aria-pressed="false" aria-describedby="pg014b_help">
-              <img src="images/pg014b_im001.svg" alt="Ilustración de un celular." data-id="pg014b_im001" draggable="false">
+              <img src="images/pg014b_im001.jpg" alt="Celular con una aplicación de libros abierta." data-id="pg014b_im001" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev001">Celular</span>
 </button>
             <button type="button" class="pg-device" data-device="computadora" aria-pressed="false" aria-describedby="pg014b_help">
-              <img src="images/pg014b_im002.svg" alt="Ilustración de una computadora portátil." data-id="pg014b_im002" draggable="false">
+              <img src="images/pg014b_im002.png" alt="Computadora portátil." data-id="pg014b_im002" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev002">Computadora</span>
 </button>
             <button type="button" class="pg-device" data-device="tablet" aria-pressed="false" aria-describedby="pg014b_help">
-              <img src="images/pg014b_im003.svg" alt="Ilustración de una tablet con lápiz digital." data-id="pg014b_im003" draggable="false">
+              <img src="images/pg014b_im003.jpg" alt="Tablet con una pantalla verde y una barra de aplicaciones." data-id="pg014b_im003" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev003">Tablet</span>
 </button>
             <button type="button" class="pg-device" data-device="consola" aria-pressed="false" aria-describedby="pg014b_help">
-              <img src="images/pg014b_im004.svg" alt="Ilustración de un control de videojuegos." data-id="pg014b_im004" draggable="false">
+              <img src="images/pg014b_im004.jpg" alt="Control de videojuegos verde." data-id="pg014b_im004" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev004">Consola</span>
 </button>
             <button type="button" class="pg-device" data-device="televisor" aria-pressed="false" aria-describedby="pg014b_help">
-              <img src="images/pg014b_im005.svg" alt="Ilustración de un televisor inteligente." data-id="pg014b_im005" draggable="false">
+              <img src="images/pg014b_im005.jpg" alt="Televisor con dos personas en la pantalla y una nena mirando." data-id="pg014b_im005" draggable="false">
               <span class="pg-device-name" data-id="pg014b_dev005">Televisor inteligente</span>
 </button>
-            <button type="button" class="pg-device" data-device="reloj" aria-pressed="false" aria-describedby="pg014b_help">
-              <img src="images/pg014b_im006.svg" alt="Ilustración de un reloj inteligente." data-id="pg014b_im006" draggable="false">
-              <span class="pg-device-name" data-id="pg014b_dev006">Reloj inteligente</span>
+            <button type="button" class="pg-device" data-device="robot" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im006.jpg" alt="Robot de juguete con ruedas y una bandera verde." data-id="pg014b_im006" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev006">Robot</span>
 </button>
-            <button type="button" class="pg-device" data-device="parlante" aria-pressed="false" aria-describedby="pg014b_help">
-              <img src="images/pg014b_im007.svg" alt="Ilustración de un parlante inteligente." data-id="pg014b_im007" draggable="false">
-              <span class="pg-device-name" data-id="pg014b_dev007">Parlante inteligente</span>
+            <button type="button" class="pg-device" data-device="auriculares" aria-pressed="false" aria-describedby="pg014b_help">
+              <img src="images/pg014b_im007.png" alt="Auriculares con notas musicales." data-id="pg014b_im007" draggable="false">
+              <span class="pg-device-name" data-id="pg014b_dev007">Auriculares</span>
 </button>
           </div>
           <p id="pg014b_help" class="sr-only">Arrastrá el dispositivo con el mouse o el dedo, o seleccionalo y después elegí una categoría. Podés ubicarlo en más de una categoría.</p>
@@ -589,7 +589,7 @@
           if (!section || section.dataset.pg014bReady === '1') return;
           section.dataset.pg014bReady = '1';
 
-          var DEVICE_IDS = ['celular', 'computadora', 'tablet', 'consola', 'televisor', 'reloj', 'parlante'];
+          var DEVICE_IDS = ['celular', 'computadora', 'tablet', 'consola', 'televisor', 'robot', 'auriculares'];
           var CATEGORY_IDS = ['comunicar', 'jugar', 'aprender', 'crear', 'mirar', 'buscar'];
           var STORAGE_KEY = 'somos_pg014b_state_v1';
           var deviceCards = Array.prototype.slice.call(section.querySelectorAll('[data-device]'));
