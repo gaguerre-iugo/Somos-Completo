@@ -2884,3 +2884,7 @@ body.reflow-book .reflow-index-panel > button.eva-index-close{
 body.reflow-book .reflow-index-panel > button.eva-index-close:hover{background:#cbe2de!important}
 body.reflow-book .reflow-index-panel > button.eva-index-close:focus-visible{outline:3px solid #008078;outline-offset:2px}
 body.reflow-book .reflow-index-panel h4{padding-right:2.6rem!important}
+
+
+/* Ocultar el dock propio de las actividades custom: la pagina trae sus botones. */
+#nav-container > div[aria-label="dock-label"]:not([role="group"]){display:none!important}
