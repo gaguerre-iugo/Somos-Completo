@@ -54,35 +54,286 @@
       /* Las ilustraciones se imprimen sobre la tarjeta para no tapar el marco */
       #content img[data-id="pg032033_im001"], #content img[data-id="pg032033_im002"] { mix-blend-mode: multiply; }
     </style>
+    <style>
+      /* Actividad: unir derechos con responsabilidades */
+      .pg032033-banner{position:absolute;left:30px;top:34px;width:300px;height:40px;background:#cf7b7d;border-radius:12px;z-index:1}
+      .pg032033-inst{position:absolute;left:30px;top:92px;width:880px;margin:0;font-family:Quicksand,serif;font-size:16.5px;line-height:1.25;color:#333333;z-index:2}
+      .pg032033-col-title{position:absolute;top:124px;margin:0;font-family:Quicksand,serif;font-size:14px;font-weight:700;color:#b85f61;letter-spacing:.03em;z-index:2}
+      .pg032033-col{position:absolute;top:150px;width:380px;display:flex;flex-direction:column;gap:6px;z-index:3}
+      .pg032033-item{position:relative;display:flex;align-items:flex-start;gap:7px;width:100%;margin:0;padding:5px 7px;box-sizing:border-box;border:1.5px solid #e5d5c9;border-radius:10px;background:#fffdfa;box-shadow:0 1px 0 rgba(120,70,65,.06);font-family:Quicksand,serif;font-size:12px;line-height:1.2;color:#333333;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+      .pg032033-item:hover{border-color:#d99a9a;background:#fffaf8}
+      .pg032033-item:focus-visible{outline:2px solid #008078;outline-offset:2px}
+      .pg032033-item.is-selected{border-color:#c97072;background:#fdf0ef;box-shadow:0 0 0 2px rgba(201,112,114,.18)}
+      .pg032033-item.is-correct{border-color:#4f7a5a;background:#eef6ef}
+      .pg032033-item.is-wrong{border-color:#b83b3b;background:#fdeeee}
+      .pg032033-num{flex:0 0 19px;width:19px;height:19px;border-radius:50%;background:#faeceb;color:#b85f61;font-family:Quicksand,serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+      .pg032033-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;border:1.5px solid #d99a9a;margin-top:5px}
+      .pg032033-text{display:block;min-width:0;overflow-wrap:anywhere}
+      .pg032033-send{position:absolute;left:405px;top:458px;width:130px;height:36px;z-index:4;border:2px solid #c97072;border-radius:10px;background:#c97072;color:#fff;font-family:Quicksand,serif;font-size:14px;font-weight:700;cursor:pointer;padding:0;box-shadow:0 2px 0 rgba(120,70,65,.18)}
+      .pg032033-send:hover{background:#b85f61;border-color:#b85f61}
+      .pg032033-send:focus-visible{outline:2px solid #008078;outline-offset:2px}
+      .pg032033-feedback{position:absolute;left:30px;top:510px;width:880px;margin:0;box-sizing:border-box;font-family:Quicksand,serif;font-size:12.5px;line-height:1.25;color:#333333;z-index:4}
+      .pg032033-feedback:not(:empty){padding:8px 12px;border-radius:12px;background:#fffdf8;box-shadow:0 2px 8px rgba(90,60,50,.07);border-left:5px solid #d99a9a}
+      .pg032033-feedback.is-ok{border-left-color:#4f7a5a;color:#3f5f47}
+      .pg032033-feedback.is-bad{border-left-color:#c97072;color:#8a4c4e}
+      .pg032033-lines{position:absolute;top:0;left:0;width:1191px;height:595px;pointer-events:none;overflow:visible;z-index:2}
+    </style>
 </head>
 
 <body style="margin:0;overflow:hidden;width:100%;height:100%">
     <main>
-      <h1 class="sr-only" id="page-heading">Somos ciudadanos digitales</h1>
-      <div id="content" data-section-id="pg032033_sec001" data-fl-reference-width="1191" style="position:relative;width:1191px;height:595px;margin:0 auto;overflow:hidden">
-  <svg class="pg032033-lines" aria-hidden="true" focusable="false" viewBox="0 0 1191 595" style="position:absolute;top:0;left:0;width:1191px;height:595px;pointer-events:none;overflow:visible">
-    <g fill="none" stroke="#1b1b1b" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1.5 4.5">
-      <path d="M830 45 L760 25 L705 25"/>
-      <path d="M950 45 L1080 25 L1140 25"/>
-      <path d="M760 120 L700 120 L680 100"/>
-      <path d="M1028 120 L1100 120 L1140 140"/>
-      <path d="M760 230 L710 230 L680 210"/>
-      <path d="M1028 230 L1100 230 L1140 250"/>
-      <path d="M800 430 L720 430 L690 450"/>
-      <path d="M990 430 L1090 430 L1140 450"/>
-      <path d="M850 570 L800 585 L760 585"/>
-      <path d="M940 570 L990 585 L1040 585"/>
-    </g>
-  </svg>
+      <h1 class="sr-only" id="page-heading">Ahora es tu turno: uní cada derecho con su responsabilidad</h1>
+      <section id="content" data-section-id="pg032033_sec001" data-section-type="activity_custom_matching" aria-labelledby="pg032033_title" aria-describedby="pg032033_instructions" data-fl-reference-width="1191" style="position:relative;width:1191px;height:595px;margin:0 auto;overflow:hidden">
+  <div class="pg032033-banner" aria-hidden="true"></div>
+  <p id="pg032033_title" data-id="pg032033_t01" style="position:absolute;left:30px;top:34px;width:300px;height:40px;margin:0;line-height:40px;text-align:center;font-family:Quicksand,serif;font-size:21px;font-weight:700;color:#111111;z-index:2"><span style="font-family:Quicksand,Merriweather,serif;font-size:21px;font-weight:700;color:#111111">Ahora es tu turno</span></p>
+  <p id="pg032033_instructions" class="pg032033-inst" data-id="pg032033_instructions">Uní cada derecho con la responsabilidad que le corresponde.</p>
 
-  <div style="position:absolute;left:100px;top:154px;width:450px;height:56px;background:#cf7b7d;border-radius:14px"></div>
-  <p data-id="pg032033_t01" data-segments="[{&quot;text&quot;:&quot;AHORA ES TU TURNO&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;30px&quot;,&quot;color&quot;:&quot;#111111&quot;,&quot;font-weight&quot;:&quot;bold&quot;}}]" style="position:absolute;left:110px;top:158px;width:430px;height:48px;margin:0;line-height:44px;text-align:center"><span style="font-family:Quicksand,Merriweather,serif;font-size:30px;color:#111111;font-weight:bold">AHORA ES TU TURNO</span></p>
-  <p data-id="pg032033_t02" data-segments="[{&quot;text&quot;:&quot;DERECHOS Y DEBERES&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;40px&quot;,&quot;color&quot;:&quot;#111111&quot;,&quot;font-weight&quot;:&quot;bold&quot;}}]" style="position:absolute;left:100px;top:248px;width:560px;margin:0;line-height:44px"><span style="font-family:Quicksand,Merriweather,serif;font-size:40px;color:#111111;font-weight:bold">DERECHOS Y DEBERES</span></p>
-  <p data-id="pg032033_t03" data-segments="[{&quot;text&quot;:&quot;en el entorno digital&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;34px&quot;,&quot;color&quot;:&quot;#111111&quot;}}]" style="position:absolute;left:100px;top:300px;width:560px;margin:0;line-height:38px"><span style="font-family:Quicksand,Merriweather,serif;font-size:34px;color:#111111">en el entorno digital</span></p>
-  <img src="images/pg032033_im001.jpg" alt="Niña de pelo corto y pecas, con las manos en la cintura y una camisa con botones y dos bolsillos." data-id="pg032033_im001" style="position:absolute;top:10px;left:760px;width:268px;height:275px">
-  <img src="images/pg032033_im002.jpg" alt="Piernas de una niña con pantalones anchos, medias y zapatos." data-id="pg032033_im002" style="position:absolute;top:284px;left:760px;width:268px;height:299px">
-  <script src="./assets/auto-fit.js"></script>
-</div>
+  <img src="images/pg032033_im001.jpg" alt="Niña de pelo corto y pecas, con las manos en la cintura y una camisa con botones y dos bolsillos." data-id="pg032033_im001" style="position:absolute;top:130px;left:960px;width:200px;height:205px">
+  <img src="images/pg032033_im002.jpg" alt="Piernas de una niña con pantalones anchos, medias y zapatos." data-id="pg032033_im002" style="position:absolute;top:335px;left:960px;width:200px;height:223px">
+
+  <p class="pg032033-col-title" data-id="pg032033_col1" style="left:30px">Mis derechos</p>
+  <div id="pg032033_left" class="pg032033-col" style="left:30px">
+      <button type="button" class="pg032033-item pg032033-item-left" data-side="right" data-key="d1" aria-pressed="false" aria-label="Derecho 1: Poder conectarme a Internet y usar dispositivos digitales.">
+        <span class="pg032033-num" aria-hidden="true">1</span>
+        <span class="pg032033-text" data-id="pg032033_d1">Poder conectarme a Internet y usar dispositivos digitales.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-left" data-side="right" data-key="d2" aria-pressed="false" aria-label="Derecho 2: Aprender a usar Internet y las tecnologías.">
+        <span class="pg032033-num" aria-hidden="true">2</span>
+        <span class="pg032033-text" data-id="pg032033_d2">Aprender a usar Internet y las tecnologías.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-left" data-side="right" data-key="d3" aria-pressed="false" aria-label="Derecho 3: Que respeten mi privacidad.">
+        <span class="pg032033-num" aria-hidden="true">3</span>
+        <span class="pg032033-text" data-id="pg032033_d3">Que respeten mi privacidad.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-left" data-side="right" data-key="d4" aria-pressed="false" aria-label="Derecho 4: Estar protegido/a de la violencia en Internet.">
+        <span class="pg032033-num" aria-hidden="true">4</span>
+        <span class="pg032033-text" data-id="pg032033_d4">Estar protegido/a de la violencia en Internet.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-left" data-side="right" data-key="d5" aria-pressed="false" aria-label="Derecho 5: Poder expresarme y compartir mis ideas.">
+        <span class="pg032033-num" aria-hidden="true">5</span>
+        <span class="pg032033-text" data-id="pg032033_d5">Poder expresarme y compartir mis ideas.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-left" data-side="right" data-key="d6" aria-pressed="false" aria-label="Derecho 6: Buscar información y aprender cosas nuevas.">
+        <span class="pg032033-num" aria-hidden="true">6</span>
+        <span class="pg032033-text" data-id="pg032033_d6">Buscar información y aprender cosas nuevas.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-left" data-side="right" data-key="d7" aria-pressed="false" aria-label="Derecho 7: Ser escuchado/a y participar.">
+        <span class="pg032033-num" aria-hidden="true">7</span>
+        <span class="pg032033-text" data-id="pg032033_d7">Ser escuchado/a y participar.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-left" data-side="right" data-key="d8" aria-pressed="false" aria-label="Derecho 8: Tener tiempo para jugar, descansar y cuidar mi salud.">
+        <span class="pg032033-num" aria-hidden="true">8</span>
+        <span class="pg032033-text" data-id="pg032033_d8">Tener tiempo para jugar, descansar y cuidar mi salud.</span>
+      </button>
+  </div>
+
+  <p class="pg032033-col-title" data-id="pg032033_col2" style="left:530px">Mis responsabilidades</p>
+  <div id="pg032033_right" class="pg032033-col" style="left:530px">
+      <button type="button" class="pg032033-item pg032033-item-resp" data-side="resp" data-key="r5" aria-label="Responsabilidad: Expresar mis ideas sin lastimar a otras personas.">
+        <span class="pg032033-dot" aria-hidden="true"></span>
+        <span class="pg032033-text" data-id="pg032033_r5">Expresar mis ideas sin lastimar a otras personas.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-resp" data-side="resp" data-key="r1" aria-label="Responsabilidad: Usar Internet y los dispositivos de manera responsable.">
+        <span class="pg032033-dot" aria-hidden="true"></span>
+        <span class="pg032033-text" data-id="pg032033_r1">Usar Internet y los dispositivos de manera responsable.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-resp" data-side="resp" data-key="r7" aria-label="Responsabilidad: Escuchar y respetar las opiniones de los demás.">
+        <span class="pg032033-dot" aria-hidden="true"></span>
+        <span class="pg032033-text" data-id="pg032033_r7">Escuchar y respetar las opiniones de los demás.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-resp" data-side="resp" data-key="r3" aria-label="Responsabilidad: Respetar la privacidad de los demás.">
+        <span class="pg032033-dot" aria-hidden="true"></span>
+        <span class="pg032033-text" data-id="pg032033_r3">Respetar la privacidad de los demás.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-resp" data-side="resp" data-key="r8" aria-label="Responsabilidad: Organizar mi tiempo para jugar, descansar y hacer otras actividades.">
+        <span class="pg032033-dot" aria-hidden="true"></span>
+        <span class="pg032033-text" data-id="pg032033_r8">Organizar mi tiempo para jugar, descansar y hacer otras actividades.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-resp" data-side="resp" data-key="r2" aria-label="Responsabilidad: Aprender a navegar con cuidado y pedir ayuda cuando la necesito.">
+        <span class="pg032033-dot" aria-hidden="true"></span>
+        <span class="pg032033-text" data-id="pg032033_r2">Aprender a navegar con cuidado y pedir ayuda cuando la necesito.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-resp" data-side="resp" data-key="r4" aria-label="Responsabilidad: Tratar bien a los demás y no participar en situaciones de violencia.">
+        <span class="pg032033-dot" aria-hidden="true"></span>
+        <span class="pg032033-text" data-id="pg032033_r4">Tratar bien a los demás y no participar en situaciones de violencia.</span>
+      </button>
+      <button type="button" class="pg032033-item pg032033-item-resp" data-side="resp" data-key="r6" aria-label="Responsabilidad: Buscar información confiable y pensar antes de compartirla.">
+        <span class="pg032033-dot" aria-hidden="true"></span>
+        <span class="pg032033-text" data-id="pg032033_r6">Buscar información confiable y pensar antes de compartirla.</span>
+      </button>
+  </div>
+
+  <button type="button" id="pg032033_send" class="pg032033-send" data-id="pg032033_send">Enviar</button>
+  <p id="pg032033_feedback" class="pg032033-feedback" role="status" aria-live="polite"></p>
+  <svg id="pg032033_match_svg" class="pg032033-lines" aria-hidden="true" focusable="false" viewBox="0 0 1191 595" style="position:absolute;top:0;left:0;width:1191px;height:595px;pointer-events:none;overflow:visible"></svg>
+
+  <script>
+    (function () {
+      var section = document.getElementById('content');
+      if (!section || section.dataset.pg032033Ready === '1') return;
+      section.dataset.pg032033Ready = '1';
+      var leftCol = document.getElementById('pg032033_left');
+      var rightCol = document.getElementById('pg032033_right');
+      var svg = document.getElementById('pg032033_match_svg');
+      var feedback = document.getElementById('pg032033_feedback');
+      var send = document.getElementById('pg032033_send');
+      var leftButtons = {}, rightButtons = {};
+      Array.prototype.slice.call(section.querySelectorAll('.pg032033-item')).forEach(function (btn) {
+        var key = btn.getAttribute('data-key');
+        if (btn.getAttribute('data-side') === 'right') leftButtons[key] = btn; else rightButtons[key] = btn;
+      });
+      var PAIRS = {d1:'r1',d2:'r2',d3:'r3',d4:'r4',d5:'r5',d6:'r6',d7:'r7',d8:'r8'};
+      var COLORS = {d1:'#c97072',d2:'#4f7a5a',d3:'#8b6aa8',d4:'#d99a4e',d5:'#6a8fb5',d6:'#b56576',d7:'#3f8f8a',d8:'#7a8b3f'};
+      var pairByLeft = {}, stateColors = null, selectedLeft = null;
+
+      function nOf(key) { return parseInt(String(key).replace('d',''),10); }
+      function setFeedback(html, kind) {
+        feedback.innerHTML = html || '';
+        feedback.className = 'pg032033-feedback' + (kind ? ' ' + kind : '');
+      }
+      function clearValidation() {
+        Array.prototype.slice.call(section.querySelectorAll('.pg032033-item')).forEach(function (b) { b.classList.remove('is-correct','is-wrong'); });
+        stateColors = null;
+        if (feedback.classList.contains('is-ok') || feedback.classList.contains('is-bad')) setFeedback('', '');
+      }
+      function ownerOf(rKey) {
+        for (var d in pairByLeft) if (pairByLeft[d] === rKey) return d;
+        return null;
+      }
+      function renderSelection() {
+        Object.keys(leftButtons).forEach(function (d) {
+          var on = d === selectedLeft;
+          leftButtons[d].classList.toggle('is-selected', on);
+          leftButtons[d].setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      function draw() {
+        var c = document.getElementById('content');
+        var cr = c.getBoundingClientRect();
+        var scale = cr.width / 1191;
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        Object.keys(pairByLeft).forEach(function (d) {
+          var left = leftButtons[d], right = rightButtons[pairByLeft[d]];
+          if (!left || !right) return;
+          var lr = left.getBoundingClientRect(), rr = right.getBoundingClientRect();
+          var x1 = (lr.right - cr.left) / scale + 3;
+          var y1 = (lr.top + lr.height / 2 - cr.top) / scale;
+          var x2 = (rr.left - cr.left) / scale - 3;
+          var y2 = (rr.top + rr.height / 2 - cr.top) / scale;
+          var color = stateColors ? (stateColors[d] || COLORS[d]) : COLORS[d];
+          var mid = (x1 + x2) / 2;
+          var path = document.createElementNS('http://www.w3.org/2000/svg','path');
+          path.setAttribute('d','M'+x1+' '+y1+' C'+mid+' '+y1+', '+mid+' '+y2+', '+x2+' '+y2);
+          path.setAttribute('stroke',color);
+          path.setAttribute('stroke-width','2');
+          path.setAttribute('fill','none');
+          path.setAttribute('stroke-linecap','round');
+          svg.appendChild(path);
+          [[x1,y1],[x2,y2]].forEach(function (p) {
+            var dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+            dot.setAttribute('cx',p[0]); dot.setAttribute('cy',p[1]); dot.setAttribute('r','3');
+            dot.setAttribute('fill',color); svg.appendChild(dot);
+          });
+        });
+      }
+      function pair(leftKey, rightKey) {
+        clearValidation();
+        var oldD = ownerOf(rightKey);
+        if (oldD && oldD !== leftKey) delete pairByLeft[oldD];
+        pairByLeft[leftKey] = rightKey;
+        selectedLeft = null;
+        renderSelection();
+        draw();
+        setFeedback('Uniste el derecho ' + nOf(leftKey) + ' con una responsabilidad.', '');
+      }
+      function selectLeft(key) {
+        if (selectedLeft === key) {
+          selectedLeft = null;
+          renderSelection();
+          setFeedback('Selección cancelada.', '');
+          return;
+        }
+        selectedLeft = key;
+        renderSelection();
+        setFeedback('Elegiste el derecho ' + nOf(key) + '. Ahora tocá la responsabilidad que le corresponde.', '');
+      }
+      Array.prototype.slice.call(leftCol.querySelectorAll('.pg032033-item')).forEach(function (btn) {
+        btn.addEventListener('click', function () { selectLeft(btn.getAttribute('data-key')); });
+      });
+      Array.prototype.slice.call(rightCol.querySelectorAll('.pg032033-item')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var r = btn.getAttribute('data-key');
+          if (!selectedLeft) {
+            var d = ownerOf(r);
+            if (d) {
+              clearValidation();
+              delete pairByLeft[d];
+              renderSelection();
+              draw();
+              setFeedback('Deshiciste esa unión. Elegí otro derecho y su responsabilidad.', '');
+            } else {
+              setFeedback('Primero elegí un derecho de la columna izquierda.', '');
+            }
+            return;
+          }
+          pair(selectedLeft, r);
+        });
+      });
+      function validate() {
+        clearValidation();
+        var all = true, matched = 0;
+        stateColors = {};
+        Object.keys(PAIRS).forEach(function (d) {
+          var r = pairByLeft[d];
+          var left = leftButtons[d];
+          if (!left) return;
+          if (!r) { all = false; return; }
+          matched++;
+          var ok = r === PAIRS[d];
+          stateColors[d] = ok ? '#4f7a5a' : '#b83b3b';
+          left.classList.add(ok ? 'is-correct' : 'is-wrong');
+          if (rightButtons[r]) rightButtons[r].classList.add(ok ? 'is-correct' : 'is-wrong');
+          if (!ok) all = false;
+        });
+        draw();
+        if (all) {
+          setFeedback('<strong>¡Muy bien!</strong> Todos tenemos derechos en Internet y también responsabilidades. Cuando respetamos los derechos de los demás, ayudamos a que Internet sea un espacio mejor para todos.', 'is-ok');
+          return true;
+        }
+        setFeedback('<strong>¡Volvé a intentarlo!</strong><br>¡No te preocupes! Pensá qué responsabilidad ayuda a cuidar ese derecho. Leé nuevamente las frases y probá otra vez.', 'is-bad');
+        return false;
+      }
+      function reset() {
+        pairByLeft = {};
+        selectedLeft = null;
+        stateColors = null;
+        Array.prototype.slice.call(section.querySelectorAll('.pg032033-item')).forEach(function (b) { b.classList.remove('is-selected','is-correct','is-wrong'); b.setAttribute('aria-pressed','false'); });
+        renderSelection();
+        draw();
+        setFeedback('', '');
+      }
+      send.addEventListener('click', validate);
+      window.addEventListener('resize', draw);
+      window.addEventListener('load', draw);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw).catch(function () {});
+      function register() {
+        if (typeof window.adtRegisterCustomActivity === 'function' && section.isConnected) {
+          window.adtRegisterCustomActivity(section, { validate: validate, reset: reset });
+          return true;
+        }
+        return false;
+      }
+      if (!register()) {
+        var tries = 0;
+        var timer = window.setInterval(function () {
+          tries += 1;
+          if (register() || tries > 120 || !section.isConnected) window.clearInterval(timer);
+        }, 100);
+      }
+    })();
+  </script>
+<script src="./assets/auto-fit.js"></script>
+</section>
     </main>
     <script>
       (function () {
