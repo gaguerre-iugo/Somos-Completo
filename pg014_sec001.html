@@ -74,7 +74,6 @@
 </head>
 
 <body style="margin:0;overflow:hidden;width:100%;height:100%">
-  <canvas id="pg014_confetti" aria-hidden="true"></canvas>
     <main>
       <h1 class="sr-only" id="page-heading">Somos ciudadanos digitales</h1>
       <section id="content" data-section-id="pg014_sec001" data-section-type="activity_custom_word_completion" aria-labelledby="pg014_activity_heading" aria-describedby="pg014_act_ins_desc" data-fl-reference-width="1191" style="position:relative;width:720px;height:595px;margin:0 auto;overflow:hidden">
@@ -258,7 +257,14 @@
     <script>
       (function () {
         var canvas = document.getElementById('pg014_confetti');
-        if (!canvas || !canvas.getContext) return;
+        if (!canvas) {
+          canvas = document.createElement('canvas');
+          canvas.id = 'pg014_confetti';
+          canvas.setAttribute('aria-hidden', 'true');
+          canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none';
+          document.body.appendChild(canvas);
+        }
+        if (!canvas.getContext) return;
         var ctx = canvas.getContext('2d');
         var parts = [], run = null, dpr = Math.min(2, window.devicePixelRatio || 1);
         function size() {

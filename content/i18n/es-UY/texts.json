@@ -971,5 +971,18 @@
   "pg014_act_item4": "BAN",
   "pg014_act_item5": "PA",
   "pg014_act_send": "Enviar",
-  "pg014_act_next": "Siguiente"
+  "pg014_act_next": "Siguiente",
+  "pg028_act_instructions": "Arrastrá las palabras y soltalas dentro de la nube.",
+  "pg028_act_drop_hint": "Soltá las palabras acá",
+  "pg028_act_word1": "Respeto",
+  "pg028_act_word2": "Empatía",
+  "pg028_act_word3": "Cuidado",
+  "pg028_act_word4": "Compañía de un adulto",
+  "pg028_act_word5": "Preguntas",
+  "pg028_act_word6": "Confianza",
+  "pg028_act_word7": "Curiosidad",
+  "pg028_act_word8": "Equilibrio",
+  "pg028_act_word9": "Amabilidad",
+  "pg028_act_word10": "Ayuda",
+  "pg028_act_send": "Enviar"
 }

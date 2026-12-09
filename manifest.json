@@ -595,7 +595,20 @@
       ],
       "pg028_sec001.html": [
         "pg028_p000",
-        "pg028_im001"
+        "pg028_act_instructions",
+        "pg028_im001",
+        "pg028_act_drop_hint",
+        "pg028_act_word1",
+        "pg028_act_word2",
+        "pg028_act_word3",
+        "pg028_act_word4",
+        "pg028_act_word5",
+        "pg028_act_word6",
+        "pg028_act_word7",
+        "pg028_act_word8",
+        "pg028_act_word9",
+        "pg028_act_word10",
+        "pg028_act_send"
       ],
       "pg029_sec001.html": [
         "pg029_im001",
@@ -851,6 +864,11 @@
         "sectionId": "pg014_sec001",
         "href": "pg014_sec001.html",
         "type": "activity_custom_word_completion"
+      },
+      {
+        "sectionId": "pg028_sec001",
+        "href": "pg028_sec001.html",
+        "type": "activity_custom_drag_to_cloud"
       }
     ],
     "nonActivities": [
