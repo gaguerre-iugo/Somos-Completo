@@ -1,18 +1,18 @@
 # Pendientes de audio — Somos ciudadanos digitales
 
-Actualizado: 2026-12-09 17:04 (batch detenido por cuota)  
-Libro actual: **39 páginas**. Último commit: `18f5785` (página 37).
+Actualizado: 2026-12-10 08:02 (batch detenido por cuota)  
+Libro actual: **39 páginas**. Último commit: `8cec0a3` (audios de ayer).
 
 ## Resumen
 
 - `texts.json`: **1004** entradas.
 - `speech_texts.json`: **931** entradas = **873 narrables + 58 viñetas •**.
 - De las entradas narrables, **174 son huérfanas o viejas** (quizzes eliminados, textos reemplazados o IDs que ya no están en la página). Quedan **699 IDs útiles**: 545 de páginas + 154 de glosario.
-- Cobertura útil: **Lucía 379/699 (54%)** y **Mateo 383/699 (54%)**. Faltan **320** y **316**.
-- Clips nuevos totales: **422 Lucía / 426 Mateo**. De esos, **43/43** son de IDs huérfanos (no cuentan para la cobertura útil).
-- Hoy se generaron **92 clips de Lucía y 92 de Mateo** (incluye la muestra).
+- Cobertura útil: **Lucía 478/699 (68%)** y **Mateo 483/699 (69%)**. Faltan **221** y **216**.
+- Clips nuevos totales: **521 Lucía / 526 Mateo**. De esos, **43/43** son de IDs huérfanos (no cuentan para la cobertura útil).
+- Hoy (2026-12-10) se generaron **99 clips de Lucía y 100 de Mateo**.
 - `audios.json`: **874** audios viejos. `audio_voices.json`: **no existe**. `config.json`: `voiceVariants: false`.
-- Cuota: **100 pedidos/día por modelo (Tier 1)**. Se agotó hoy; reinicio estimado: **2026-12-10 ~04:59**.
+- Cuota: **100 pedidos/día por modelo (Tier 1)**. Se agotó hoy; reinicio estimado: **2026-12-11 ~05:00**.
 
 > La tabla anterior de 44 páginas y los totales 873/543/539 ya no reflejaban el libro: contaban quizzes eliminados, páginas renumeradas y textos reemplazados. Esta revisión usa las 39 páginas actuales y solo IDs que existen en ellas o en el glosario.
 
@@ -40,21 +40,21 @@ Libro actual: **39 páginas**. Último commit: `18f5785` (página 37).
 | 18 | `pg017_sec001.html` | 3 | 3 | 3 | Completo |
 | 19 | `pg018019_sec001.html` | 2 | 2 | 2 | Completo |
 | 20 | `pg020021_sec001.html` | 10 | 10 | 10 | Completo |
-| 21 | `pg022_sec001.html` | 32 | 28 | 32 | Parcial L28/32 · M32/32 |
-| 22 | `pg023_sec001.html` | 30 | 0 | 0 | Pendiente |
+| 21 | `pg022_sec001.html` | 32 | 32 | 32 | Completo |
+| 22 | `pg023_sec001.html` | 30 | 30 | 30 | Completo |
 | 23 | `pg028b_sec001.html` | 0 | 0 | 0 | Sin speech_texts (21 visibles) |
-| 24 | `pg024025_sec001.html` | 13 | 0 | 0 | Pendiente |
+| 24 | `pg024025_sec001.html` | 13 | 13 | 13 | Completo |
 | 25 | `pg026027_sec001.html` | 0 | 0 | 0 | Sin speech_texts (23 visibles) |
 | 26 | `qz011.html` | 0 | 0 | 0 | Sin speech_texts (10 visibles) |
 | 27 | `qz012.html` | 0 | 0 | 0 | Sin speech_texts (10 visibles) |
 | 28 | `qz013.html` | 0 | 0 | 0 | Sin speech_texts (8 visibles) |
 | 29 | `qz014.html` | 0 | 0 | 0 | Sin speech_texts (10 visibles) |
 | 30 | `qz015.html` | 0 | 0 | 0 | Sin speech_texts (8 visibles) |
-| 31 | `pg028_sec001.html` | 3 | 0 | 0 | Pendiente |
-| 32 | `pg029_sec001.html` | 27 | 0 | 0 | Pendiente |
-| 33 | `qz004.html` | 4 | 0 | 0 | Pendiente |
-| 34 | `pg030_sec001.html` | 13 | 0 | 0 | Pendiente |
-| 35 | `pg031_sec001.html` | 37 | 0 | 0 | Pendiente |
+| 31 | `pg028_sec001.html` | 3 | 3 | 3 | Completo |
+| 32 | `pg029_sec001.html` | 27 | 27 | 27 | Completo |
+| 33 | `qz004.html` | 4 | 4 | 4 | Completo |
+| 34 | `pg030_sec001.html` | 13 | 13 | 13 | Completo |
+| 35 | `pg031_sec001.html` | 37 | 5 | 10 | Parcial L5/37 · M10/37 |
 | 36 | `qz009.html` | 4 | 0 | 0 | Pendiente |
 | 37 | `pg032033_sec001.html` | 2 | 0 | 0 | Pendiente |
 | 38 | `pg034_sec001.html` | 1 | 0 | 0 | Pendiente |
@@ -73,27 +73,32 @@ Estas páginas tienen texto visible pero **no tienen speech_texts para sus IDs a
 - **Página 15 — `pg014_sec001.html`**: 19 IDs completos; los textos nuevos del panel de actividad no están en speech_texts.
 - **Página 11 — `pg014b_sec001.html`**: 23 visibles, 0 speech_texts (actividad).
 - **Página 23 — `pg028b_sec001.html`**: 21 visibles, 0 speech_texts (actividad).
-- **Quizzes**: qz004 tiene 4 IDs actualizados (sin audio nuevo); qz009 4; qz010–qz015 no tienen speech_texts. Decidir si se narran.
+- **Quizzes**: qz004 tiene 4 IDs actualizados (ya con audio nuevo); qz009 4; qz010–qz015 no tienen speech_texts. Decidir si se narran.
 
 ## Huérfanos y deuda de limpieza
 
 - **174 IDs narrables huérfanos**: principalmente qz002/qz007, qz001/qz005/qz006 (quizzes eliminados), ítems quitados de pg014, `pg026027_p…` viejos, `pg032033_p…` viejos y `qz004_*_exp` viejos.
 - Hay **43/43** clips nuevos de esos IDs. No se usan; conviene borrarlos o dejarlos fuera del catálogo.
-- `qz004`: se actualizaron `que`/o0/o1/o2; no hay clips nuevos de qz004. Los `_exp` viejos no se usan.
+- `qz004`: ya tiene audios nuevos de `que`/o0/o1/o2. Los `_exp` viejos no se usan.
 - La página 25 tiene speech_texts viejos ilegibles; no se deben regenerar.
 
 ## Batch de hoy
 
-- **Iniciado:** 2026-12-09. **Detenido:** 2026-12-09 17:03 por cuota 429.
-- Generó **92 clips de Lucía** y **92 de Mateo** (incluye la muestra `pg012_p011`, Lucía 4,61 s).
-- Terminó completas las páginas **12, 13, 16, 18, 19 y 20** en ambas voces; la página 21 (`pg022`) quedó **L28/32 · M32/32**; la página 22 (`pg023`) aún no empezó.
-- Corte exacto: Lucía en `pg022_p021_easy_read`; Mateo en `pg023_im001`. Esos IDs quedan para la próxima corrida.
-- Siguiente orden al reanudar:
-  1. Lucía: terminar página 21 y seguir página 22.
-  2. Mateo: empezar página 22.
-  3. Luego 24, 31, 32, 33, 34, 35, 36, 37, 38, 39 y glosario.
-- El batch saltea existentes y no toca huérfanos. Log: `batch_current.jsonl` en la carpeta de trabajo.
-- Los 184 clips nuevos se verificaron con ffprobe: 24 kHz, mono, sin archivos corruptos; duración entre 0,51 s y 26,4 s.
+- **Iniciado:** 2026-12-10 07:21. **Detenido:** 2026-12-10 08:01 por cuota 429.
+- Generó **99 clips de Lucía** y **100 de Mateo**. Ambos modelos llegaron al límite diario.
+- Quedaron completas en ambas voces: páginas **21, 22, 24, 31, 32, 33 y 34**.
+- La página **35** (`pg031`) quedó **L5/37 · M10/37**.
+- Pendientes: página 35, 36 (qz009), 37, 38, 39 y glosario.
+- Corte exacto: Lucía en `pg031_p004`; Mateo llegó a 100 pedidos y quedó en la misma zona.
+- Los 199 clips de hoy se verificaron con ffprobe: 24 kHz, mono, sin archivos corruptos; duración entre 0,43 s y 16,04 s.
+- Log: `run_20261210.log`.
+
+## Próxima corrida
+
+1. Terminar página 35 en ambas voces.
+2. Página 36 (qz009), 37, 38 y 39.
+3. Glosario completo (154 IDs).
+4. Recién después, revisar si se narran las actividades y la página 25 (requieren speech_texts nuevos).
 
 ## Sesiones
 
@@ -104,11 +109,12 @@ Estas páginas tienen texto visible pero **no tienen speech_texts para sus IDs a
 | 2026-12-07 | 194 |
 | 2026-12-08 | 200 |
 | 2026-12-09 | 184 |
-| **Total** | **848** |
+| 2026-12-10 | 199 |
+| **Total** | **1047** |
 
 ## Pendientes técnicos
 
-- [ ] Reanudar el batch al reinicio de cuota (2026-12-10 ~04:59).
+- [ ] Reanudar el batch al reinicio de cuota (2026-12-11 ~05:00).
 - [ ] Decidir y crear speech_texts para página 25 (contenido) y, si se narran, para las actividades 14/31/37.
 - [ ] Limpiar speech_texts huérfanos y clips nuevos huérfanos.
 - [ ] Completar la cobertura de las 39 páginas y el glosario.
