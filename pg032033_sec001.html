@@ -69,9 +69,9 @@
       .pg032033-num{flex:0 0 19px;width:19px;height:19px;border-radius:50%;background:#faeceb;color:#b85f61;font-family:Quicksand,serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
       .pg032033-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;border:1.5px solid #d99a9a;margin-top:5px}
       .pg032033-text{display:block;min-width:0;overflow-wrap:anywhere}
-      .pg032033-send{position:absolute;left:405px;top:458px;width:130px;height:36px;z-index:4;border:2px solid #c97072;border-radius:10px;background:#c97072;color:#fff;font-family:Quicksand,serif;font-size:14px;font-weight:700;cursor:pointer;padding:0;box-shadow:0 2px 0 rgba(120,70,65,.18)}
-      .pg032033-send:hover{background:#b85f61;border-color:#b85f61}
-      .pg032033-send:focus-visible{outline:2px solid #008078;outline-offset:2px}
+      .pg032033-send{position:absolute;left:405px;top:458px;width:130px;height:36px;z-index:4;border:2px solid #00635d;border-radius:10px;background:#00635d;color:#fff;font-family:Quicksand,serif;font-size:14px;font-weight:700;cursor:pointer;padding:0;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+      .pg032033-send:hover{background:#00524d;border-color:#00524d}
+      .pg032033-send:focus-visible{outline:3px solid rgba(0,99,93,.35);outline-offset:3px}
       .pg032033-feedback{position:absolute;left:30px;top:510px;width:880px;margin:0;box-sizing:border-box;font-family:Quicksand,serif;font-size:12.5px;line-height:1.25;color:#333333;z-index:4}
       .pg032033-feedback:not(:empty){padding:8px 12px;border-radius:12px;background:#fffdf8;box-shadow:0 2px 8px rgba(90,60,50,.07);border-left:5px solid #d99a9a}
       .pg032033-feedback.is-ok{border-left-color:#4f7a5a;color:#3f5f47}
@@ -244,18 +244,15 @@
         selectedLeft = null;
         renderSelection();
         draw();
-        setFeedback('Uniste el derecho ' + nOf(leftKey) + ' con una responsabilidad.', '');
       }
       function selectLeft(key) {
         if (selectedLeft === key) {
           selectedLeft = null;
           renderSelection();
-          setFeedback('Selección cancelada.', '');
           return;
         }
         selectedLeft = key;
         renderSelection();
-        setFeedback('Elegiste el derecho ' + nOf(key) + '. Ahora tocá la responsabilidad que le corresponde.', '');
       }
       Array.prototype.slice.call(leftCol.querySelectorAll('.pg032033-item')).forEach(function (btn) {
         btn.addEventListener('click', function () { selectLeft(btn.getAttribute('data-key')); });
@@ -270,9 +267,7 @@
               delete pairByLeft[d];
               renderSelection();
               draw();
-              setFeedback('Deshiciste esa unión. Elegí otro derecho y su responsabilidad.', '');
             } else {
-              setFeedback('Primero elegí un derecho de la columna izquierda.', '');
             }
             return;
           }
