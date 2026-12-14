@@ -1,18 +1,18 @@
 # Pendientes de audio — Somos ciudadanos digitales
 
-Actualizado: 2026-12-11 08:23 (batch detenido por cuota)  
-Libro actual: **39 páginas**. Último commit de audio: `567c9d5`.
+Actualizado: 2026-12-14 08:44 (batch detenido por cuota)  
+Libro actual: **39 páginas**. Último lote de audio: **2026-12-14** (168 clips del glosario).
 
 ## Resumen
 
 - `texts.json`: **1004** entradas.
 - `speech_texts.json`: **931** entradas = **873 narrables + 58 viñetas •**.
 - De las entradas narrables, **174 son huérfanas o viejas** (quizzes eliminados, textos reemplazados o IDs que ya no están en la página). Quedan **699 IDs útiles**: 545 de páginas + 154 de glosario.
-- Cobertura útil: **Lucía 568/699 (81%)** y **Mateo 581/699 (83%)**. Faltan **131** y **118**, todos del glosario.
-- Clips nuevos totales: **611 Lucía / 624 Mateo**. De esos, **43/43** son de IDs huérfanos (no cuentan para la cobertura útil).
-- Hoy (2026-12-11) se generaron **90 clips de Lucía y 98 de Mateo**.
+- Cobertura útil: **Lucía 654/699 (94%)** y **Mateo 663/699 (95%)**. Faltan **45** y **36**, todos del glosario.
+- Clips nuevos totales: **697 Lucía / 706 Mateo**. De esos, **43/43** son de IDs huérfanos (no cuentan para la cobertura útil).
+- Hoy (2026-12-14) se generaron **86 clips de Lucía y 82 de Mateo**.
 - `audios.json`: **874** audios viejos. `audio_voices.json`: **no existe**. `config.json`: `voiceVariants: false`.
-- Cuota: **100 pedidos/día por modelo (Tier 1)**. Se agotó hoy; reinicio estimado: **2026-12-12 ~05:00**.
+- Cuota: **100 pedidos/día por modelo (Tier 1)**. Se agotó hoy; reinicio estimado: **2026-12-15 ~05:00**.
 
 > La tabla anterior de 44 páginas y los totales 873/543/539 ya no reflejaban el libro: contaban quizzes eliminados, páginas renumeradas y textos reemplazados. Esta revisión usa las 39 páginas actuales y solo IDs que existen en ellas o en el glosario.
 
@@ -85,21 +85,20 @@ Estas páginas tienen texto visible pero **no tienen speech_texts para sus IDs a
 
 ## Batch de hoy
 
-- **Iniciado:** 2026-12-11 07:44. **Detenido:** 2026-12-11 08:23 por cuota 429.
-- Generó **90 clips de Lucía** y **98 de Mateo**.
-- Completadas en ambas voces: páginas **35, 36 (qz009), 37, 38 y 39**. Ya no queda ninguna página pendiente.
-- Glosario: **23/154 en Lucía** y **36/154 en Mateo**.
-- Corte exacto: Lucía en `gl021_def`; Mateo en `gl030`.
-- Los 188 clips de hoy se verificaron con ffprobe: 24 kHz, mono, sin archivos corruptos; duración entre 0,36 s y 19,56 s.
-- Log: `run_20261211.log`.
+- **Iniciado:** 2026-12-14 08:08. **Detenido:** 2026-12-14 08:44 por cuota 429.
+- Generó **86 clips de Lucía** y **82 de Mateo** (incluye 2 de prueba por voz).
+- Todas las páginas narrables siguen completas en ambas voces; lo generado hoy es glosario.
+- Glosario: **109/154 en Lucía** y **118/154 en Mateo**.
+- Corte exacto: Lucía en `gl083_def`; Mateo en `gl088`.
+- Los 168 clips de hoy se verificaron con ffprobe: 24 kHz, mono, sin archivos corruptos; duración entre 0,51 s y 10,08 s.
+- Log: `batch_current.jsonl` (carpeta temporal del batch).
 
 ## Próxima corrida
 
-1. Terminar el glosario: faltan **131** IDs en Lucía y **118** en Mateo.
-2. Con 100 pedidos por voz alcanza para un día más y quedan pocos para el siguiente.
-3. Después: catálogo `audio_voices.json`, `voiceVariants`, preloader, validación y limpieza de huérfanos.
+1. Terminar el glosario: faltan **45** IDs en Lucía y **36** en Mateo.
+2. Con 100 pedidos por voz alcanza para completarlo en una sola corrida.
+3. Después: catálogo audio_voices.json, voiceVariants, preloader, validación y limpieza de huérfanos.
 4. Recién después, decidir si se narran las actividades y la página 25 (requieren speech_texts nuevos).
-
 ## Sesiones
 
 | Fecha | Clips nuevos |
@@ -111,11 +110,12 @@ Estas páginas tienen texto visible pero **no tienen speech_texts para sus IDs a
 | 2026-12-09 | 184 |
 | 2026-12-10 | 199 |
 | 2026-12-11 | 188 |
-| **Total** | **1235** |
+| 2026-12-14 | 168 |
+| **Total** | **1403** |
 
 ## Pendientes técnicos
 
-- [ ] Terminar el glosario (131 L / 118 M).
+- [ ] Terminar el glosario (45 L / 36 M).
 - [ ] Decidir y crear speech_texts para página 25 (contenido) y, si se narran, para las actividades 14/31/37.
 - [ ] Limpiar speech_texts huérfanos y clips nuevos huérfanos.
 - [ ] Crear `audio_voices.json` con Lucía/Mateo y los audios propios.
