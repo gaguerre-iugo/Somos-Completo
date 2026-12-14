@@ -21,6 +21,7 @@
     <style id="quiz-unified-style">
 /* Somos post-producción: skin única de quizzes (referencia qz006) */
 section.quiz-unified {
+  --quiz-read: max(15.08px, min(2.094vw, calc(2.534vh - 1.825px)));
   --quiz-accent: #D2787A;
   --quiz-accent-soft: rgba(210, 120, 122, 0.16);
   --quiz-header-text: #FFFFFF;
@@ -33,7 +34,7 @@ section.quiz-unified {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 51rem;
+  max-width: calc(min(100vw - 40px, (100vh - 72px) * 1.210084) + 48px);
   min-height: calc(100vh - 72px);
   margin: 0 auto;
   padding: 40px 24px 96px;
@@ -102,7 +103,7 @@ section.quiz-unified .qz-title-q {
   margin: 6px auto 0;
   color: #FFFFFF !important;
   font-family: 'Atkinson Hyperlegible', sans-serif !important;
-  font-size: 19px !important;
+  font-size: var(--quiz-read) !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
 }
@@ -117,7 +118,7 @@ section.quiz-unified .qz-question {
   margin: 0 auto 24px;
   color: #8F4A4C !important;
   font-family: 'Atkinson Hyperlegible', sans-serif !important;
-  font-size: clamp(16px, 1.9vw, 19px) !important;
+  font-size: var(--quiz-read) !important;
   font-weight: 700 !important;
   line-height: 1.45 !important;
   text-align: center;
@@ -142,7 +143,7 @@ section.quiz-unified .qz-brief p {
   margin: 0;
   color: #3A302D;
   font-family: 'Atkinson Hyperlegible', sans-serif !important;
-  font-size: 17px !important;
+  font-size: var(--quiz-read) !important;
   line-height: 1.55 !important;
 }
 
@@ -192,7 +193,7 @@ section.quiz-unified .activity-option .option-text {
   padding: 0;
   color: inherit;
   font-family: 'Atkinson Hyperlegible', sans-serif !important;
-  font-size: 20px !important;
+  font-size: var(--quiz-read) !important;
   font-weight: 500;
   line-height: 1.35 !important;
   text-align: center;
@@ -222,7 +223,7 @@ section.quiz-unified .qz-hint {
   margin: 14px auto 0;
   color: #6B5A51;
   font-family: 'Atkinson Hyperlegible', sans-serif !important;
-  font-size: 14px !important;
+  font-size: var(--quiz-read) !important;
   line-height: 1.4;
   text-align: center;
 }
@@ -245,7 +246,7 @@ section.quiz-unified .qz-check {
   color: var(--quiz-submit-text);
   box-shadow: 0 4px 0 #C98E90;
   font-family: 'Atkinson Hyperlegible', sans-serif;
-  font-size: 17px;
+  font-size: 15.08px;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -285,7 +286,7 @@ section.quiz-unified .qz-feedback .qz-fb {
   margin: 0;
   color: inherit;
   font-family: 'Atkinson Hyperlegible', sans-serif !important;
-  font-size: 16px !important;
+  font-size: var(--quiz-read) !important;
   line-height: 1.5;
 }
 section.quiz-unified .qz-feedback .qz-fb[hidden] { display: none !important; }
@@ -330,7 +331,7 @@ body:has(section.quiz-unified) #nav-container button.bg-emerald-600:hover {
   section.quiz-unified .qz-header { padding: 22px 18px !important; }
   section.quiz-unified .quiz-body { padding: 24px 16px 32px !important; }
   section.quiz-unified .activity-option { padding: 18px 16px; }
-  section.quiz-unified .activity-option .option-text { font-size: 18px !important; }
+  section.quiz-unified .activity-option .option-text { font-size: var(--quiz-read) !important; }
   section.quiz-unified .qz-question { margin-bottom: 20px; }
 }
 
@@ -389,7 +390,18 @@ section.quiz-unified .qz-check.qz-eva.is-next::after {
         background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='paperEffect'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' result='noise' /%3E%3CfeDiffuseLighting in='noise' lightingColor='%23FFFDF8' surfaceScale='2' result='texture'%3E%3CfeDistantLight azimuth='45' elevation='60' /%3E%3C/feDiffuseLighting%3E%3CfeTurbulence type='turbulence' baseFrequency='0.05' numOctaves='3' seed='5' result='tornNoise' /%3E%3CfeDisplacementMap in='SourceGraphic' in2='tornNoise' scale='10' xChannelSelector='R' yChannelSelector='G' result='tornEdges' /%3E%3CfeBlend in='texture' in2='tornEdges' mode='multiply' result='combined' /%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%23FEFAF2' filter='url(%23paperEffect)' /%3E%3C/svg%3E");
         background-repeat: repeat;
       }
-    </style>
+
+section.quiz-unified .qz-check, section.quiz-unified .qz-check.qz-eva { font-size: 15.08px !important; }
+
+section.quiz-unified .quiz-card { max-width: none !important; width: 100% !important; }
+section.quiz-unified .quiz-frame { max-width: none !important; width: 100% !important; }
+#content.container { max-width: none !important; }
+
+@media (max-width: 1100px) {
+  #content.container { padding-left: 0 !important; padding-right: 0 !important; }
+  section.quiz-unified { padding-left: 0 !important; padding-right: 0 !important; }
+}
+</style>
 </head>
 
 <body class="min-h-screen">

@@ -51,22 +51,25 @@
     </style>
     <style>
       /* Actividad 14: completar palabras de la plaza */
-      .pg014-act-panel{position:absolute;left:412px;top:92px;width:278px;height:352px;box-sizing:border-box;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:#fdf8f0;border:1px solid #e8d9cc;border-left:6px solid #d2787a;border-radius:16px;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#2f2f2f;z-index:3}
-      .pg014-act-inst{margin:0;font-size:14px;line-height:1.22}
-      .pg014-act-lead{margin:2px 0;font-size:15px;font-weight:700;color:#b85f61}
+      .pg014-act-panel{position:absolute;left:412px;top:92px;width:240px;height:374px;box-sizing:border-box;padding:12px 14px 12px 20px;display:flex;flex-direction:column;gap:6px;background:#fdf8f0;border:1px solid #e8d9cc;border-left:0;border-radius:16px;overflow:hidden;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#2f2f2f;z-index:3}
+      .pg014-act-panel::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:6px;border-radius:0 3px 3px 0;background:#d2787a;pointer-events:none}
+      .pg014-act-inst{margin:0;font-size:15.08px;line-height:1.22}
+      .pg014-act-lead{margin:2px 0;font-size:15.08px;font-weight:700;color:#b85f61}
       .pg014-act-question{font-weight:700}
       .pg014-act-rows{display:flex;flex-direction:column;gap:3px;margin-top:2px}
       .pg014-act-row{display:flex;align-items:flex-end;gap:6px;min-height:26px}
-      .pg014-act-prefix{font-size:15px;font-weight:700;letter-spacing:.06em;line-height:26px}
-      .pg014-act-input{width:52px;height:24px;border:0;border-bottom:2px solid #d2787a;background:transparent;padding:0 2px;font-family:inherit;font-size:15px;font-weight:700;color:#2f2f2f;text-align:center}
+      .pg014-act-prefix{font-size:15.08px;font-weight:700;letter-spacing:.06em;line-height:26px}
+      .pg014-act-input{width:52px;height:24px;border:0;border-bottom:2px solid #d2787a;background:transparent;padding:0 2px;font-family:inherit;font-size:15.08px;font-weight:700;color:#2f2f2f;text-align:center}
       .pg014-act-input:focus{outline:2px solid #008078;outline-offset:2px;border-radius:2px}
       .pg014-act-row.is-ok .pg014-act-input{border-color:#4f7a5a}
       .pg014-act-row.is-bad .pg014-act-input{border-color:#b83b3b;background:#fff0ee}
-      .pg014-act-actions{display:flex;gap:8px;margin-top:auto}
-      .pg014-act-btn{flex:1;height:32px;border:2px solid #d2787a;border-radius:10px;background:#fff;color:#b85f61;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:0 4px}
-      .pg014-act-send{background:#d2787a;color:#fff}
+      .pg014-act-actions{display:flex;justify-content:center;gap:8px;margin-top:auto}
+      .pg014-act-btn{flex:1;height:34px;border:2px solid #d2787a;border-radius:10px;background:#fff;color:#b85f61;font-family:inherit;font-size:15.08px;font-weight:700;cursor:pointer;padding:0 4px}
+      .pg014-act-send{flex:0 0 130px;width:130px;background:#00635d;border-color:#00635d;color:#fff;height:36px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+      .pg014-act-send:hover{background:#00524d;border-color:#00524d}
+      .pg014-act-send:focus-visible{outline:3px solid rgba(0,99,93,.35);outline-offset:3px}
       .pg014-act-next:disabled{opacity:.45;cursor:not-allowed}
-      .pg014-act-status{margin:0;min-height:16px;font-size:12.5px;line-height:1.2}
+      .pg014-act-status{margin:0;min-height:18px;font-size:15.08px;line-height:1.2}
       .pg014-act-status.is-ok{color:#4f7a5a;font-weight:700}
       .pg014-act-status.is-bad{color:#b83b3b}
       #pg014_confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
@@ -79,20 +82,20 @@
       <section id="content" data-section-id="pg014_sec001" data-section-type="activity_custom_word_completion" aria-labelledby="pg014_activity_heading" aria-describedby="pg014_act_ins_desc" data-fl-reference-width="1191" style="position:relative;width:720px;height:595px;margin:0 auto;overflow:hidden">
   <p id="pg014_activity_heading" data-id="pg014_p000" data-segments="[{&quot;text&quot;:&quot;EN LA PLAZA &quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;21px&quot;,&quot;color&quot;:&quot;#000000&quot;,&quot;font-weight&quot;:&quot;bold&quot;}},{&quot;text&quot;:&quot;(&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;21px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;entorno f&#xed;sico&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;21px&quot;,&quot;color&quot;:&quot;#000000&quot;}},{&quot;text&quot;:&quot;)&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;Quicksand,serif&quot;,&quot;font-size&quot;:&quot;21px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:43px;left:98.0px;line-height:21px;width:282px;height:30px"><span style="font-family:Quicksand,Merriweather,serif;font-size:21px;color:#000000;font-weight:bold">EN LA PLAZA </span><span style="font-family:Quicksand,Merriweather,serif;font-size:21px;color:#000000">(</span><span style="font-family:Quicksand,Merriweather,serif;font-size:21px;color:#000000">entorno f&#xed;sico</span><span style="font-family:Quicksand,Merriweather,serif;font-size:21px;color:#000000">)</span></p>
   <img src="images/pg014_im003.png" alt="" data-id="pg014_im003" style="position:absolute;top:115px;left:70px;width:324px;height:205px" role="presentation" aria-hidden="true">
-  <p data-id="pg014_p001" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:186px;left:118.0px;line-height:14px;width:17px;height:17px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(-4.11px,-1.70px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">&#x2022;</span></p>
-  <p data-id="pg014_p002" data-segments="[{&quot;text&quot;:&quot;amigos y amigas&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:178px;left:128.0px;line-height:14px;width:203px;height:32px;transform-origin:42.17px 10.00px;transform:translate(8.49px,2.06px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">amigos y amigas</span></p>
-  <p data-id="pg014_p004" data-segments="[{&quot;text&quot;:&quot;Pedro en bicicleta (con casco)&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:189px;left:137.0px;line-height:14px;width:188px;height:38px;transform-origin:82.65px 10.00px;transform:translate(0.58px,4.72px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">Pedro en bicicleta (con casco)</span></p>
-  <p data-id="pg014_p003" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:203px;left:118.0px;line-height:14px;width:17px;height:17px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(-2.92px,-1.74px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">&#x2022;</span></p>
-  <p data-id="pg014_p005" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:220px;left:118.0px;line-height:14px;width:17px;height:16px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(-1.74px,-1.78px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">&#x2022;</span></p>
-  <p data-id="pg014_p006" data-segments="[{&quot;text&quot;:&quot;gente con celulares&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:210px;left:128.0px;line-height:14px;width:203px;height:34px;transform-origin:52.31px 10.00px;transform:translate(10.84px,3.02px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">gente con celulares</span></p>
-  <p data-id="pg014_p008" data-segments="[{&quot;text&quot;:&quot;carteles publicitarios&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:227px;left:137.0px;line-height:14px;width:188px;height:33px;transform-origin:55.43px 10.00px;transform:translate(3.02px,2.72px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">carteles publicitarios</span></p>
-  <p data-id="pg014_p007" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:236px;left:118.0px;line-height:14px;width:17px;height:17px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(-0.55px,-0.82px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">&#x2022;</span></p>
-  <p data-id="pg014_p009" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:253px;left:118.0px;line-height:14px;width:17px;height:17px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(0.63px,-0.87px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">&#x2022;</span></p>
-  <p data-id="pg014_p010" data-segments="[{&quot;text&quot;:&quot;la parada de &#xf3;mnibus&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:244px;left:128.0px;line-height:14px;width:203px;height:34px;transform-origin:55.39px 10.00px;transform:translate(13.20px,2.87px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">la parada de &#xf3;mnibus</span></p>
-  <p data-id="pg014_p012" data-segments="[{&quot;text&quot;:&quot;personas desconocidas&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:260px;left:137.0px;line-height:14px;width:188px;height:27px;transform-origin:61.80px 10.00px;transform:translate(5.37px,3.35px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">personas desconocidas</span></p>
-  <p data-id="pg014_p011" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:270px;left:118.0px;line-height:14px;width:17px;height:17px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(1.82px,-0.91px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">&#x2022;</span></p>
-  <p data-id="pg014_p013" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:287px;left:118.0px;line-height:14px;width:17px;height:17px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(3.01px,-0.95px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">&#x2022;</span></p>
-  <p data-id="pg014_p014" data-segments="[{&quot;text&quot;:&quot;el kiosko de Maruja&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;11.5px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:278px;left:128.0px;line-height:14px;width:203px;height:22px;transform-origin:51.99px 10.00px;transform:translate(15.58px,2.88px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:11.5px;color:#000000">el kiosko de Maruja</span></p>
+  <p data-id="pg014_p001" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:186px;left:115.35px;line-height:15.08px;width:22.29px;height:22.29px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(-4.11px,-1.70px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">&#x2022;</span></p>
+  <p data-id="pg014_p002" data-segments="[{&quot;text&quot;:&quot;amigos y amigas&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:178px;left:128.0px;line-height:15.08px;width:266.19px;height:41.96px;transform-origin:42.17px 10.00px;transform:translate(8.49px,2.06px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">amigos y amigas</span></p>
+  <p data-id="pg014_p004" data-segments="[{&quot;text&quot;:&quot;Pedro en bicicleta (con casco)&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:189px;left:137.0px;line-height:15.08px;width:246.53px;height:49.83px;transform-origin:82.65px 10.00px;transform:translate(0.58px,4.72px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">Pedro en bicicleta (con casco)</span></p>
+  <p data-id="pg014_p003" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:203px;left:115.35px;line-height:15.08px;width:22.29px;height:22.29px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(-2.92px,-1.74px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">&#x2022;</span></p>
+  <p data-id="pg014_p005" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:220px;left:115.35px;line-height:15.08px;width:22.29px;height:20.98px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(-1.74px,-1.78px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">&#x2022;</span></p>
+  <p data-id="pg014_p006" data-segments="[{&quot;text&quot;:&quot;gente con celulares&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:210px;left:128.0px;line-height:15.08px;width:266.19px;height:44.58px;transform-origin:52.31px 10.00px;transform:translate(10.84px,3.02px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">gente con celulares</span></p>
+  <p data-id="pg014_p008" data-segments="[{&quot;text&quot;:&quot;carteles publicitarios&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:227px;left:137.0px;line-height:15.08px;width:246.53px;height:43.27px;transform-origin:55.43px 10.00px;transform:translate(3.02px,2.72px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">carteles publicitarios</span></p>
+  <p data-id="pg014_p007" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:236px;left:115.35px;line-height:15.08px;width:22.29px;height:22.29px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(-0.55px,-0.82px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">&#x2022;</span></p>
+  <p data-id="pg014_p009" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:253px;left:115.35px;line-height:15.08px;width:22.29px;height:22.29px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(0.63px,-0.87px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">&#x2022;</span></p>
+  <p data-id="pg014_p010" data-segments="[{&quot;text&quot;:&quot;la parada de &#xf3;mnibus&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:244px;left:128.0px;line-height:15.08px;width:266.19px;height:44.58px;transform-origin:55.39px 10.00px;transform:translate(13.20px,2.87px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">la parada de &#xf3;mnibus</span></p>
+  <p data-id="pg014_p012" data-segments="[{&quot;text&quot;:&quot;personas desconocidas&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:260px;left:137.0px;line-height:15.08px;width:246.53px;height:35.41px;transform-origin:61.80px 10.00px;transform:translate(5.37px,3.35px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">personas desconocidas</span></p>
+  <p data-id="pg014_p011" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:270px;left:115.35px;line-height:15.08px;width:22.29px;height:22.29px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(1.82px,-0.91px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">&#x2022;</span></p>
+  <p data-id="pg014_p013" data-segments="[{&quot;text&quot;:&quot;&#x2022;&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:287px;left:115.35px;line-height:15.08px;width:22.29px;height:22.29px;text-align:center;transform-origin:8.50px 10.00px;transform:translate(3.01px,-0.95px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">&#x2022;</span></p>
+  <p data-id="pg014_p014" data-segments="[{&quot;text&quot;:&quot;el kiosko de Maruja&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.08px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:278px;left:128.0px;line-height:15.08px;width:266.19px;height:28.85px;transform-origin:51.99px 10.00px;transform:translate(15.58px,2.88px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.08px;color:#000000">el kiosko de Maruja</span></p>
 
 
 
@@ -112,8 +115,8 @@
 
 
   <p data-id="pg014_p034" data-segments="[{&quot;text&quot;:&quot;Cosas que hay en la plaza:&quot;,&quot;style&quot;:{&quot;font-family&quot;:&quot;ArchitectsDaughter,serif&quot;,&quot;font-size&quot;:&quot;15.000035285949707px&quot;,&quot;color&quot;:&quot;#000000&quot;}}]" data-adt-fit="1" style="position:absolute;top:139px;left:125.0px;line-height:15.000035285949707px;width:192px;height:34px;transform-origin:90.01px 8.50px;transform:translate(0.79px,9.06px) rotate(-4.00deg)"><span style="font-family:ArchitectsDaughter,Merriweather,serif;font-size:15.000035285949707px;color:#000000">Cosas que hay en la plaza:</span></p>
-  <img src="images/pg014_im001.jpg" alt="" data-id="pg014_im001" style="position:absolute;top:463px;left:562.1px;width:71px;height:97px" role="presentation" aria-hidden="true">
-  <img src="images/pg014_im002.jpg" alt="Ni&#xf1;a de pie con dos rodetes, un enterito rosado, hojas secas en los brazos y un balde en la mano." data-id="pg014_im002" style="position:absolute;top:331px;left:24px;width:104px;height:222px">
+  <img src="images/pg014_im001.jpg" alt="" data-id="pg014_im001" style="position:absolute;top:473px;left:562.1px;width:71px;height:97px" role="presentation" aria-hidden="true">
+  <img src="images/pg014_im002.jpg" alt="Ni&#xf1;a de pie con dos rodetes, un enterito rosado, hojas secas en los brazos y un balde en la mano." data-id="pg014_im002" style="position:absolute;top:331px;left:95px;width:104px;height:222px">
   <div id="pg014_activity_panel" class="pg014-act-panel">
     <p id="pg014_act_ins_desc" class="pg014-act-inst" data-id="pg014_act_ins1">A Ariel se le han borrado algunos elementos de su lista.</p>
     <p class="pg014-act-inst pg014-act-lead" data-id="pg014_act_ins2">¡Ayuda a Ariel a completarla!</p>
@@ -144,7 +147,7 @@
     </div>
     <div class="pg014-act-actions">
       <button type="button" id="pg014_act_send" class="pg014-act-btn pg014-act-send" data-id="pg014_act_send">Enviar</button>
-      <button type="button" id="pg014_act_next" class="pg014-act-btn pg014-act-next" data-id="pg014_act_next" disabled>Siguiente</button>
+      <button type="button" id="pg014_act_next" class="pg014-act-btn pg014-act-next" data-id="pg014_act_next" hidden disabled>Siguiente</button>
     </div>
     <p id="pg014_act_status" class="pg014-act-status" role="status" aria-live="polite"></p>
   </div>
@@ -335,6 +338,12 @@
         var status = document.getElementById('pg014_act_status');
         var send = document.getElementById('pg014_act_send');
         var next = document.getElementById('pg014_act_next');
+        var solved = false;
+        function setSendMode(on) {
+          solved = !!on;
+          send.textContent = solved ? 'Siguiente' : 'Enviar';
+          send.classList.toggle('is-next', solved);
+        }
         function norm(v) { return (v || '').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
         function rowOk(row) {
           return Array.prototype.slice.call(row.querySelectorAll('input')).every(function (input) {
@@ -359,17 +368,16 @@
           var all = check();
           if (all) {
             setStatus('¡Muy bien! Completaste la lista de Ariel.', 'is-ok');
-            next.disabled = false;
             if (typeof window.__pg014Confetti === 'function') window.__pg014Confetti();
           } else {
             setStatus('Revisá los espacios marcados.', 'is-bad');
-            next.disabled = true;
           }
           return all;
         }
         function reset() {
           inputs.forEach(function (input) { input.value = ''; });
           rows.forEach(function (row) { row.classList.remove('is-ok', 'is-bad'); });
+          setSendMode(false);
           next.disabled = true;
           setStatus('', '');
         }
@@ -385,10 +393,14 @@
             if (nx && nx.href) location.assign(nx.href);
           }).catch(function () {});
         }
-        send.addEventListener('click', validate);
+        send.addEventListener('click', function () {
+          if (solved) { goNext(); return; }
+          if (validate()) setSendMode(true);
+        });
         inputs.forEach(function (input) {
           input.addEventListener('input', function () {
             input.closest('.pg014-act-row').classList.remove('is-ok', 'is-bad');
+            setSendMode(false);
             next.disabled = true;
             if (status.textContent) setStatus('', '');
           });
