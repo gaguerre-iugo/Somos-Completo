@@ -54,6 +54,7 @@
           --pg-sage: #c9d3c2;
           --pg-green: #4f7a5a;
           --pg-green-soft: #eef6ef;
+          --pg-read: max(15.08px, min(2.094vw, calc(2.534vh - 1.825px)));
           max-width: 1120px;
           margin: 0 auto;
           padding: 28px 18px 150px;
@@ -101,8 +102,8 @@
         #pg014b_activity .pg-instructions p {
           margin: 0;
           font-family: 'Atkinson Hyperlegible', sans-serif;
-          font-size: 15.08px;
-          line-height: 1.5;
+          font-size: var(--pg-read);
+          line-height: 1.35;
         }
         #pg014b_activity .pg-instructions p + p { margin-top: 8px; }
         #pg014b_activity .pg-instructions strong { color: var(--pg-rose-dark); }
@@ -111,7 +112,7 @@
           align-items: center;
           gap: 9px;
           margin: 0 0 10px;
-          font-size: 15.08px;
+          font-size: var(--pg-read);
           font-weight: 800;
           letter-spacing: .09em;
           text-transform: uppercase;
@@ -125,7 +126,7 @@
         }
         #pg014b_activity .pg-devices {
           display: grid;
-          grid-template-columns: repeat(7, minmax(0, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
           gap: 10px;
           margin-bottom: 30px;
         }
@@ -134,6 +135,9 @@
         }
         @media (max-width: 520px) {
           #pg014b_activity .pg-devices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 420px) {
+          #pg014b_activity .pg-devices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         #pg014b_activity .pg-device {
           display: flex;
@@ -173,7 +177,7 @@
           -webkit-user-drag: none;
         }
         #pg014b_activity .pg-device-name {
-          font-size: 15.08px;
+          font-size: var(--pg-read);
           font-weight: 700;
           line-height: 1.2;
           text-align: center;
@@ -227,7 +231,7 @@
           background: transparent;
           color: var(--pg-ink);
           font-family: inherit;
-          font-size: 15.08px;
+          font-size: var(--pg-read);
           font-weight: 800;
           line-height: 1.2;
           text-align: left;
