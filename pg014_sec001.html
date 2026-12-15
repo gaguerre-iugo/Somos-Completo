@@ -65,7 +65,7 @@
       .pg014-act-row.is-bad .pg014-act-input{border-color:#b83b3b;background:#fff0ee}
       .pg014-act-actions{display:flex;justify-content:center;gap:8px;margin-top:auto}
       .pg014-act-btn{flex:1;height:34px;border:2px solid #d2787a;border-radius:10px;background:#fff;color:#b85f61;font-family:inherit;font-size:15.08px;font-weight:700;cursor:pointer;padding:0 4px}
-      .pg014-act-send{flex:0 0 130px;width:130px;background:#00635d;border-color:#00635d;color:#fff;height:36px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+      .pg014-act-send{flex:0 0 auto;width:auto;height:auto;min-height:calc(56px / var(--adt-page-scale, 1));padding:calc(12px / var(--adt-page-scale, 1)) calc(24px / var(--adt-page-scale, 1));border:0;border-radius:calc(12px / var(--adt-page-scale, 1));background:#00635d;color:#fff;font-family:'Atkinson Hyperlegible',sans-serif;font-size:calc(15.08px / var(--adt-page-scale, 1));font-weight:700;line-height:1;box-shadow:calc(1px / var(--adt-page-scale, 1)) calc(1px / var(--adt-page-scale, 1)) calc(4px / var(--adt-page-scale, 1)) rgba(0,0,0,.1)}
       .pg014-act-send:hover{background:#00524d;border-color:#00524d}
       .pg014-act-send:focus-visible{outline:3px solid rgba(0,99,93,.35);outline-offset:3px}
       .pg014-act-next:disabled{opacity:.45;cursor:not-allowed}
@@ -174,6 +174,7 @@
           var byH = available / H;
           var zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--adt-page-zoom")) || 1;
           var s = Math.min(2.4, byW, byH > 0 ? byH : byW) * zoom;
+          c.style.setProperty("--adt-page-scale", Math.max(s, 0.85));
           var pageW = W * s;
           var pageH = H * s;
           var main = c.parentElement;
@@ -256,7 +257,7 @@
     </script>
     <script src="./assets/scorm.js"></script>
     <script src="./assets/base.bundle.local.js?v=2"></script>
-    <script src="./assets/eva-ui.js?v=10" defer></script>
+    <script src="./assets/eva-ui.js?v=12" defer></script>
     <script>
       (function () {
         var canvas = document.getElementById('pg014_confetti');

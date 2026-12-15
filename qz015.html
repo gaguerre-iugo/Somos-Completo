@@ -263,8 +263,9 @@ section.quiz-unified .qz-check:focus-visible {
 }
 
 section.quiz-unified .qz-feedback {
-  max-width: 40rem;
-  margin: 24px auto 0;
+  width: 100%;
+  max-width: none;
+  margin: 24px 0 0;
   padding: 18px 22px;
   border: 2px solid #BCD6C0;
   border-radius: 18px;
@@ -405,6 +406,16 @@ section.quiz-unified .quiz-frame { max-width: none !important; width: 100% !impo
   #content.container { padding-left: 0 !important; padding-right: 0 !important; }
   section.quiz-unified { padding-left: 0 !important; padding-right: 0 !important; }
 }
+
+section.quiz-unified .qz-kicker {
+  margin: 0 0 12px;
+  color: #6B5A51;
+  font-family: 'Atkinson Hyperlegible', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+}
 </style>
 </head>
 <body class="min-h-screen">
@@ -419,6 +430,7 @@ section.quiz-unified .quiz-frame { max-width: none !important; width: 100% !impo
               <h2 class="qz-title" id="qz015_title_label" data-id="qz015_title">Opiniones en Internet <span class="qz-title-q">¿Verdadero o falso?</span></h2>
             </header>
             <div class="quiz-body">
+              <p class="qz-kicker" data-id="qz015_kicker">Pregunta 5 de 5</p>
               <p class="qz-question" id="qz015_que_label" data-id="qz015_que">En Internet podemos expresarnos libremente, por eso no es necesario respetar las opiniones de otras personas.</p>
               <div class="qz-options" role="group" aria-labelledby="qz015_que_label">
             <label class="activity-option" data-activity-item="qz015_tf0" tabindex="0">
@@ -651,7 +663,7 @@ section.quiz-unified .quiz-frame { max-width: none !important; width: 100% !impo
     </script>
     <script src="./assets/scorm.js"></script>
     <script src="./assets/base.bundle.local.js?v=2"></script>
-    <script src="./assets/eva-ui.js?v=10" defer></script>
+    <script src="./assets/eva-ui.js?v=12" defer></script>
 </body>
 
 </html>

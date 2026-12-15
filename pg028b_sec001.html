@@ -349,27 +349,43 @@ the current order. Identity lives in title-id above. -->
     margin: 20px 0 6px;
   }
   #pg028b_activity .pg028b-send {
-    width: 130px;
-    height: 36px;
-    border: 2px solid #00635d;
-    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 56px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 12px;
     background: #00635d;
     color: #fff;
     font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 15.08px;
     font-weight: 700;
+    line-height: 1;
     cursor: pointer;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, .12);
+    box-shadow: 1px 1px 4px rgba(0, 0, 0, .1);
   }
   #pg028b_activity .pg028b-send:hover { background: #00524d; border-color: #00524d; }
   #pg028b_activity .pg028b-send:focus-visible { outline: 3px solid rgba(0, 99, 93, .35); outline-offset: 3px; }
   #pg028b_activity .pg028b-feedback {
+    width: 100%;
     margin: 16px 0 0;
-    color: #c0504d;
-    font-size: 15.08px;
-    font-weight: 700;
-    line-height: 1.4;
+    padding: 4px 12px;
+    border-left: 5px solid #d99a9a;
+    border-radius: 12px;
+    background: #fffdf8;
+    box-shadow: 0 2px 8px rgba(90, 60, 50, .07);
+    color: #333333;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: var(--pg-read);
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: left;
   }
+  #pg028b_activity .pg028b-feedback.is-ok { border-left-color: #4f7a5a; color: #3f5f47; }
+  #pg028b_activity .pg028b-feedback.is-bad { border-left-color: #c97072; color: #8a4c4e; }
+  #pg028b_activity .pg028b-feedback strong { font-weight: 700; }
   #pg028b_activity .pg028b-feedback[hidden] { display: none; }
 
   @media (max-width: 760px) {
@@ -598,16 +614,29 @@ the current order. Identity lives in title-id above. -->
   function setStatus(t) {
     if (status) status.textContent = t;
   }
-  function showMissing() {
+  function showFeedback(title, body, kind) {
     if (!missing) return;
     var wasHidden = missing.hidden;
+    missing.className = 'pg028b-feedback' + (kind ? ' ' + kind : '');
+    missing.textContent = '';
+    var strong = document.createElement('strong');
+    strong.textContent = title;
+    missing.appendChild(strong);
+    if (kind === 'is-ok') {
+      missing.appendChild(document.createTextNode(' ' + body));
+    } else {
+      missing.appendChild(document.createElement('br'));
+      missing.appendChild(document.createTextNode(body));
+    }
     missing.hidden = false;
-    missing.textContent = MISSING_TEXT;
     if (!wasHidden) return;
     var r = missing.getBoundingClientRect();
     if (r.top < 0 || r.bottom > window.innerHeight - 96) {
       missing.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+  }
+  function showMissing() {
+    showFeedback('¡Volvé a intentarlo!', MISSING_TEXT, 'is-bad');
   }
   function hideMissing() {
     if (!missing) return;
@@ -621,6 +650,7 @@ the current order. Identity lives in title-id above. -->
     card.appendChild(s);
   }
   function clearFeedback() {
+    hideMissing();
     checked = false;
     cards.forEach(function (c) {
       c.classList.remove('is-correct', 'is-wrong');
@@ -714,9 +744,9 @@ the current order. Identity lives in title-id above. -->
     });
     checked = true;
     if (bad === 0) {
-      setStatus('¡Muy bien! Ubicaste las ' + cards.length + ' imágenes correctamente.');
+      showFeedback('¡Muy bien!', 'Ubicaste las ' + cards.length + ' imágenes correctamente.', 'is-ok');
     } else {
-      setStatus('Hay ' + ok + ' correctas y ' + bad + ' para revisar. Mové las tarjetas con borde rojo y volvé a comprobar.');
+      showFeedback('¡Volvé a intentarlo!', 'Hay ' + ok + ' correctas y ' + bad + ' para revisar. Mové las tarjetas con borde rojo y volvé a comprobar.', 'is-bad');
     }
     return bad === 0;
   }
@@ -949,7 +979,7 @@ the current order. Identity lives in title-id above. -->
     </script>
     <script src="./assets/scorm.js"></script>
     <script src="./assets/base.bundle.local.js?v=2"></script>
-    <script src="./assets/eva-ui.js?v=10" defer></script>
+    <script src="./assets/eva-ui.js?v=12" defer></script>
 </body>
 
 </html>

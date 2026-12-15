@@ -35,7 +35,17 @@
         background-position: center, center;
         background-repeat: no-repeat, no-repeat;
       }
-    </style>
+
+        #pg014b_activity .pg-actions{display:flex;justify-content:center;margin:22px 0 6px}
+        #pg014b_activity .pg-send{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:56px;padding:12px 24px;border:0;border-radius:12px;background:#00635d;color:#fff;font-family:'Atkinson Hyperlegible',sans-serif;font-size:15.08px;font-weight:700;line-height:1;cursor:pointer;box-shadow:1px 1px 4px rgba(0,0,0,.1)}
+        #pg014b_activity .pg-send:hover{background:#00524d}
+        #pg014b_activity .pg-send:focus-visible{outline:3px solid rgba(0,99,93,.35);outline-offset:3px}
+        #pg014b_activity .pg-status{width:100%;margin:0;padding:0;border:0;border-radius:12px;background:transparent;box-shadow:none;text-align:left;font-family:'Atkinson Hyperlegible',sans-serif;font-size:var(--pg-read);font-weight:400;line-height:1.25;color:#333333}
+        #pg014b_activity .pg-status:not(:empty){margin:16px 0 0;padding:4px 12px;border-left:5px solid #d99a9a;background:#fffdf8;box-shadow:0 2px 8px rgba(90,60,50,.07)}
+        #pg014b_activity .pg-status.is-ok{border-left-color:#4f7a5a;color:#3f5f47}
+        #pg014b_activity .pg-status.is-bad{border-left-color:#c97072;color:#8a4c4e}
+        #pg014b_activity .pg-status strong{font-weight:700}
+</style>
 </head>
 
 <body class="min-h-screen">
@@ -353,9 +363,10 @@
         }
         #pg014b_activity .pg-status {
           margin: 0;
-          color: #5f534b;
-          font-size: 13px;
-          line-height: 1.35;
+          color: #333333;
+          font-size: var(--pg-read);
+          font-weight: 400;
+          line-height: 1.25;
         }
         #pg014b_activity .pg-tools {
           display: flex;
@@ -584,10 +595,65 @@
             </div>
           </div>
 
+          <div class="pg-actions">
+            <button type="button" id="pg014b_send" class="pg-send" data-id="pg014b_send">Enviar</button>
+          </div>
+          <p id="pg014b_status" class="pg-status" role="status" aria-live="polite"></p>
+
         </section>
       </div>
 
-      <script>
+<script>
+      (function () {
+        var canvas = document.getElementById('pg014b_confetti');
+        if (!canvas) {
+          canvas = document.createElement('canvas');
+          canvas.id = 'pg014b_confetti';
+          canvas.setAttribute('aria-hidden', 'true');
+          canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none';
+          document.body.appendChild(canvas);
+        }
+        if (!canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var parts = [], run = null, dpr = Math.min(2, window.devicePixelRatio || 1);
+        function size() {
+          canvas.width = Math.round(window.innerWidth * dpr);
+          canvas.height = Math.round(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function fire() {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          size();
+          canvas.style.display = 'block';
+          parts = [];
+          var colors = ['#d2787a', '#f3c6c6', '#4f7a5a', '#f2b84b', '#6aa9c9', '#b85f61'];
+          for (var i = 0; i < 150; i += 1) {
+            parts.push({ x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 160, y: window.innerHeight * 0.38, vx: (Math.random() - 0.5) * 13, vy: -7 - Math.random() * 11, g: 0.28 + Math.random() * 0.18, s: 5 + Math.random() * 7, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.35, color: colors[i % colors.length] });
+          }
+          var start = performance.now();
+          if (run) window.cancelAnimationFrame(run);
+          function tick(now) {
+            var t = (now - start) / 1000;
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            for (var i = 0; i < parts.length; i += 1) {
+              var p = parts[i];
+              p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vx *= 0.995;
+              ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+              ctx.globalAlpha = Math.max(0, 1 - t / 2.6);
+              ctx.fillStyle = p.color; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+              ctx.restore();
+            }
+            if (t < 2.6) run = window.requestAnimationFrame(tick);
+            else { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); canvas.style.display = 'none'; run = null; }
+          }
+          run = window.requestAnimationFrame(tick);
+        }
+        window.addEventListener('resize', function () { if (canvas.style.display === 'block') size(); });
+        window.__pg014bConfetti = fire;
+      })();
+    </script>
+
+          <script>
         (function () {
           var section = document.getElementById('pg014b_activity');
           if (!section || section.dataset.pg014bReady === '1') return;
@@ -602,6 +668,8 @@
           var bar = document.getElementById('pg014b_bar');
           var status = document.getElementById('pg014b_status');
           var reset = document.getElementById('pg014b_reset');
+          var send = document.getElementById('pg014b_send');
+          var solved = false;
           var assignments = {};
           var selected = null;
           var drag = null;
@@ -657,8 +725,42 @@
           function countAssigned() {
             return DEVICE_IDS.filter(function (id) { return assignments[id].length > 0; }).length;
           }
-          function setStatus(text) {
-            if (status) status.textContent = text;
+          function setStatus(text, kind) {
+            if (!status) return;
+            status.className = 'pg-status' + (kind ? ' ' + kind : '');
+            status.textContent = text || '';
+          }
+          function setFeedback(title, body, kind) {
+            if (!status) return;
+            status.className = 'pg-status' + (kind ? ' ' + kind : '');
+            status.textContent = '';
+            var strong = document.createElement('strong');
+            strong.textContent = title;
+            status.appendChild(strong);
+            if (kind === 'is-ok') {
+              status.appendChild(document.createTextNode(' ' + body));
+            } else {
+              status.appendChild(document.createElement('br'));
+              status.appendChild(document.createTextNode(body));
+            }
+          }
+          function setSendMode(on) {
+            solved = !!on;
+            if (!send) return;
+            send.textContent = solved ? 'Siguiente' : 'Enviar';
+            send.classList.toggle('is-next', solved);
+          }
+          function goNext() {
+            var b = document.getElementById('reflow-next');
+            if (b && !b.disabled) { b.click(); return; }
+            var nav = document.querySelector('#nav-container button[aria-label="Página siguiente"]');
+            if (nav && !nav.disabled) { nav.click(); return; }
+            fetch('./content/pages.json').then(function (r) { return r.json(); }).then(function (pages) {
+              var meta = document.querySelector('meta[name="page-section-id"]');
+              var i = meta ? Number(meta.getAttribute('content')) - 1 : 0;
+              var nx = pages[i + 1];
+              if (nx && nx.href) location.assign(nx.href);
+            }).catch(function () {});
           }
           function renderDevice(card) {
             var id = card.getAttribute('data-device');
@@ -719,6 +821,7 @@
               setStatus(labelFor(deviceId) + ' ya está en ' + categoryLabel(catId) + '.');
               return;
             }
+            if (solved) setSendMode(false);
             assignments[deviceId].push(catId);
             renderChips(catId);
             renderProgress();
@@ -735,6 +838,7 @@
           function removeAssignment(deviceId, catId) {
             var idx = assignments[deviceId].indexOf(catId);
             if (idx < 0) return;
+            if (solved) setSendMode(false);
             assignments[deviceId].splice(idx, 1);
             renderChips(catId);
             renderProgress();
@@ -869,6 +973,7 @@
 
           function resetActivity() {
             assignments = emptyState();
+            setSendMode(false);
             selected = null;
             renderAll();
             setStatus('Actividad reiniciada. Elegí un dispositivo y lleválo a una categoría.');
@@ -879,11 +984,20 @@
           function validate() {
             if (countAssigned() < DEVICE_IDS.length) {
               var missing = DEVICE_IDS.length - countAssigned();
-              setStatus('Todavía falta ubicar ' + missing + (missing === 1 ? ' dispositivo.' : ' dispositivos.') + ' Recordá que cada uno debe estar en al menos una categoría.');
+              setFeedback('¡Volvé a intentarlo!', 'Todavía falta ubicar ' + missing + (missing === 1 ? ' dispositivo.' : ' dispositivos.') + ' Recordá que cada uno debe estar en al menos una categoría.', 'is-bad');
               return false;
             }
             return true;
           }
+
+          if (send) send.addEventListener('click', function () {
+            if (solved) { goNext(); return; }
+            if (validate()) {
+              setSendMode(true);
+              setFeedback('¡Muy bien!', 'Ubicaste los siete dispositivos.', 'is-ok');
+              if (typeof window.__pg014bConfetti === 'function') window.__pg014bConfetti();
+            }
+          });
 
           load();
           renderAll();
@@ -940,7 +1054,7 @@
     </script>
     <script src="./assets/scorm.js"></script>
     <script src="./assets/base.bundle.local.js?v=2"></script>
-    <script src="./assets/eva-ui.js?v=10" defer></script>
+    <script src="./assets/eva-ui.js?v=12" defer></script>
 </body>
 
 </html>

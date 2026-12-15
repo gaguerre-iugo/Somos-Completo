@@ -102,7 +102,11 @@
     'body.reflow-book .reflow-navigation-panel [role="tabpanel"] li > button:not([aria-current]) span:not(.reflow-toc-activity-status){color:var(--ui-text)!important}',
     'body.reflow-book .reflow-navigation-panel [role="tabpanel"] li > button:not([aria-current]):hover{background:var(--ui-surface-hover)!important;border-color:var(--ui-border-strong)!important}',
     'body.reflow-book .reflow-navigation-panel [role="tabpanel"] li > button[aria-current]{color:var(--ui-on-accent)!important;background:var(--ui-accent)!important;border-color:var(--ui-accent)!important}',
-    'body.reflow-book .reflow-navigation-panel [role="tabpanel"] li > button[aria-current] *{color:var(--ui-on-accent)!important}'
+    'body.reflow-book .reflow-navigation-panel [role="tabpanel"] li > button[aria-current] *{color:var(--ui-on-accent)!important}',
+    'body.reflow-book .reflow-navigation-panel .reflow-toc-activity-entry .reflow-toc-activity-title{font-size:1.0625rem!important;font-weight:700!important}',
+    'body.reflow-book .reflow-navigation-panel .reflow-toc-activity-entry:not([aria-current])[data-reflow-activity-status="todo"] .reflow-toc-activity-status{color:#6b7280!important}',
+    'body.reflow-book .reflow-navigation-panel .reflow-toc-activity-entry:not([aria-current])[data-reflow-activity-status="incomplete"] .reflow-toc-activity-status{color:#b45309!important}',
+    'body.reflow-book .reflow-navigation-panel .reflow-toc-activity-entry:not([aria-current])[data-reflow-activity-status="complete"] .reflow-toc-activity-status{color:#2f6b45!important}'
   ].join("\n");
 
   function ensureKitCss() {
@@ -173,7 +177,7 @@
       '<button id="reflow-previous" class="reflow-toolbar-action reflow-toolbar-primary" type="button" aria-label="Página anterior">' +
         '<span class="reflow-toolbar-icon" data-eva-icon="left" aria-hidden="true">' + ICONS.left + '</span><span class="reflow-toolbar-label">Anterior</span></button>' +
       '<output id="reflow-page-status" aria-live="off" aria-label="Página" style="visibility:hidden">' +
-        '<span id="reflow-progress-long">pág. 1 de 1</span><span id="reflow-progress-short">1/1</span><span id="reflow-progress-minimal">1/1</span></output>' +
+        '<span id="reflow-progress-long">Pág. 1 de 1</span><span id="reflow-progress-short">1/1</span><span id="reflow-progress-minimal">1/1</span></output>' +
       '<button id="reflow-next" class="reflow-toolbar-action reflow-toolbar-primary" type="button" aria-label="Página siguiente">' +
         '<span class="reflow-toolbar-icon" data-eva-icon="right" aria-hidden="true">' + ICONS.right + '</span><span class="reflow-toolbar-label">Siguiente</span></button>' +
       '<button id="reflow-glossary" class="reflow-toolbar-action" type="button" aria-label="Glosario" aria-haspopup="dialog" aria-expanded="false">' +
@@ -674,7 +678,15 @@
       var toc = Array.isArray(res[1]) ? res[1] : [];
       var pos = {};
       pages.forEach(function (p, i) { if (p && p.section_id) pos[p.section_id] = i + 1; });
-      toc.filter(function (t) { return t && Number(t.level) === 1 && pos[t.section_id]; })
+      var chapterEntries = toc.filter(function (t) { return t && Number(t.level) === 1 && pos[t.section_id]; });
+      if (!chapterEntries.length) {
+        chapterEntries = [
+          { section_id: "pg001_sec001", title: "SOMOS" },
+          { section_id: "pg003_sec001", title: "SOMOS" },
+          { section_id: "pg026027_sec001", title: "DERECHOS Y DEBERES" }
+        ].filter(function (t) { return pos[t.section_id]; });
+      }
+      chapterEntries
         .sort(function (a, b) { return pos[a.section_id] - pos[b.section_id]; })
         .forEach(function (t) { TOC_CHAPTERS.push({ pos: pos[t.section_id], title: t.title }); });
       TOC_LOADED = true;
@@ -762,23 +774,18 @@
     var actual = meta ? Number(meta.getAttribute("content")) : NaN;
     var total = totalPages();
     var status = document.getElementById("reflow-page-status");
-    var chapterMeta = document.querySelector('meta[name="chapter-number"]');
-    var metaCap = chapterMeta ? Number(chapterMeta.getAttribute("content")) : NaN;
-    var cap = currentChapter(actual);
-    if (!cap && Number.isFinite(metaCap)) cap = metaCap;
-    if (status && Number.isFinite(actual) && (TOC_LOADED || Number.isFinite(cap)) && (total || TOTAL_FALLBACK)) {
-      var prefijo = cap ? "Cap. " + cap + " · " : "";
+    if (status && Number.isFinite(actual) && (TOC_LOADED || total || TOTAL_FALLBACK) && (total || TOTAL_FALLBACK)) {
       var largo = document.getElementById("reflow-progress-long");
       var corto = document.getElementById("reflow-progress-short");
       var mini = document.getElementById("reflow-progress-minimal");
-      var tl = prefijo + "pág. " + actual + (total ? " de " + total : "");
-      var tc = prefijo + actual + (total ? "/" + total : "");
+      var tl = "Pág. " + actual + (total ? " de " + total : "");
+      var tc = actual + (total ? "/" + total : "");
       var tm = actual + (total ? "/" + total : "");
       if (largo && largo.textContent !== tl) largo.textContent = tl;
       if (corto && corto.textContent !== tc) corto.textContent = tc;
       if (mini && mini.textContent !== tm) mini.textContent = tm;
       status.style.visibility = "visible";
-      status.setAttribute("aria-label", (cap ? "Capítulo " + cap + ", " : "") + "Página " + actual + (total ? " de " + total : ""));
+      status.setAttribute("aria-label", "Página " + actual + (total ? " de " + total : ""));
     }
     if (Number.isFinite(actual)) {
       var prev = document.getElementById("reflow-previous");
@@ -786,6 +793,160 @@
       if (prev) prev.disabled = actual <= 1;
       if (next && total) next.disabled = actual >= total;
     }
+  }
+
+  /* ── Actividades del índice: estado de la sesión ──────────────────────── */
+  var ACTIVITY_STATE = {};
+  var ACTIVITY_DEFS = [
+    { key: "pg014b_sec001", title: "Actividad 1", kind: "devices", pages: ["pg014b_sec001.html"] },
+    { key: "qz010", title: "Actividad 2", kind: "quiz", pages: ["qz010.html"] },
+    { key: "pg028b_sec001", title: "Actividad 3", kind: "drag", pages: ["pg028b_sec001.html"] },
+    { key: "qz011", title: "Actividad 4", kind: "quiz", pages: ["qz011.html", "qz012.html", "qz013.html", "qz014.html", "qz015.html"] },
+    { key: "qz004", title: "Actividad 5", kind: "quiz", pages: ["qz004.html"] },
+    { key: "qz009", title: "Actividad 6", kind: "quiz", pages: ["qz009.html"] }
+  ];
+
+  function activityCurrentFile() {
+    var path = (location && location.pathname) ? location.pathname : "";
+    var parts = path.split("/");
+    return parts[parts.length - 1] || "";
+  }
+
+  function activityDefForFile(file) {
+    for (var i = 0; i < ACTIVITY_DEFS.length; i += 1) {
+      if (ACTIVITY_DEFS[i].pages.indexOf(file) !== -1) return ACTIVITY_DEFS[i];
+    }
+    return null;
+  }
+
+  function activityRecord(def) {
+    var rec = ACTIVITY_STATE[def.key];
+    if (!rec) {
+      rec = { started: false, complete: false, ok: {} };
+      ACTIVITY_STATE[def.key] = rec;
+    }
+    return rec;
+  }
+
+  function activityStatus(def) {
+    var rec = ACTIVITY_STATE[def.key];
+    if (!rec || !rec.started) return "todo";
+    return rec.complete ? "complete" : "incomplete";
+  }
+
+  function activityStatusLabel(status) {
+    return status === "complete" ? "Completa" : status === "incomplete" ? "Incompleta" : "Por hacer";
+  }
+
+  function activityMarkStarted(def) {
+    var rec = activityRecord(def);
+    if (rec.started) return;
+    rec.started = true;
+    decorateActivityIndex();
+  }
+
+  function activityMarkComplete(def, file) {
+    var rec = activityRecord(def);
+    rec.started = true;
+    if (def.kind === "quiz") {
+      rec.ok[file] = true;
+      var all = true;
+      for (var i = 0; i < def.pages.length; i += 1) {
+        if (!rec.ok[def.pages[i]]) { all = false; break; }
+      }
+      if (all) rec.complete = true;
+    } else {
+      rec.complete = true;
+    }
+    decorateActivityIndex();
+  }
+
+  function activityRootForFile(file) {
+    var pageId = file.replace(/\.html$/i, "");
+    var nodes = document.querySelectorAll('[data-section-id="' + pageId + '"]');
+    if (nodes.length) return nodes[nodes.length - 1];
+    return document.querySelector("section.quiz-unified, #content");
+  }
+
+  function activityTargetInRoot(target, file) {
+    var root = activityRootForFile(file);
+    return !!(root && target && (target === root || root.contains(target)));
+  }
+
+  function decorateActivityIndex() {
+    var panel = document.querySelector(".reflow-navigation-panel");
+    if (!panel) return;
+    var buttons = panel.querySelectorAll("button[title]");
+    for (var b = 0; b < buttons.length; b += 1) {
+      var button = buttons[b];
+      var title = button.getAttribute("title") || "";
+      var def = null;
+      for (var d = 0; d < ACTIVITY_DEFS.length; d += 1) {
+        if (ACTIVITY_DEFS[d].title === title) { def = ACTIVITY_DEFS[d]; break; }
+      }
+      if (!def) continue;
+      var status = activityStatus(def);
+      var label = activityStatusLabel(status);
+      if (!button.classList.contains("reflow-toc-activity-entry")) button.classList.add("reflow-toc-activity-entry");
+      if (button.getAttribute("data-reflow-activity-status") !== status) button.setAttribute("data-reflow-activity-status", status);
+      var titleEl = button.querySelector(":scope > .reflow-toc-activity-title");
+      if (!titleEl) {
+        titleEl = document.createElement("span");
+        titleEl.className = "reflow-toc-activity-title";
+        button.replaceChildren(titleEl);
+      }
+      if (titleEl.textContent !== def.title) titleEl.textContent = def.title;
+      var statusEl = button.querySelector(":scope > .reflow-toc-activity-status");
+      if (!statusEl) {
+        statusEl = document.createElement("span");
+        statusEl.className = "reflow-toc-activity-status";
+        statusEl.setAttribute("aria-hidden", "true");
+        button.appendChild(statusEl);
+      }
+      if (statusEl.textContent !== label) statusEl.textContent = label;
+      if (statusEl.getAttribute("data-status") !== status) statusEl.setAttribute("data-status", status);
+      var aria = def.title + ". Estado: " + label + ".";
+      if (button.getAttribute("aria-label") !== aria) button.setAttribute("aria-label", aria);
+    }
+  }
+
+  function installActivityTracking() {
+    var events = ["pointerdown", "pointerup", "click", "keydown", "input", "change"];
+    events.forEach(function (evt) {
+      document.addEventListener(evt, function (ev) {
+        var file = activityCurrentFile();
+        var def = activityDefForFile(file);
+        if (!def) return;
+        if (!activityTargetInRoot(ev.target, file)) return;
+        activityMarkStarted(def);
+      }, true);
+    });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var file = activityCurrentFile();
+      var def = activityDefForFile(file);
+      if (!def) return;
+      if (def.kind === "quiz" && t.closest(".qz-check")) {
+        window.setTimeout(function () {
+          var pageId = file.replace(/\.html$/i, "");
+          var ok = document.getElementById(pageId + "_fb_ok");
+          if (ok && !ok.hidden) activityMarkComplete(def, file);
+        }, 120);
+      }
+      if (def.kind === "drag" && t.closest("#pg028b_send")) {
+        window.setTimeout(function () {
+          var send = document.getElementById("pg028b_send");
+          if (send && (send.classList.contains("is-next") || send.textContent.trim() === "Siguiente")) activityMarkComplete(def, file);
+        }, 120);
+      }
+      if (def.kind === "devices" && t.closest("#pg014b_send")) {
+        window.setTimeout(function () {
+          var send = document.getElementById("pg014b_send");
+          if (send && (send.classList.contains("is-next") || send.textContent.trim() === "Siguiente")) activityMarkComplete(def, file);
+        }, 150);
+      }
+    }, true);
   }
 
   /* ── Arranque ──────────────────────────────────────────────────────────── */
@@ -801,6 +962,7 @@
     var dlg = findSettingsDialog();
     if (dlg) renderTools(dlg);
     decoratePanels();
+    decorateActivityIndex();
     /* Estados que el CSS del kit espera por atributo en el body. Sin esto,
        las ramas data-reflow-* quedan muertas en un libro con adaptador. */
     var st = state();
@@ -826,6 +988,7 @@
   new MutationObserver(programar).observe(document.body, {
     childList: true, subtree: true, characterData: true
   });
+  installActivityTracking();
   loadTocChapters();
   setInterval(tick, 400);
   programar();
