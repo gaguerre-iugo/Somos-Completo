@@ -160,7 +160,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     set: function (k, v) {
       var m = {
         easyRead: Ka, readAloud: Ui, autoplay: Yv,
-        describeImages: v, highlight: Xv, voice: Nv,
+        describeImages: $v, highlight: Xv, voice: Nv,
         speed: Zv, hideMenus: ox, reduceMotion: Ea
       };
       if (m[k]) st.set(m[k], v);
