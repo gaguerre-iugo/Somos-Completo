@@ -139,6 +139,13 @@
   }
 
   function kit() { return window.__adtKit || null; }
+
+  function reportA11y(feature, action, value, via, extra) {
+    if (!window.ADTMetrics || typeof window.ADTMetrics.a11y !== "function") return;
+    try {
+      window.ADTMetrics.a11y(feature, action, value, via, extra);
+    } catch (_error) { /* métricas opcionales */ }
+  }
   function state() { var k = kit(); return k ? k.get() : null; }
 
   function clickRuntime(labels) {
@@ -196,7 +203,10 @@
     barra.querySelector("#reflow-index").addEventListener("click", function () { clickRuntime(["Menú principal", "Main Menu"]); });
     barra.querySelector("#reflow-previous").addEventListener("click", function () { if (!runtimeNavigate(-1)) navigatePage(-1); });
     barra.querySelector("#reflow-next").addEventListener("click", function () { if (!runtimeNavigate(1)) navigatePage(1); });
-    barra.querySelector("#reflow-glossary").addEventListener("click", function () { clickRuntime(["Glosario", "Glossary"]); });
+    barra.querySelector("#reflow-glossary").addEventListener("click", function () {
+      reportA11y("glossary", "open", "panel", "user");
+      clickRuntime(["Glosario", "Glossary"]);
+    });
     barra.querySelector("#reflow-tools").addEventListener("click", function () {
       var dlg = findSettingsDialog();
       if (dlg) { closeNativeDialog(); return; }
@@ -449,13 +459,20 @@
         var key = btn.getAttribute("data-switch");
         var st = state();
         if (!st) return;
-        kit().set(key, !st[key]);
+        var nextValue = !st[key];
+        kit().set(key, nextValue);
+        var featureBySwitch = { easyRead: "easy_read", describeImages: "image_description", readAloud: "tts" };
+        if (featureBySwitch[key]) {
+          reportA11y(featureBySwitch[key], nextValue ? "enable" : "disable", nextValue, "user");
+        }
         syncTools(shell);
       });
     });
     shell.querySelectorAll("[data-voice]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        kit().set("voice", btn.getAttribute("data-voice"));
+        var voice = btn.getAttribute("data-voice");
+        kit().set("voice", voice);
+        reportA11y("tts", "change", voice, "user", { voice: voice });
         syncTools(shell);
       });
     });
@@ -467,13 +484,18 @@
     });
     shell.querySelectorAll("[data-highlight]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        kit().set("highlight", btn.getAttribute("data-highlight") === "word");
+        var mode = btn.getAttribute("data-highlight");
+        kit().set("highlight", mode === "word");
+        reportA11y("highlight", "change", mode, "user", { highlight_mode: mode });
         syncTools(shell);
       });
     });
     shell.querySelectorAll("[data-font-size]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        applyFontSize(btn.getAttribute("data-font-size"));
+        var idx = btn.getAttribute("data-font-size");
+        applyFontSize(idx);
+        var step = Math.max(0, Math.min(FONT_KEYS.length - 1, Number(idx) || 0));
+        reportA11y("font_size", "change", FONT_KEYS[step], "user", { font_size: FONT_KEYS[step] });
         syncTools(shell);
       });
     });
@@ -600,8 +622,11 @@
       if (!clickRuntime(["Pausa"])) clickRuntime(["Reproducir"]);
     });
     s.querySelector("#reflow-tts-stop").addEventListener("click", function () {
+      var st = state();
+      var wasReadAloud = Boolean(st && st.readAloud);
       clickRuntime(["Detener"]);
       kit().set("readAloud", false);
+      if (wasReadAloud) reportA11y("tts", "disable", false, "user");
     });
     s.querySelector("#reflow-tts-options").addEventListener("click", function () {
       var panel = s.querySelector("#reflow-tts-options-panel");
@@ -618,13 +643,23 @@
       s.querySelector("#reflow-tts-minimize").setAttribute("aria-expanded", "false");
     });
     s.querySelectorAll("[data-voice]").forEach(function (b) {
-      b.addEventListener("click", function () { kit().set("voice", b.getAttribute("data-voice")); syncPlayer(); });
+      b.addEventListener("click", function () {
+        var voice = b.getAttribute("data-voice");
+        kit().set("voice", voice);
+        reportA11y("tts", "change", voice, "user", { voice: voice });
+        syncPlayer();
+      });
     });
     s.querySelectorAll("[data-speed]").forEach(function (b) {
       b.addEventListener("click", function () { kit().set("speed", parseFloat(b.getAttribute("data-speed"))); syncPlayer(); });
     });
     s.querySelectorAll("[data-highlight]").forEach(function (b) {
-      b.addEventListener("click", function () { kit().set("highlight", b.getAttribute("data-highlight") === "word"); syncPlayer(); });
+      b.addEventListener("click", function () {
+        var mode = b.getAttribute("data-highlight");
+        kit().set("highlight", mode === "word");
+        reportA11y("highlight", "change", mode, "user", { highlight_mode: mode });
+        syncPlayer();
+      });
     });
   }
 
